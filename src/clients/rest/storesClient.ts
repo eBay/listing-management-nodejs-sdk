@@ -1,46 +1,60 @@
+// Copyright 2026 eBay Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 import { GeneratedRestClient } from "./generatedRestClient.js";
-import { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
-import { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
-import { RequestOptions } from "../../configuration/requestOptions.js";
+import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
+import type { RequestOptions } from "../../configuration/requestOptions.js";
+import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import {
-  getStore,
   getStoreCategories,
   addStoreCategory,
   renameStoreCategory,
   deleteStoreCategory,
-  moveStoreCategory,
-  getStoreTasks,
+  getStore,
   getStoreTask,
-  type GetStoreData,
-  type GetStoreCategoriesData,
+  getStoreTasks,
+  moveStoreCategory,
   type AddStoreCategoryData,
   type RenameStoreCategoryData,
   type DeleteStoreCategoryData,
   type MoveStoreCategoryData,
-  type GetStoreTasksData,
 } from "../../generated/stores/index.js";
 
-// Typed Stores REST wrapper — one method per operationId, delegating to the
-// generated @hey-api SDK. Mirrors com.ebay.listingmanagement.clients.rest.StoresClient.
+/** Typed stores REST wrapper. One method per operationId over the generated hey-api client. */
 export class StoresClient extends GeneratedRestClient {
   constructor(config: ListingManagementConfiguration, auth: KiotaAuthProvider) {
-    const baseUrl = config.storesBaseUrl || "https://api.ebay.com/sell/stores/v1";
-    super(baseUrl, auth, config);
+    super(config.storesBaseUrl ?? "https://api.ebay.com/sell/stores/v1", auth, config);
   }
 
-  async getStore(query?: GetStoreData["query"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getStoreCategories(
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getStore({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
+      getStoreCategories({
+        client: this.client,
+        throwOnError: true,
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async getStoreCategories(query?: GetStoreCategoriesData["query"], accessToken?: string, requestOptions?: RequestOptions) {
-    return this.run(accessToken, () =>
-      getStoreCategories({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
-    );
-  }
-
-  async addStoreCategory(body: AddStoreCategoryData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async addStoreCategory(
+    body: AddStoreCategoryData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       addStoreCategory({
         client: this.client,
@@ -70,7 +84,7 @@ export class StoresClient extends GeneratedRestClient {
 
   async deleteStoreCategory(
     categoryId: string,
-    body?: DeleteStoreCategoryData["body"],
+    body: DeleteStoreCategoryData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -85,7 +99,52 @@ export class StoresClient extends GeneratedRestClient {
     );
   }
 
-  async moveStoreCategory(body: MoveStoreCategoryData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getStore(
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getStore({
+        client: this.client,
+        throwOnError: true,
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async getStoreTask(
+    taskId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getStoreTask({
+        client: this.client,
+        throwOnError: true,
+        path: { task_id: taskId },
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async getStoreTasks(
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getStoreTasks({
+        client: this.client,
+        throwOnError: true,
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async moveStoreCategory(
+    body: MoveStoreCategoryData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       moveStoreCategory({
         client: this.client,
@@ -93,18 +152,6 @@ export class StoresClient extends GeneratedRestClient {
         body,
         headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
       })
-    );
-  }
-
-  async getStoreTasks(query?: GetStoreTasksData["query"], accessToken?: string, requestOptions?: RequestOptions) {
-    return this.run(accessToken, () =>
-      getStoreTasks({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
-    );
-  }
-
-  async getStoreTask(taskId: string, accessToken?: string, requestOptions?: RequestOptions) {
-    return this.run(accessToken, () =>
-      getStoreTask({ client: this.client, throwOnError: true, path: { task_id: taskId }, headers: this.headers(requestOptions) })
     );
   }
 }

@@ -1,3 +1,17 @@
+// Copyright 2026 eBay Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 type ContextProvider = {
   runWith<T>(accessToken: string, op: () => Promise<T> | T): Promise<T>;
   get(): string | undefined;
@@ -27,6 +41,7 @@ function isNodeRuntime(): boolean {
 async function createNodeProvider(): Promise<ContextProvider | undefined> {
   if (!isNodeRuntime()) return undefined;
   try {
+    // Split so bundlers targeting the browser do not statically resolve node:async_hooks.
     const asyncHooksModuleName = "node:" + "async_hooks";
     const mod = await import(asyncHooksModuleName);
     const store = new mod.AsyncLocalStorage();
@@ -43,9 +58,10 @@ async function createNodeProvider(): Promise<ContextProvider | undefined> {
   }
 }
 
-// Ambient per-call token carrier. Uses AsyncLocalStorage on Node, with a
-// runtime fallback for non-Node environments.
-// Mirrors com.ebay.listingmanagement.configuration.TokenContext
+/**
+ * Ambient per-call token carrier. Uses AsyncLocalStorage on Node, with a runtime
+ * fallback for non-Node environments.
+ */
 export class TokenContext {
   private static readonly fallbackProvider: ContextProvider = new FallbackContextProvider();
   private static provider: ContextProvider | undefined;
@@ -66,7 +82,7 @@ export class TokenContext {
     return TokenContext.providerInitPromise;
   }
 
-  // Sets the token for the duration of the callback, restoring the previous value after.
+  /** Sets the token for the duration of the callback, restoring the previous value after. */
   static async runWith<T>(accessToken: string, op: () => Promise<T> | T): Promise<T> {
     const provider = await TokenContext.resolveProvider();
     return provider.runWith(accessToken, op);

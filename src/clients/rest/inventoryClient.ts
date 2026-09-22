@@ -1,15 +1,29 @@
+// Copyright 2026 eBay Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 import { GeneratedRestClient } from "./generatedRestClient.js";
-import { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
-import { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
-import { RequestOptions } from "../../configuration/requestOptions.js";
+import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
+import type { RequestOptions } from "../../configuration/requestOptions.js";
+import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import {
   bulkCreateOrReplaceInventoryItem,
   bulkGetInventoryItem,
   bulkUpdatePriceQuantity,
-  getInventoryItems,
   getInventoryItem,
   createOrReplaceInventoryItem,
   deleteInventoryItem,
+  getInventoryItems,
   getProductCompatibility,
   createOrReplaceProductCompatibility,
   deleteProductCompatibility,
@@ -32,16 +46,18 @@ import {
   publishOfferByInventoryItemGroup,
   withdrawOffer,
   withdrawOfferByInventoryItemGroup,
-  getInventoryLocations,
   getInventoryLocation,
+  createInventoryLocation,
+  deleteInventoryLocation,
   disableInventoryLocation,
   enableInventoryLocation,
+  getInventoryLocations,
   updateInventoryLocation,
   type BulkCreateOrReplaceInventoryItemData,
   type BulkGetInventoryItemData,
   type BulkUpdatePriceQuantityData,
-  type GetInventoryItemsData,
   type CreateOrReplaceInventoryItemData,
+  type GetInventoryItemsData,
   type CreateOrReplaceProductCompatibilityData,
   type CreateOrReplaceInventoryItemGroupData,
   type BulkMigrateListingData,
@@ -54,19 +70,16 @@ import {
   type GetListingFeesData,
   type PublishOfferByInventoryItemGroupData,
   type WithdrawOfferByInventoryItemGroupData,
+  type CreateInventoryLocationData,
   type GetInventoryLocationsData,
   type UpdateInventoryLocationData,
 } from "../../generated/inventory/index.js";
 
-// Typed Inventory REST wrapper — one method per operationId, delegating to the
-// generated @hey-api SDK. Mirrors com.ebay.listingmanagement.clients.rest.InventoryClient.
+/** Typed inventory REST wrapper. One method per operationId over the generated hey-api client. */
 export class InventoryClient extends GeneratedRestClient {
   constructor(config: ListingManagementConfiguration, auth: KiotaAuthProvider) {
-    const baseUrl = config.inventoryBaseUrl || "https://api.ebay.com/sell/inventory/v1";
-    super(baseUrl, auth, config);
+    super(config.inventoryBaseUrl ?? "https://api.ebay.com/sell/inventory/v1", auth, config);
   }
-
-  // --- inventory items ---------------------------------------------------
 
   async bulkCreateOrReplaceInventoryItem(
     body: BulkCreateOrReplaceInventoryItemData["body"],
@@ -84,7 +97,11 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async bulkGetInventoryItem(body: BulkGetInventoryItemData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async bulkGetInventoryItem(
+    body: BulkGetInventoryItemData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       bulkGetInventoryItem({
         client: this.client,
@@ -95,7 +112,11 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async bulkUpdatePriceQuantity(body: BulkUpdatePriceQuantityData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async bulkUpdatePriceQuantity(
+    body: BulkUpdatePriceQuantityData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       bulkUpdatePriceQuantity({
         client: this.client,
@@ -106,15 +127,18 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async getInventoryItems(query?: GetInventoryItemsData["query"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getInventoryItem(
+    sku: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getInventoryItems({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
-    );
-  }
-
-  async getInventoryItem(sku: string, accessToken?: string, requestOptions?: RequestOptions) {
-    return this.run(accessToken, () =>
-      getInventoryItem({ client: this.client, throwOnError: true, path: { sku }, headers: this.headers(requestOptions) })
+      getInventoryItem({
+        client: this.client,
+        throwOnError: true,
+        path: { sku },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -136,17 +160,48 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async deleteInventoryItem(sku: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async deleteInventoryItem(
+    sku: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      deleteInventoryItem({ client: this.client, throwOnError: true, path: { sku }, headers: this.headers(requestOptions) })
+      deleteInventoryItem({
+        client: this.client,
+        throwOnError: true,
+        path: { sku },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  // --- product compatibility ---------------------------------------------
-
-  async getProductCompatibility(sku: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getInventoryItems(
+    query?: GetInventoryItemsData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getProductCompatibility({ client: this.client, throwOnError: true, path: { sku }, headers: this.headers(requestOptions) })
+      getInventoryItems({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async getProductCompatibility(
+    sku: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getProductCompatibility({
+        client: this.client,
+        throwOnError: true,
+        path: { sku },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -168,17 +223,33 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async deleteProductCompatibility(sku: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async deleteProductCompatibility(
+    sku: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      deleteProductCompatibility({ client: this.client, throwOnError: true, path: { sku }, headers: this.headers(requestOptions) })
+      deleteProductCompatibility({
+        client: this.client,
+        throwOnError: true,
+        path: { sku },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  // --- inventory item groups ---------------------------------------------
-
-  async getInventoryItemGroup(inventoryItemGroupKey: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getInventoryItemGroup(
+    inventoryItemGroupKey: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getInventoryItemGroup({ client: this.client, throwOnError: true, path: { inventoryItemGroupKey }, headers: this.headers(requestOptions) })
+      getInventoryItemGroup({
+        client: this.client,
+        throwOnError: true,
+        path: { inventoryItemGroupKey },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -200,13 +271,26 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async deleteInventoryItemGroup(inventoryItemGroupKey: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async deleteInventoryItemGroup(
+    inventoryItemGroupKey: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      deleteInventoryItemGroup({ client: this.client, throwOnError: true, path: { inventoryItemGroupKey }, headers: this.headers(requestOptions) })
+      deleteInventoryItemGroup({
+        client: this.client,
+        throwOnError: true,
+        path: { inventoryItemGroupKey },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async bulkMigrateListing(body: BulkMigrateListingData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async bulkMigrateListing(
+    body: BulkMigrateListingData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       bulkMigrateListing({
         client: this.client,
@@ -217,11 +301,19 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  // --- sku location mapping ----------------------------------------------
-
-  async getSkuLocationMapping(listingId: string, sku: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getSkuLocationMapping(
+    listingId: string,
+    sku: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getSkuLocationMapping({ client: this.client, throwOnError: true, path: { listingId, sku }, headers: this.headers(requestOptions) })
+      getSkuLocationMapping({
+        client: this.client,
+        throwOnError: true,
+        path: { listingId, sku },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -243,13 +335,21 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async deleteSkuLocationMapping(listingId: string, sku: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async deleteSkuLocationMapping(
+    listingId: string,
+    sku: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      deleteSkuLocationMapping({ client: this.client, throwOnError: true, path: { listingId, sku }, headers: this.headers(requestOptions) })
+      deleteSkuLocationMapping({
+        client: this.client,
+        throwOnError: true,
+        path: { listingId, sku },
+        headers: this.headers(requestOptions),
+      })
     );
   }
-
-  // --- offers ------------------------------------------------------------
 
   async bulkCreateOffer(
     body: BulkCreateOfferData["body"],
@@ -267,7 +367,11 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async bulkPublishOffer(body: BulkPublishOfferData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async bulkPublishOffer(
+    body: BulkPublishOfferData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       bulkPublishOffer({
         client: this.client,
@@ -278,9 +382,18 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async getOffers(query?: GetOffersData["query"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getOffers(
+    query: GetOffersData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getOffers({ client: this.client, throwOnError: true, query: query!, headers: this.headers(requestOptions) })
+      getOffers({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -300,9 +413,18 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async getOffer(offerId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getOffer(
+    offerId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getOffer({ client: this.client, throwOnError: true, path: { offerId }, headers: this.headers(requestOptions) })
+      getOffer({
+        client: this.client,
+        throwOnError: true,
+        path: { offerId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -324,13 +446,26 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async deleteOffer(offerId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async deleteOffer(
+    offerId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      deleteOffer({ client: this.client, throwOnError: true, path: { offerId }, headers: this.headers(requestOptions) })
+      deleteOffer({
+        client: this.client,
+        throwOnError: true,
+        path: { offerId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async getListingFees(body: GetListingFeesData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getListingFees(
+    body: GetListingFeesData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       getListingFees({
         client: this.client,
@@ -341,9 +476,18 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async publishOffer(offerId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async publishOffer(
+    offerId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      publishOffer({ client: this.client, throwOnError: true, path: { offerId }, headers: this.headers(requestOptions) })
+      publishOffer({
+        client: this.client,
+        throwOnError: true,
+        path: { offerId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -362,9 +506,18 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  async withdrawOffer(offerId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async withdrawOffer(
+    offerId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      withdrawOffer({ client: this.client, throwOnError: true, path: { offerId }, headers: this.headers(requestOptions) })
+      withdrawOffer({
+        client: this.client,
+        throwOnError: true,
+        path: { offerId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -383,29 +536,95 @@ export class InventoryClient extends GeneratedRestClient {
     );
   }
 
-  // --- inventory locations -----------------------------------------------
-
-  async getInventoryLocations(query?: GetInventoryLocationsData["query"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getInventoryLocation(
+    merchantLocationKey: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getInventoryLocations({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
+      getInventoryLocation({
+        client: this.client,
+        throwOnError: true,
+        path: { merchantLocationKey },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async getInventoryLocation(merchantLocationKey: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async createInventoryLocation(
+    merchantLocationKey: string,
+    body: CreateInventoryLocationData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getInventoryLocation({ client: this.client, throwOnError: true, path: { merchantLocationKey }, headers: this.headers(requestOptions) })
+      createInventoryLocation({
+        client: this.client,
+        throwOnError: true,
+        path: { merchantLocationKey },
+        body,
+        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+      })
     );
   }
 
-  async disableInventoryLocation(merchantLocationKey: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async deleteInventoryLocation(
+    merchantLocationKey: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      disableInventoryLocation({ client: this.client, throwOnError: true, path: { merchantLocationKey }, headers: this.headers(requestOptions) })
+      deleteInventoryLocation({
+        client: this.client,
+        throwOnError: true,
+        path: { merchantLocationKey },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async enableInventoryLocation(merchantLocationKey: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async disableInventoryLocation(
+    merchantLocationKey: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      enableInventoryLocation({ client: this.client, throwOnError: true, path: { merchantLocationKey }, headers: this.headers(requestOptions) })
+      disableInventoryLocation({
+        client: this.client,
+        throwOnError: true,
+        path: { merchantLocationKey },
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async enableInventoryLocation(
+    merchantLocationKey: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      enableInventoryLocation({
+        client: this.client,
+        throwOnError: true,
+        path: { merchantLocationKey },
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async getInventoryLocations(
+    query?: GetInventoryLocationsData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getInventoryLocations({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
