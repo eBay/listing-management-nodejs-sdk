@@ -32,10 +32,16 @@ import {
   uploadPostOrderDocument,
   type CreateImageFromFileData,
   type CreateImageFromUrlData,
+  type GetImageData,
   type CreateVideoData,
+  type GetVideoData,
+  type UploadVideoData,
   type CreateDocumentData,
   type CreateDocumentFromUrlData,
+  type GetDocumentData,
   type UploadDocumentData,
+  type DownloadPostOrderDocumentData,
+  type RemovePostOrderDocumentData,
   type UploadPostOrderDocumentData,
 } from "../../generated/media/index.js";
 
@@ -76,7 +82,7 @@ export class MediaClient extends GeneratedRestClient {
   }
 
   async getImage(
-    imageId: string,
+    imageId: NonNullable<GetImageData["path"]>["image_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -106,7 +112,7 @@ export class MediaClient extends GeneratedRestClient {
   }
 
   async getVideo(
-    videoId: string,
+    videoId: NonNullable<GetVideoData["path"]>["video_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -121,10 +127,10 @@ export class MediaClient extends GeneratedRestClient {
   }
 
   async uploadVideo(
-    videoId: string,
-    contentType: string,
-    contentLength?: string,
-    contentRange?: string,
+    videoId: NonNullable<UploadVideoData["path"]>["video_id"],
+    contentType: NonNullable<UploadVideoData["headers"]>["Content-Type"],
+    contentLength?: NonNullable<UploadVideoData["headers"]>["Content-Length"],
+    contentRange?: NonNullable<UploadVideoData["headers"]>["Content-Range"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -169,7 +175,7 @@ export class MediaClient extends GeneratedRestClient {
   }
 
   async getDocument(
-    documentId: string,
+    documentId: NonNullable<GetDocumentData["path"]>["document_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -184,7 +190,7 @@ export class MediaClient extends GeneratedRestClient {
   }
 
   async uploadDocument(
-    documentId: string,
+    documentId: NonNullable<UploadDocumentData["path"]>["document_id"],
     body: UploadDocumentData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -201,7 +207,7 @@ export class MediaClient extends GeneratedRestClient {
   }
 
   async downloadPostOrderDocument(
-    documentId: string,
+    documentId: NonNullable<DownloadPostOrderDocumentData["path"]>["document_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -216,7 +222,7 @@ export class MediaClient extends GeneratedRestClient {
   }
 
   async removePostOrderDocument(
-    documentId: string,
+    documentId: NonNullable<RemovePostOrderDocumentData["path"]>["document_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {

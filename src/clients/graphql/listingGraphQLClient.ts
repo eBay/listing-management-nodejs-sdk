@@ -79,7 +79,6 @@ export class ListingGraphQLClient {
     this.sdk = getSdk(client, wrapper);
   }
 
-  // Resolves the bearer token and merges default with per-call headers before the typed call.
   private run<T>(
     call: (headers: Record<string, string>) => Promise<T>,
     accessToken?: string,

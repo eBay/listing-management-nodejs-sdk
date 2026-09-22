@@ -75,12 +75,4 @@ export class ListingManagementClient {
     this.stores = new StoresClient(merged, auth);
     this.graphql = new ListingGraphQLClient(new DynamicGraphQLClient(merged), merged);
   }
-
-  /**
-   * Releases held resources. fetch-based clients keep no connection pool, so this is a
-   * no-op; it exists so callers can share lifecycle code with the Java and Python SDKs.
-   */
-  async close(): Promise<void> {
-    return Promise.resolve();
-  }
 }

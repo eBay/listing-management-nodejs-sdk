@@ -42,17 +42,27 @@ import {
   getCustomerServiceMetricTask,
   type GetOrderTasksData,
   type CreateOrderTaskData,
+  type GetOrderTaskData,
   type GetInventoryTasksData,
   type CreateInventoryTaskData,
+  type GetInventoryTaskData,
   type GetSchedulesData,
   type CreateScheduleData,
+  type GetScheduleData,
   type UpdateScheduleData,
+  type DeleteScheduleData,
+  type GetLatestResultFileData,
+  type GetScheduleTemplateData,
   type GetScheduleTemplatesData,
   type GetTasksData,
   type CreateTaskData,
+  type GetInputFileData,
+  type GetResultFileData,
+  type GetTaskData,
   type UploadFileData,
   type GetCustomerServiceMetricTasksData,
   type CreateCustomerServiceMetricTaskData,
+  type GetCustomerServiceMetricTaskData,
 } from "../../generated/feed/index.js";
 
 /** Typed feed REST wrapper. One method per operationId over the generated hey-api client. */
@@ -92,7 +102,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getOrderTask(
-    taskId: string,
+    taskId: NonNullable<GetOrderTaskData["path"]>["task_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -137,7 +147,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getInventoryTask(
-    taskId: string,
+    taskId: NonNullable<GetInventoryTaskData["path"]>["task_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -182,7 +192,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getSchedule(
-    scheduleId: string,
+    scheduleId: NonNullable<GetScheduleData["path"]>["schedule_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -197,7 +207,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async updateSchedule(
-    scheduleId: string,
+    scheduleId: NonNullable<UpdateScheduleData["path"]>["schedule_id"],
     body: UpdateScheduleData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -214,7 +224,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async deleteSchedule(
-    scheduleId: string,
+    scheduleId: NonNullable<DeleteScheduleData["path"]>["schedule_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -229,7 +239,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getLatestResultFile(
-    scheduleId: string,
+    scheduleId: NonNullable<GetLatestResultFileData["path"]>["schedule_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -244,7 +254,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getScheduleTemplate(
-    scheduleTemplateId: string,
+    scheduleTemplateId: NonNullable<GetScheduleTemplateData["path"]>["schedule_template_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -290,8 +300,8 @@ export class FeedClient extends GeneratedRestClient {
 
   async createTask(
     body: CreateTaskData["body"],
-    xEbayCMarketplaceId: string,
-    acceptLanguage?: string,
+    xEbayCMarketplaceId: NonNullable<CreateTaskData["headers"]>["X-EBAY-C-MARKETPLACE-ID"],
+    acceptLanguage?: NonNullable<CreateTaskData["headers"]>["Accept-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -306,7 +316,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getInputFile(
-    taskId: string,
+    taskId: NonNullable<GetInputFileData["path"]>["task_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -321,7 +331,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getResultFile(
-    taskId: string,
+    taskId: NonNullable<GetResultFileData["path"]>["task_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -336,7 +346,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getTask(
-    taskId: string,
+    taskId: NonNullable<GetTaskData["path"]>["task_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -351,7 +361,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async uploadFile(
-    taskId: string,
+    taskId: NonNullable<UploadFileData["path"]>["task_id"],
     body: UploadFileData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -384,7 +394,7 @@ export class FeedClient extends GeneratedRestClient {
 
   async createCustomerServiceMetricTask(
     body: CreateCustomerServiceMetricTaskData["body"],
-    acceptLanguage: string,
+    acceptLanguage: NonNullable<CreateCustomerServiceMetricTaskData["headers"]>["Accept-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -399,7 +409,7 @@ export class FeedClient extends GeneratedRestClient {
   }
 
   async getCustomerServiceMetricTask(
-    taskId: string,
+    taskId: NonNullable<GetCustomerServiceMetricTaskData["path"]>["task_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {

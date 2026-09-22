@@ -28,6 +28,7 @@ import {
   type AddStoreCategoryData,
   type RenameStoreCategoryData,
   type DeleteStoreCategoryData,
+  type GetStoreTaskData,
   type MoveStoreCategoryData,
 } from "../../generated/stores/index.js";
 
@@ -66,7 +67,7 @@ export class StoresClient extends GeneratedRestClient {
   }
 
   async renameStoreCategory(
-    categoryId: string,
+    categoryId: NonNullable<RenameStoreCategoryData["path"]>["category_id"],
     body: RenameStoreCategoryData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -83,7 +84,7 @@ export class StoresClient extends GeneratedRestClient {
   }
 
   async deleteStoreCategory(
-    categoryId: string,
+    categoryId: NonNullable<DeleteStoreCategoryData["path"]>["category_id"],
     body: DeleteStoreCategoryData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -113,7 +114,7 @@ export class StoresClient extends GeneratedRestClient {
   }
 
   async getStoreTask(
-    taskId: string,
+    taskId: NonNullable<GetStoreTaskData["path"]>["task_id"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
