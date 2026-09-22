@@ -56,21 +56,37 @@ import {
   type BulkCreateOrReplaceInventoryItemData,
   type BulkGetInventoryItemData,
   type BulkUpdatePriceQuantityData,
+  type GetInventoryItemData,
   type CreateOrReplaceInventoryItemData,
+  type DeleteInventoryItemData,
   type GetInventoryItemsData,
+  type GetProductCompatibilityData,
   type CreateOrReplaceProductCompatibilityData,
+  type DeleteProductCompatibilityData,
+  type GetInventoryItemGroupData,
   type CreateOrReplaceInventoryItemGroupData,
+  type DeleteInventoryItemGroupData,
   type BulkMigrateListingData,
+  type GetSkuLocationMappingData,
   type CreateOrReplaceSkuLocationMappingData,
+  type DeleteSkuLocationMappingData,
   type BulkCreateOfferData,
   type BulkPublishOfferData,
   type GetOffersData,
   type CreateOfferData,
+  type GetOfferData,
   type UpdateOfferData,
+  type DeleteOfferData,
   type GetListingFeesData,
+  type PublishOfferData,
   type PublishOfferByInventoryItemGroupData,
+  type WithdrawOfferData,
   type WithdrawOfferByInventoryItemGroupData,
+  type GetInventoryLocationData,
   type CreateInventoryLocationData,
+  type DeleteInventoryLocationData,
+  type DisableInventoryLocationData,
+  type EnableInventoryLocationData,
   type GetInventoryLocationsData,
   type UpdateInventoryLocationData,
 } from "../../generated/inventory/index.js";
@@ -83,7 +99,7 @@ export class InventoryClient extends GeneratedRestClient {
 
   async bulkCreateOrReplaceInventoryItem(
     body: BulkCreateOrReplaceInventoryItemData["body"],
-    contentLanguage: string,
+    contentLanguage: NonNullable<BulkCreateOrReplaceInventoryItemData["headers"]>["Content-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -128,7 +144,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async getInventoryItem(
-    sku: string,
+    sku: NonNullable<GetInventoryItemData["path"]>["sku"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -143,9 +159,9 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async createOrReplaceInventoryItem(
-    sku: string,
+    sku: NonNullable<CreateOrReplaceInventoryItemData["path"]>["sku"],
     body: CreateOrReplaceInventoryItemData["body"],
-    contentLanguage: string,
+    contentLanguage: NonNullable<CreateOrReplaceInventoryItemData["headers"]>["Content-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -161,7 +177,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async deleteInventoryItem(
-    sku: string,
+    sku: NonNullable<DeleteInventoryItemData["path"]>["sku"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -191,7 +207,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async getProductCompatibility(
-    sku: string,
+    sku: NonNullable<GetProductCompatibilityData["path"]>["sku"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -206,9 +222,9 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async createOrReplaceProductCompatibility(
-    sku: string,
+    sku: NonNullable<CreateOrReplaceProductCompatibilityData["path"]>["sku"],
     body: CreateOrReplaceProductCompatibilityData["body"],
-    contentLanguage: string,
+    contentLanguage: NonNullable<CreateOrReplaceProductCompatibilityData["headers"]>["Content-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -224,7 +240,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async deleteProductCompatibility(
-    sku: string,
+    sku: NonNullable<DeleteProductCompatibilityData["path"]>["sku"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -239,7 +255,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async getInventoryItemGroup(
-    inventoryItemGroupKey: string,
+    inventoryItemGroupKey: NonNullable<GetInventoryItemGroupData["path"]>["inventoryItemGroupKey"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -254,9 +270,9 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async createOrReplaceInventoryItemGroup(
-    inventoryItemGroupKey: string,
+    inventoryItemGroupKey: NonNullable<CreateOrReplaceInventoryItemGroupData["path"]>["inventoryItemGroupKey"],
     body: CreateOrReplaceInventoryItemGroupData["body"],
-    contentLanguage: string,
+    contentLanguage: NonNullable<CreateOrReplaceInventoryItemGroupData["headers"]>["Content-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -272,7 +288,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async deleteInventoryItemGroup(
-    inventoryItemGroupKey: string,
+    inventoryItemGroupKey: NonNullable<DeleteInventoryItemGroupData["path"]>["inventoryItemGroupKey"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -302,8 +318,8 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async getSkuLocationMapping(
-    listingId: string,
-    sku: string,
+    listingId: NonNullable<GetSkuLocationMappingData["path"]>["listingId"],
+    sku: NonNullable<GetSkuLocationMappingData["path"]>["sku"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -318,8 +334,8 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async createOrReplaceSkuLocationMapping(
-    listingId: string,
-    sku: string,
+    listingId: NonNullable<CreateOrReplaceSkuLocationMappingData["path"]>["listingId"],
+    sku: NonNullable<CreateOrReplaceSkuLocationMappingData["path"]>["sku"],
     body: CreateOrReplaceSkuLocationMappingData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -336,8 +352,8 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async deleteSkuLocationMapping(
-    listingId: string,
-    sku: string,
+    listingId: NonNullable<DeleteSkuLocationMappingData["path"]>["listingId"],
+    sku: NonNullable<DeleteSkuLocationMappingData["path"]>["sku"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -353,7 +369,7 @@ export class InventoryClient extends GeneratedRestClient {
 
   async bulkCreateOffer(
     body: BulkCreateOfferData["body"],
-    contentLanguage: string,
+    contentLanguage: NonNullable<BulkCreateOfferData["headers"]>["Content-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -399,7 +415,7 @@ export class InventoryClient extends GeneratedRestClient {
 
   async createOffer(
     body: CreateOfferData["body"],
-    contentLanguage: string,
+    contentLanguage: NonNullable<CreateOfferData["headers"]>["Content-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -414,7 +430,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async getOffer(
-    offerId: string,
+    offerId: NonNullable<GetOfferData["path"]>["offerId"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -429,9 +445,9 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async updateOffer(
-    offerId: string,
+    offerId: NonNullable<UpdateOfferData["path"]>["offerId"],
     body: UpdateOfferData["body"],
-    contentLanguage: string,
+    contentLanguage: NonNullable<UpdateOfferData["headers"]>["Content-Language"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -447,7 +463,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async deleteOffer(
-    offerId: string,
+    offerId: NonNullable<DeleteOfferData["path"]>["offerId"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -477,7 +493,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async publishOffer(
-    offerId: string,
+    offerId: NonNullable<PublishOfferData["path"]>["offerId"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -507,7 +523,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async withdrawOffer(
-    offerId: string,
+    offerId: NonNullable<WithdrawOfferData["path"]>["offerId"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -537,7 +553,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async getInventoryLocation(
-    merchantLocationKey: string,
+    merchantLocationKey: NonNullable<GetInventoryLocationData["path"]>["merchantLocationKey"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -552,7 +568,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async createInventoryLocation(
-    merchantLocationKey: string,
+    merchantLocationKey: NonNullable<CreateInventoryLocationData["path"]>["merchantLocationKey"],
     body: CreateInventoryLocationData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -569,7 +585,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async deleteInventoryLocation(
-    merchantLocationKey: string,
+    merchantLocationKey: NonNullable<DeleteInventoryLocationData["path"]>["merchantLocationKey"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -584,7 +600,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async disableInventoryLocation(
-    merchantLocationKey: string,
+    merchantLocationKey: NonNullable<DisableInventoryLocationData["path"]>["merchantLocationKey"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -599,7 +615,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async enableInventoryLocation(
-    merchantLocationKey: string,
+    merchantLocationKey: NonNullable<EnableInventoryLocationData["path"]>["merchantLocationKey"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -629,7 +645,7 @@ export class InventoryClient extends GeneratedRestClient {
   }
 
   async updateInventoryLocation(
-    merchantLocationKey: string,
+    merchantLocationKey: NonNullable<UpdateInventoryLocationData["path"]>["merchantLocationKey"],
     body: UpdateInventoryLocationData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
