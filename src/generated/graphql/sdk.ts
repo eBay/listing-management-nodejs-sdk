@@ -21,7 +21,7 @@ import { gql } from 'graphql-tag';
 type GraphQLClientRequestHeaders = RequestOptions['requestHeaders'];
 /** This type is used to update the price and/or quantity of items in fixed price listings. Up to four items can be updated in a single **bulkUpdateInventory** mutation. */
 export type BulkUpdateInventoryInput = {
-  /** This array is used to update the price and/or quantity for one to four items in fixed price listings. For each item identified in the array, either the price, the quantity, or both fields must be included. These items can all be separate SKUs in the same multiple-SKU listing, items in four different listings, or a combination of the two. */
+  /** This array is used to update the price and/or quantity for one to four items in fixed price listings. For each item identified in the array, either the price, the quantity, or both fields must be included. These items can all be separate SKUs in the same multiple-SKU listing, items in four different listings, or a combination of the two.  */
   inventory: Array<UpdateInventoryInput>;
 };
 
@@ -33,12 +33,8 @@ export type BusinessPolicyMarketplace =
   | 'EBAY_AU'
   /** This value indicates the applicable marketplace is Dutch language version of eBay Belgium. */
   | 'EBAY_BE'
-  /** This value indicates the applicable marketplace is French language version of eBay Belgium. */
-  | 'EBAY_BEFR'
   /** This value indicates the applicable marketplace is English language version of eBay Canada. */
   | 'EBAY_CA'
-  /** This value indicates the applicable marketplace is French language version of eBay Canada. */
-  | 'EBAY_CAFR'
   /** This value indicates the applicable marketplace is eBay Switzerland. */
   | 'EBAY_CH'
   /** This value indicates the applicable marketplace is eBay Germany. */
@@ -66,514 +62,512 @@ export type BusinessPolicyMarketplace =
   /** This value indicates the applicable marketplace is eBay Singapore. */
   | 'EBAY_SG'
   /** This value indicates the applicable marketplace is eBay US. */
-  | 'EBAY_US'
-  /** This value indicates the applicable marketplace is eBay US Motors. */
-  | 'EBAY_US_MOTORS';
+  | 'EBAY_US';
 
 /**
  * This enumerated type provides continent codes for geographic identification.
  *
- * **Note**: These codes are used to specify continents for shipping and location purposes. The values may change in future releases.
+ * **Note:** These codes are used to specify continents for shipping and location purposes. The values may change in future releases.
  */
 export type ContinentCode =
-  /** This value indicates that the included or excluded shipping region/location is the continent of Africa. */
+  /** Africa */
   | 'AFRICA'
-  /** This value indicates that the included or excluded shipping region/location is the continent of Asia. */
+  /** Asia */
   | 'ASIA'
-  /** This value indicates that the included or excluded shipping region/location is the continent of Europe. */
+  /** Europe */
   | 'EUROPE'
-  /** This value indicates that the included or excluded shipping region/location is the continent of North America. */
+  /** North America */
   | 'NORTH_AMERICA'
-  /** This value indicates that the included or excluded shipping region/location is the continent of South America. */
+  /** South America */
   | 'SOUTH_AMERICA';
 
-/** This enumerated type contains a list of ISO 3166 standard two-letter codes that represent countries around the world. */
+/** This enumerated type provides supported ISO 3166-1 alpha-2 country codes. */
 export type CountryAlpha2Code =
-  /** Andorra. */
+  /** Andorra */
   | 'AD'
-  /** United Arab Emirates. */
+  /** United Arab Emirates */
   | 'AE'
-  /** Afghanistan. */
+  /** Afghanistan */
   | 'AF'
-  /** Antigua and Barbuda. */
+  /** Antigua and Barbuda */
   | 'AG'
-  /** Anguilla. */
+  /** Anguilla */
   | 'AI'
-  /** Albania. */
+  /** Albania */
   | 'AL'
-  /** Armenia. */
+  /** Armenia */
   | 'AM'
-  /** Angola. */
+  /** Angola */
   | 'AO'
-  /** Antarctica. */
+  /** Antarctica */
   | 'AQ'
-  /** Argentina. */
+  /** Argentina */
   | 'AR'
-  /** American Samoa. */
+  /** American Samoa */
   | 'AS'
-  /** Austria. */
+  /** Austria */
   | 'AT'
-  /** Australia. */
+  /** Australia */
   | 'AU'
-  /** Aruba. */
+  /** Aruba */
   | 'AW'
-  /** Aland Islands. */
+  /** Aland Islands */
   | 'AX'
-  /** Azerbaijan. */
+  /** Azerbaijan */
   | 'AZ'
-  /** Bosnia and Herzegovina. */
+  /** Bosnia and Herzegovina */
   | 'BA'
-  /** Barbados. */
+  /** Barbados */
   | 'BB'
-  /** Bangladesh. */
+  /** Bangladesh */
   | 'BD'
-  /** Belgium. */
+  /** Belgium */
   | 'BE'
-  /** Burkina Faso. */
+  /** Burkina Faso */
   | 'BF'
-  /** Bulgaria. */
+  /** Bulgaria */
   | 'BG'
-  /** Bahrain. */
+  /** Bahrain */
   | 'BH'
-  /** Burundi. */
+  /** Burundi */
   | 'BI'
-  /** Benin. */
+  /** Benin */
   | 'BJ'
-  /** Burundi. */
+  /** Saint Barthélemy */
   | 'BL'
-  /** Bermuda. */
+  /** Bermuda */
   | 'BM'
-  /** Brunei Darussalam. */
+  /** Brunei Darussalam */
   | 'BN'
-  /** Bolivia. */
+  /** Bolivia */
   | 'BO'
-  /** Bonaire, Sint Eustatius and Saba. */
+  /** Bonaire, Sint Eustatius and Saba */
   | 'BQ'
-  /** Brazil. */
+  /** Brazil */
   | 'BR'
-  /** Bahamas. */
+  /** Bahamas */
   | 'BS'
-  /** Bhutan. */
+  /** Bhutan */
   | 'BT'
-  /** Bouvet Island. */
+  /** Bouvet Island */
   | 'BV'
-  /** Botswana. */
+  /** Botswana */
   | 'BW'
-  /** Belarus. */
+  /** Belarus */
   | 'BY'
-  /** Belize. */
+  /** Belize */
   | 'BZ'
-  /** Canada. */
+  /** Canada */
   | 'CA'
-  /** Cocos (Keeling) Islands. */
+  /** Cocos (Keeling) Islands */
   | 'CC'
-  /** Congo, The Democratic Republic of the. */
+  /** Congo, Democratic Republic of the (formerly Zaire) */
   | 'CD'
-  /** Central African Republic. */
+  /** Central African Republic */
   | 'CF'
-  /** Congo. */
+  /** Congo, Republic of the */
   | 'CG'
-  /** Switzerland. */
+  /** Switzerland */
   | 'CH'
-  /** Cote d'Ivoire. */
+  /** Côte d'Ivoire */
   | 'CI'
-  /** Cook Islands. */
+  /** Cook Islands */
   | 'CK'
-  /** Chile. */
+  /** Chile */
   | 'CL'
-  /** Cameroon. */
+  /** Cameroon */
   | 'CM'
-  /** China. */
+  /** China */
   | 'CN'
-  /** Colombia. */
+  /** Colombia */
   | 'CO'
-  /** Costa Rica. */
+  /** Costa Rica */
   | 'CR'
-  /** Cape Verde. */
+  /** Cabo Verde */
   | 'CV'
-  /** Curaçao. */
+  /** Curaçao */
   | 'CW'
-  /** Christmas Island. */
+  /** Christmas Island */
   | 'CX'
-  /** Cyprus. */
+  /** Cyprus */
   | 'CY'
-  /** Czech Republic. */
+  /** Czechia */
   | 'CZ'
-  /** Germany. */
+  /** Germany */
   | 'DE'
-  /** Djibouti. */
+  /** Djibouti */
   | 'DJ'
-  /** Denmark. */
+  /** Denmark */
   | 'DK'
-  /** Dominica. */
+  /** Dominica */
   | 'DM'
-  /** Dominican Republic. */
+  /** Dominican Republic */
   | 'DO'
-  /** Algeria. */
+  /** Algeria */
   | 'DZ'
-  /** Ecuador. */
+  /** Ecuador */
   | 'EC'
-  /** Estonia. */
+  /** Estonia */
   | 'EE'
-  /** Egypt. */
+  /** Egypt */
   | 'EG'
-  /** Western Sahara. */
+  /** Western Sahara */
   | 'EH'
-  /** Eritrea. */
+  /** Eritrea */
   | 'ER'
-  /** Spain. */
+  /** Spain */
   | 'ES'
-  /** Ethiopia. */
+  /** Ethiopia */
   | 'ET'
-  /** Finland. */
+  /** Finland */
   | 'FI'
-  /** Fiji. */
+  /** Fiji */
   | 'FJ'
-  /** Falkland Islands (Malvinas). */
+  /** Falkland Islands (Islas Malvinas) */
   | 'FK'
-  /** Federated States of Micronesia. */
+  /** Micronesia */
   | 'FM'
-  /** Faroe Islands. */
+  /** Faroe Islands */
   | 'FO'
-  /** France. */
+  /** France */
   | 'FR'
-  /** Gabon. */
+  /** Gabon */
   | 'GA'
-  /** United Kingdom. */
+  /** United Kingdom */
   | 'GB'
-  /** Grenada. */
+  /** Grenada */
   | 'GD'
-  /** Georgia. */
+  /** Georgia */
   | 'GE'
-  /** French Guiana. */
+  /** French Guiana */
   | 'GF'
-  /** Guernsey. */
+  /** Guernsey */
   | 'GG'
-  /** Ghana. */
+  /** Ghana */
   | 'GH'
-  /** Gibraltar. */
+  /** Gibraltar */
   | 'GI'
-  /** Greenland. */
+  /** Greenland */
   | 'GL'
-  /** Gambia. */
+  /** Gambia */
   | 'GM'
-  /** Guinea. */
+  /** Guinea */
   | 'GN'
-  /** Guadeloupe. */
+  /** Guadeloupe */
   | 'GP'
-  /** Equatorial Guinea. */
+  /** Equatorial Guinea */
   | 'GQ'
-  /** Greece. */
+  /** Greece */
   | 'GR'
-  /** South Georgia and the South Sandwich Islands. */
+  /** South Georgia and the South Sandwich Islands */
   | 'GS'
-  /** Guatemala. */
+  /** Guatemala */
   | 'GT'
-  /** Guam. */
+  /** Guam */
   | 'GU'
-  /** Guinea-Bissau. */
+  /** Guinea-Bissau */
   | 'GW'
-  /** Guyana. */
+  /** Guyana */
   | 'GY'
-  /** Hong Kong. */
+  /** Hong Kong */
   | 'HK'
-  /** Heard Island and McDonald Islands. */
+  /** Heard Island and McDonald Islands */
   | 'HM'
-  /** Honduras. */
+  /** Honduras */
   | 'HN'
-  /** Croatia. */
+  /** Croatia */
   | 'HR'
-  /** Haiti. */
+  /** Haiti */
   | 'HT'
-  /** Hungary. */
+  /** Hungary */
   | 'HU'
-  /** Indonesia. */
+  /** Indonesia */
   | 'ID'
-  /** Ireland. */
+  /** Ireland */
   | 'IE'
-  /** Israel. */
+  /** Israel */
   | 'IL'
-  /** Isle of Man. */
+  /** Isle of Man */
   | 'IM'
-  /** India. */
+  /** India */
   | 'IN'
-  /** British Indian Ocean Territory. */
+  /** British Indian Ocean Territory */
   | 'IO'
-  /** Iraq. */
+  /** Iraq */
   | 'IQ'
-  /** Iceland. */
+  /** Iceland */
   | 'IS'
-  /** Italy. */
+  /** Italy */
   | 'IT'
-  /** Jersey. */
+  /** Jersey */
   | 'JE'
-  /** Jamaica. */
+  /** Jamaica */
   | 'JM'
-  /** Jordan. */
+  /** Jordan */
   | 'JO'
-  /** Japan. */
+  /** Japan */
   | 'JP'
-  /** Kenya. */
+  /** Kenya */
   | 'KE'
-  /** Kyrgyzstan. */
+  /** Kyrgyzstan */
   | 'KG'
-  /** Cambodia. */
+  /** Cambodia */
   | 'KH'
-  /** Kiribati. */
+  /** Kiribati */
   | 'KI'
-  /** Comoros. */
+  /** Comoros */
   | 'KM'
-  /** Saint Kitts and Nevis. */
+  /** Saint Kitts and Nevis */
   | 'KN'
-  /** Republic of Korea. */
+  /** South Korea */
   | 'KR'
-  /** Kuwait. */
+  /** Kuwait */
   | 'KW'
-  /** Cayman Islands. */
+  /** Cayman Islands */
   | 'KY'
-  /** Kazakhstan. */
+  /** Kazakhstan */
   | 'KZ'
-  /** Lao People's Democratic Republic. */
+  /** Laos */
   | 'LA'
-  /** Lebanon. */
+  /** Lebanon */
   | 'LB'
-  /** Saint Lucia. */
+  /** Saint Lucia */
   | 'LC'
-  /** Liechtenstein. */
+  /** Liechtenstein */
   | 'LI'
-  /** Sri Lanka. */
+  /** Sri Lanka */
   | 'LK'
-  /** Liberia. */
+  /** Liberia */
   | 'LR'
-  /** Lesotho. */
+  /** Lesotho */
   | 'LS'
-  /** Lithuania. */
+  /** Lithuania */
   | 'LT'
-  /** Luxembourg. */
+  /** Luxembourg */
   | 'LU'
-  /** Latvia. */
+  /** Latvia */
   | 'LV'
-  /** Libyan Arab Jamahiriya. */
+  /** Libya */
   | 'LY'
-  /** Morocco. */
+  /** Morocco */
   | 'MA'
-  /** Monaco. */
+  /** Monaco */
   | 'MC'
-  /** Republic of Moldova. */
+  /** Moldova */
   | 'MD'
-  /** Montenegro. */
+  /** Montenegro */
   | 'ME'
-  /** SAINT MARTIN */
+  /** Saint Martin (French part) */
   | 'MF'
-  /** Madagascar. */
+  /** Madagascar */
   | 'MG'
-  /** Marshall Islands. */
+  /** Marshall Islands */
   | 'MH'
-  /** The Former Yugoslav Republic of Macedonia. */
+  /** North Macedonia */
   | 'MK'
-  /** Mali. */
+  /** Mali */
   | 'ML'
-  /** Myanmar. */
+  /** Myanmar */
   | 'MM'
-  /** Mongolia. */
+  /** Mongolia */
   | 'MN'
-  /** Macao. */
+  /** Macao */
   | 'MO'
-  /** Northern Mariana Islands. */
+  /** Northern Mariana Islands */
   | 'MP'
-  /** Martinique. */
+  /** Martinique */
   | 'MQ'
-  /** Mauritania. */
+  /** Mauritania */
   | 'MR'
-  /** Montserrat. */
+  /** Montserrat */
   | 'MS'
-  /** Malta. */
+  /** Malta */
   | 'MT'
-  /** Mauritius. */
+  /** Mauritius */
   | 'MU'
-  /** Maldives. */
+  /** Maldives */
   | 'MV'
-  /** Malawi. */
+  /** Malawi */
   | 'MW'
-  /** Mexico. */
+  /** Mexico */
   | 'MX'
-  /** Malaysia. */
+  /** Malaysia */
   | 'MY'
-  /** Mozambique. */
+  /** Mozambique */
   | 'MZ'
-  /** Namibia. */
+  /** Namibia */
   | 'NA'
-  /** New Caledonia. */
+  /** New Caledonia */
   | 'NC'
-  /** Niger. */
+  /** Niger */
   | 'NE'
-  /** Norfolk Island. */
+  /** Norfolk Island */
   | 'NF'
-  /** Nigeria. */
+  /** Nigeria */
   | 'NG'
-  /** Nicaragua. */
+  /** Nicaragua */
   | 'NI'
-  /** Netherlands. */
+  /** Netherlands */
   | 'NL'
-  /** Norway. */
+  /** Norway */
   | 'NO'
-  /** Nepal. */
+  /** Nepal */
   | 'NP'
-  /** Nauru. */
+  /** Nauru */
   | 'NR'
-  /** Niue. */
+  /** Niue */
   | 'NU'
-  /** New Zealand. */
+  /** New Zealand */
   | 'NZ'
-  /** Oman. */
+  /** Oman */
   | 'OM'
-  /** Panama. */
+  /** Panama */
   | 'PA'
-  /** Peru. */
+  /** Peru */
   | 'PE'
-  /** French Polynesia. Includes Tahiti. */
+  /** French Polynesia */
   | 'PF'
-  /** Papua New Guinea. */
+  /** Papua New Guinea */
   | 'PG'
-  /** Philippines. */
+  /** Philippines */
   | 'PH'
-  /** Pakistan. */
+  /** Pakistan */
   | 'PK'
-  /** Poland. */
+  /** Poland */
   | 'PL'
-  /** Saint Pierre and Miquelon. */
+  /** Saint Pierre and Miquelon */
   | 'PM'
-  /** Pitcairn. */
+  /** Pitcairn Islands */
   | 'PN'
-  /** Puerto Rico. */
+  /** Puerto Rico */
   | 'PR'
-  /** Palestinian territory, Occupied. */
+  /** Palestine, State of */
   | 'PS'
-  /** Portugal. */
+  /** Portugal */
   | 'PT'
-  /** Palau. */
+  /** Palau */
   | 'PW'
-  /** Paraguay. */
+  /** Paraguay */
   | 'PY'
-  /** Qatar. */
+  /** Qatar */
   | 'QA'
-  /** Reunion. */
+  /** Réunion */
   | 'RE'
-  /** Romania. */
+  /** Romania */
   | 'RO'
-  /** Serbia. */
+  /** Serbia */
   | 'RS'
-  /** Russian Federation. */
+  /** Russian Federation */
   | 'RU'
-  /** Rwanda. */
+  /** Rwanda */
   | 'RW'
-  /** Saudi Arabia. */
+  /** Saudi Arabia */
   | 'SA'
-  /** Solomon Islands. */
+  /** Solomon Islands */
   | 'SB'
-  /** Seychelles. */
+  /** Seychelles */
   | 'SC'
-  /** Sweden. */
+  /** Sweden */
   | 'SE'
-  /** Singapore. */
+  /** Singapore */
   | 'SG'
-  /** Saint Helena. */
+  /** Saint Helena */
   | 'SH'
-  /** Slovenia. */
+  /** Slovenia */
   | 'SI'
-  /** Svalbard and Jan Mayen. */
+  /** Svalbard and Jan Mayen */
   | 'SJ'
-  /** Slovakia. */
+  /** Slovakia */
   | 'SK'
-  /** Sierra Leone. */
+  /** Sierra Leone */
   | 'SL'
-  /** San Marino. */
+  /** San Marino */
   | 'SM'
-  /** Senegal. */
+  /** Senegal */
   | 'SN'
-  /** Somalia. */
+  /** Somalia */
   | 'SO'
-  /** Suriname. */
+  /** Suriname */
   | 'SR'
-  /** Sao Tome and Principe. */
+  /** Sao Tome and Principe */
   | 'ST'
-  /** El Salvador. */
+  /** El Salvador */
   | 'SV'
-  /** Sint Maarten. */
+  /** Sint Maarten (Dutch part) */
   | 'SX'
-  /** Swaziland. */
+  /** Swaziland */
   | 'SZ'
-  /** Turks and Caicos Islands. */
+  /** Turks and Caicos Islands */
   | 'TC'
-  /** Chad. */
+  /** Chad */
   | 'TD'
-  /** French Southern Territories. */
+  /** French Southern Territories */
   | 'TF'
-  /** Togo. */
+  /** Togo */
   | 'TG'
-  /** Thailand. */
+  /** Thailand */
   | 'TH'
-  /** Tajikistan. */
+  /** Tajikistan */
   | 'TJ'
-  /** Tokelau. */
+  /** Tokelau */
   | 'TK'
-  /** Tokelau. */
+  /** Timor-Leste */
   | 'TL'
-  /** Turkmenistan. */
+  /** Turkmenistan */
   | 'TM'
-  /** Tunisia. */
+  /** Tunisia */
   | 'TN'
-  /** Tonga. */
+  /** Tonga */
   | 'TO'
-  /** Turkey. */
+  /** Turkey */
   | 'TR'
-  /** Trinidad and Tobago. */
+  /** Trinidad and Tobago */
   | 'TT'
-  /** Tuvalu. */
+  /** Tuvalu */
   | 'TV'
-  /** Taiwan, Province of China. */
+  /** Taiwan */
   | 'TW'
-  /** Tanzania, United Republic of. */
+  /** Tanzania */
   | 'TZ'
-  /** Ukraine. */
+  /** Ukraine */
   | 'UA'
-  /** Uganda. */
+  /** Uganda */
   | 'UG'
-  /** United States Minor Outlying Islands. */
+  /** United States Minor Outlying Islands */
   | 'UM'
-  /** United States. */
+  /** United States */
   | 'US'
-  /** Uruguay. */
+  /** Uruguay */
   | 'UY'
-  /** Uzbekistan. */
+  /** Uzbekistan */
   | 'UZ'
-  /** Holy See (Vatican City state). */
+  /** Vatican City State */
   | 'VA'
-  /** Saint Vincent and the Grenadines. */
+  /** Saint Vincent and the Grenadines */
   | 'VC'
-  /** Venezuela. */
+  /** Venezuela */
   | 'VE'
-  /** Virgin Islands, British. */
+  /** British Virgin Islands */
   | 'VG'
-  /** Virgin Islands, U.S. */
+  /** Virgin Islands (US) */
   | 'VI'
-  /** Vietnam. */
+  /** Viet Nam */
   | 'VN'
-  /** Vanuatu. */
+  /** Vanuatu */
   | 'VU'
-  /** Wallis and Futuna. */
+  /** Wallis and Futuna */
   | 'WF'
-  /** Samoa. */
+  /** Samoa */
   | 'WS'
-  /** Yemen. */
+  /** Yemen */
   | 'YE'
-  /** Mayotte. */
+  /** Mayotte */
   | 'YT'
-  /** South Africa. */
+  /** South Africa */
   | 'ZA'
-  /** Zambia. */
+  /** Zambia */
   | 'ZM'
-  /** Zimbabwe. */
+  /** Zimbabwe */
   | 'ZW';
 
 /** This type is used to provide auction-specific price settings for auction listings. Not applicable for multiple-SKU listings. */
@@ -586,18 +580,15 @@ export type CreateListingAuctionPriceInput = {
 
 /** This type is used if the seller wishes to make the Best Offer feature available for a fixed price or auction listing. Optionally, 'auto accept' and/or 'auto decline' price thresholds can be set up so a Best Offer can be automatically accepted or declined based on the value of the Best Offer. */
 export type CreateListingBestOfferTermsInput = {
-  /** Include this field and set its value to a price at which Best Offers will be automatically accepted by the seller if they meet or exceed the price. For this field to have an effect, the listing category must support the Best Offer auto-accept feature and the corresponding **bestOfferEnabled** field must be included and set to `true`. */
+  /** Include this field and set its value to a price at which Best Offers will be automatically accepted by the seller if they meet or exceed the price. For this field to have an effect, the listing category must support the Best Offer auto-accept feature and the corresponding **bestOfferEnabled** field must be included and set to 'true'. */
   autoAcceptThreshold?: unknown;
   /** Include this field and set its value to a price at which Best Offers will be automatically declined by the seller if the price is at or below this value. For this field to have an effect, the listing category must support the Best Offer auto-decline feature and the corresponding **bestOfferEnabled** field must be included and set to true. */
   autoDeclineThreshold?: unknown;
   /**
-   * This field enables or disables the Best Offer feature for a fixed-price or auction listing. If set to `true`, the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to `false`, or omitted, the Best Offer feature is disabled.
-   *
-   * **Note**: For auction listings, the Buy It Now and Best Offer features cannot be used simultaneously.
-   *
-   * **Note**: If Best Offer is enabled for an auction listing, it is automatically disabled as soon as the listing receives a qualifying bid, and any pending offers or counteroffers are invalidated.
-   *
-   * **Default**: false
+   * This field enables or disables the Best Offer feature for a fixed-price or auction listing. If set to 'true', the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to 'false', or omitted, the Best Offer feature is disabled.
+   * **Note** For auction listings, the Buy It Now and Best Offer features cannot be used simultaneously.
+   * **Note** If Best Offer is enabled for an auction listing, it is automatically disabled as soon as the listing receives a qualifying bid, and any pending offers or counteroffers are invalidated.
+   * **Default value**: false
    */
   bestOfferEnabled?: boolean | null | undefined;
 };
@@ -606,34 +597,29 @@ export type CreateListingBestOfferTermsInput = {
 export type CreateListingBusinessEntityAddressInput = {
   /**
    * This field sets the first line of the entity's street address.
-   *
-   * **Maximum length**: 180 characters
+   * **Max length**: 180 characters.
    */
   addressLine1: string;
   /**
    * This field sets the second line of the entity's street address. This field is not always used, but can be used for secondary address information such as 'Suite Number' or 'Apt Number'.
-   *
-   * **Maximum length**: 180 characters
+   * **Max length**: 180 characters.
    */
   addressLine2?: string | null | undefined;
   /**
    * This field sets the city of the entity's street address.
-   *
-   * **Maximum length**: 64 characters
+   * **Max length**: 64 characters.
    */
   city: string;
   /** This field sets the two-letter ISO 3166-1 standard abbreviation of the country of the entity's address. */
   country: CountryAlpha2Code;
   /**
    * This field sets the postal code of the entity's street address.
-   *
-   * **Maximum length**: 9 characters
+   * **Max length**: 9 characters.
    */
   postalCode: string;
   /**
    * This field sets the state or province of the entity's street address.
-   *
-   * **Maximum length**: 64 characters
+   * **Max length**: 64 characters.
    */
   stateOrProvince?: string | null | undefined;
 };
@@ -642,20 +628,17 @@ export type CreateListingBusinessEntityAddressInput = {
 export type CreateListingBusinessEntityContactInput = {
   /**
    * This field is used to specify the entity's URL for their online Contact Us/Support page.
-   *
-   * **Maximum length**: 250 characters
+   * **Max length**: 250 characters.
    */
   contactUrl?: unknown;
   /**
    * This field is used to specify the entity's email address.
-   *
-   * **Maximum length**: 180 characters
+   * **Max length**: 180 characters.
    */
   email?: string | null | undefined;
   /**
    * This field is used to specify the entity's phone number.
-   *
-   * **Maximum length**: 64 characters
+   * **Max length**: 64 characters.
    */
   phone?: string | null | undefined;
 };
@@ -663,18 +646,16 @@ export type CreateListingBusinessEntityContactInput = {
 /** This type is used to block/disable a seller's account-level buyer restrictions and/or set a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
 export type CreateListingBuyerRestrictionsInput = {
   /**
-   * This field can be included and set to `true` if the seller wishes to disable all buyer restrictions (that are set in the seller's account) for the listing.
-   *
-   * **Default**: false
+   * This field can be included and set to 'true' if the seller wishes to disable all buyer restrictions (that are set in the seller's account) for the listing.
+   * **Default value**: false
    */
   disableBuyerRestrictions?: boolean | null | undefined;
-  /** This field is used to set the maximum quantity of items that a single buyer may purchase during the duration of a fixed price listing (single or multiple-SKU). The buyer is blocked from the purchase if that buyer is attempting to purchase a quantity of items that will exceed this value. Previous purchases made by the buyer are taken into account. For example, if **quantityLimitPerBuyer** is set to `5` for a listing, and *Buyer1* purchases a quantity of three in a previous sale, *Buyer1* is only allowed to purchase an additional quantity of two in subsequent orders on the same listing. */
+  /** This field is used to set the maximum quantity of items that a single buyer may purchase during the duration of a fixed price listing (single or multiple-SKU). The buyer is blocked from the purchase if that buyer is attempting to purchase a quantity of items that will exceed this value. Previous purchases made by the buyer are taken into account. For example, if **quantityLimitPerBuyer** is set to '5' for a listing, and *Buyer1* purchases a quantity of three in a previous sale, *Buyer1* is only allowed to purchase an additional quantity of two in subsequent orders on the same listing. */
   quantityLimitPerBuyer?: number | null | undefined;
 };
 
 /**
  * This type is used if the seller wishes to donate a set percentage of each sale on the listing to a non-profit organization that is registered to receive donations on eBay's platform.
- *
  * **Note**: **eBay for Charity** is only supported on the eBay US, eBay UK, eBay Germany, and eBay Canada marketplaces.
  */
 export type CreateListingCharityInput = {
@@ -682,10 +663,8 @@ export type CreateListingCharityInput = {
   charityOrganizationId: string | number;
   /**
    * This field sets the percentage of the purchase price that the seller chooses to donate to the selected non-profit organization for each sale generated by the listing. An integer value is used here with supported values ranging from 10 to 100. Within this range, only increments of 5 can be used, so 15, 20, 25, etc.
-   *
-   * **Minimum value**: 10
-   *
-   * **Maximum value**: 100
+   * **Min value**: 10
+   * **Max value**: 100
    */
   donationPercentage: number;
 };
@@ -701,31 +680,25 @@ export type CreateListingCountryPolicyInput = {
 /** This type is used to specify global or country-specific product compliance and/or takeback policies for a listing. */
 export type CreateListingCustomPoliciesInput = {
   /**
-   * This array is used to specify one or more global product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. The product compliance policies set with this array will apply to all countries where the seller operates. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies should be set with the **regionalProductCompliancePolicies** object instead.
-   *
+   * This array is used to specify one or more global product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. The product compliance policies set with this array will apply to all countries where the seller operates. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies should be set with the **regionalProductCompliancePolicies** container instead.
    * **Note**: The maximum number of product compliance policies allowed per listing is 6.
    */
   productCompliancePolicyIds?: Array<string | number> | null | undefined;
   /**
-   * This object is used specify one or more country-specific product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies may be needed where countries might have special legal/regulatory requirements. For example, if you sell batteries in a country requiring disclosures that apply only to that country, a country-specific product compliance policy could contain this information. If country-specific policies are not needed, use the **productCompliancePolicyIds** array instead.
-   *
-   * **Maximum number of product compliance policies allowed per marketplace**: 6 (with supported countries being GB, DE, FR, IT, and ES)
-   *
-   * **Maximum number of product compliance policies allowed per listing**: 30 (6 per country)
+   * This container is used specify one or more country-specific product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies may be needed where countries might have special legal/regulatory requirements. For example, if you sell batteries in a country requiring disclosures that apply only to that country, a country-specific product compliance policy could contain this information. If country-specific policies are not needed, use the **productCompliancePolicyIds** array instead.
+   * **Maximum number of product compliance policies allowed per marketplace**: 6 (with supported countries being GB, DE, FR, IT, and ES).
+   * **Maximum number of product compliance policies allowed per listing**: 30 (6 per country).
    */
   regionalProductCompliancePolicies?: CreateListingRegionalProductCompliancePoliciesInput | null | undefined;
   /**
-   * This object is used to specify one or more country-specific takeback policies that will be used for a listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The law in some countries may require sellers to take back a used product when the buyer buys a new product but wishes to dispose of it. Each country may only have one specific takeback policy. If a country-specific takeback policy is not needed, one global takeback policy is set with the **takebackPolicyId** field.
-   *
-   * **Maximum number of takeback policies allowed per marketplace**: 1 (with supported countries being GB, DE, FR, IT, and ES)
-   *
-   * **Maximum number of takeback policies allowed per listing**: 5 (1 per country)
+   * This container is used to specify one or more country-specific takeback policies that will be used for a listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The law in some countries may require sellers to take back a used product when the buyer buys a new product but wishes to dispose of it. Each country may only have one specific takeback policy. If a country-specific takeback policy is not needed, one global takeback policy is set with the **takebackPolicyId** field.
+   * **Maximum number of takeback policies allowed per marketplace**: 1 (with supported countries being GB, DE, FR, IT, and ES).
+   * **Maximum number of takeback policies allowed per listing**: 5 (1 per country).
    */
   regionalTakebackPolicies?: CreateListingRegionalTakebackPoliciesInput | null | undefined;
   /**
-   * This field is used to set the global takeback policy to use for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The takeback policy set with this field will apply to all countries where the seller operates. Country-specific policies should be set with **regionalTakebackPolicies** object instead.
-   *
-   * **Maximum length of takeback policy ID**: 15 characters
+   * This field is used to set the global takeback policy to use for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The takeback policy set with this field will apply to all countries where the seller operates. Country-specific policies should be set with **regionalTakebackPolicies** container instead.
+   * **Max length of takeback policy ID**: 15 characters.
    */
   takebackPolicyId?: string | number | null | undefined;
 };
@@ -734,21 +707,18 @@ export type CreateListingCustomPoliciesInput = {
 export type CreateListingEnergyEfficiencyLabelInput = {
   /**
    * This field is used to provide a brief text-based summary of the information included on the Energy Efficiency Label for a product. The description should be concise and informative, providing key details about the energy efficiency of the product. If you provide `imageDescription`, then you need to provide `imageUrl`.
-   *
-   * **Maximum length**: 280 characters
+   * **Max length**: 280
    */
   imageDescription?: string | null | undefined;
   /**
    * This field is used to specify the URL to the Energy Efficiency Label image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
-   *
-   * **Maximum length**: 200 characters
+   * **Max length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including energy efficiency labels.
    */
   imageUrl?: unknown;
   /**
    * The URL to the Product Information Sheet image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
-   *
-   * **Maximum length**: 200 characters
+   * **Max length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including product information sheets.
    */
   productInformationSheetUrl?: unknown;
@@ -760,40 +730,36 @@ export type CreateListingExtendedProducerResponsibilityInput = {
   ecoParticipationFee: unknown;
 };
 
-/** This type is used to provide details on how the item will be delivered to the buyer. The data in this type includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
+/** This type is used to provide details on how the item will be delivered to the buyer. The data in this container includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
 export type CreateListingFulfillmentTermsInput = {
   /**
-   * This field should be included and set to `true` if the item is a digital item that can be downloaded via a link or delivered to the buyer via email. The  [getListingTypePolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getListingTypePolicies) method can be used to see if a leaf category supports digital delivery.
-   *
-   * **Default**: false
+   * This field should be included and set to 'true' if the item is a digital item that can be downloaded via a link or delivered to the buyer via email. The  [getListingTypePolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getListingTypePolicies) method can be used to see if a leaf category supports digital delivery.
+   * **Default value**: false
    */
   digitalDeliverySupported?: boolean | null | undefined;
   /**
-   * This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
-   *
-   * **Default**: false
+   * This field can be included and set to 'true' if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+   * **Default value**: false
    */
   globalShippingSupported?: boolean | null | undefined;
-  /** This object is used to provide information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. Package weight is required when calculated shipping is used, and shipping services generally have dimension and weight restrictions. */
+  /** This container is used to provide information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. Package weight is required when calculated shipping is used, and shipping services generally have dimension and weight restrictions. */
   packageSpecifications?: CreateListingShippingPackageSpecificationsInput | null | undefined;
-  /** This object is used to provide information about where the item can be shipped, the shipping cost type, the shipping services offered, the handling time, applicable shipping discounts, and more. */
+  /** This container is used to provide information about where the item can be shipped, the shipping cost type, the shipping services offered, the handling time, applicable shipping discounts, and more. */
   shippingTerms?: CreateListingShippingTermsInput | null | undefined;
 };
 
-/** This type is used to provide a Global Trade Item Number (GTIN) for the item. GTIN is a globally unique identifier for trade items used by companies to identify products. GTINs include UPCs, EANs, and ISBNs. Optionally, eBay will search for a catalog product against a provided GTIN if the **includeEbayProductDetails** field is included and set to `true`. If a matching eBay catalog product is found, the listing will automatically pick up product details of that catalog product, including product title, product description, product aspects, and stock photo(s). */
+/** This type is used to provide a Global Trade Item Number (GTIN) for the item. GTIN is a globally unique identifier for trade items used by companies to identify products. GTINs include UPCs, EANs, and ISBNs. Optionally, eBay will search for a catalog product against a provided GTIN if the **includeEbayProductDetails** field is included and set to 'true'. If a matching eBay catalog product is found, the listing will automatically pick up product details of that catalog product,including product title, product description, product aspects, and stock photo(s). */
 export type CreateListingGlobalProductIdentifiersInput = {
   /** This field is used to supply a European Article Number (EAN) for a product. It is a 13-digit barcode standard used internationally for retail product identification. Also known as International Article Number. Some leaf categories may require an EAN, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this EAN, include the **includeEbayProductDetails** field and set its value to true. */
   ean?: string | number | null | undefined;
   /**
    * This field is used to supply an International Standard Book Number (ISBN) for a product. It is a unique identifier for books and book-like products. Can be 10 digits (older format) or 13 digits (current format). Some leaf categories may require an ISBN, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this ISBN, include the **includeEbayProductDetails** field and set its value to true.
-   *
-   * **Maximum length**: 13 characters
+   * **Max length**: 13 characters.
    */
   isbn?: string | number | null | undefined;
   /**
-   * This field is used to supply a Universal Product Code (UPC) for a product. It is a 12-digit barcode standard used primarily in North America for retail product identification. Some leaf categories may require a UPC, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this UPC, include the **includeEbayProductDetails** field and set its value to `true`.
-   *
-   * **Maximum length**: 12 characters
+   * This field is used to supply a Universal Product Code (UPC) for a product. It is a 12-digit barcode standard used primarily in North America for retail product identification. Some leaf categories may require a UPC, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this UPC, include the **includeEbayProductDetails** field and set its value to 'true'.
+   * **Max length**: 12 characters.
    */
   upc?: string | number | null | undefined;
 };
@@ -802,68 +768,61 @@ export type CreateListingGlobalProductIdentifiersInput = {
 export type CreateListingHazardousMaterialInput = {
   /**
    * This field is used by the seller to provide component information for the listing. For example, component information can provide the specific material of Hazmat concern.
-   *
-   * **Maximum length**: 120 characters
+   * **Max length**: 120 characters.
    */
   additionalInformation?: string | null | undefined;
   /**
-   * This array is used to specify one to four pictogram codes that represent the possible hazard(s) that a product poses. The pictograms that are stated on the product's Safety Data Sheet should be used. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the codes that can be passed into this array. The pictogram(s) that the code(s) represent will be painted on the created listing.
-   *
-   * **Maximum number of pictogram codes allowed**: 4 pictograms
-   *
-   * **Maximum length of each pictogram code**: 15 characters
+   * This array is used to specify one to four pictogram codes that represent the possible hazard(s) that a product poses. The pictograms that are stated on the product's Safety Data Sheet should be used. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the codes that can be passed into this array. The pictogram(s) that the code(s) represent will be painted on the created listing.
+   * **Max number of pictogram codes allowed**: 4 pictograms.
+   * **Max length of each pictogram code**: 15 characters.
    */
   pictogramCodes?: Array<string | number> | null | undefined;
   /**
-   * This field is used to set the hazardous material signal word for the product. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the strings that can be passed into this array.
-   *
-   * **Maximum length**: 15 characters
+   * This field is used to set the hazardous material signal word for the product. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the strings that can be passed into this array.
+   * **Max length**: 15 characters.
    */
   signalWordCode?: string | number | null | undefined;
   /**
-   * This array is used to specify one to eight hazardous statement codes that are applicable to the product. These codes map to actual hazardous statement text. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the statement codes that can be passed into this array. The hazardous statements that the code(s) represent will be painted on the created listing.
-   *
-   * **Maximum of statement codes allowed**: 8 statements
-   *
-   * **Maximum length of each statement code**: 15 characters
+   * This array is used to specify one to eight hazardous statement codes that are applicable to the product. These codes map to actual hazardous statement text. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the statement codes that can be passed into this array. The hazardous statements that the code(s) represent will be painted on the created listing.
+   * **Max number of statement codes allowed**: 8 statements.
+   * **Max length of each statement code**: 15 characters.
    */
   statementCodes: Array<string | number>;
 };
 
-/** The base request type for the **createListing** mutation. This type is used to provide product details, eBay marketplace, listing terms, and price and quantity information for each item available for sale in the listing. For multiple-SKU listings, the **listingVariations** type must also be included to define the common aspects of the multiple-SKU listing and unique variations that are available through that multiple-variation listing. */
+/** The base request type for the **createListing** mutation. This container is used to provide product details, eBay marketplace, listing terms, and price and quantity information for each item available for sale in the listing. For multiple-SKU listings, the **listingVariations** container must also be included to define the common aspects of the multiple-SKU listing and unique variations that are available through that multiple-variation listing. */
 export type CreateListingInput = {
-  /** This field allows the user to provide a client-side idempotency key to help avoid duplicate listings when a **createListing** mutation is retried after a system failure. It must be 32 characters long, contain only hexadecimal characters (0–9 and A–F), and be unique for the seller across all eBay marketplaces. */
+  /**
+   * This field allows the user to set up a client-side idempotency key, and having this key defined will help in avoiding duplicate listings due to a retry if a mutation fails due to a system problem.
+   * **Max length**: 32 characters.
+   */
   idempotencyKey: unknown;
   /**
    * An array of one or more purchasable items. A single-SKU listing will only have one item object, while a multiple-SKU listing will have numerous item objects. Each item object will have price, quantity, and global product identifiers if applicable. Item objects within multiple-SKU listings will show unique traits that differentiate them from the rest of the variations within the listing.
-   *
    * **Note**: A SKU value is optional for a single-variation listing, but mandatory for a multiple-SKU listing.
-   *
-   * **Maximum number of items for a multi-SKU listing**: 250
+   * **Max number of items for a multi-SKU listing**: 250.
    */
   listingItems: CreateListingItemsInput;
-  /** This object is used to provide listing terms details for the listing, including listing format, listing duration, payment terms, return policy, fulfillment terms, and more. */
+  /** This container is used to provide listing terms details for the listing, including listing format, listing duration, payment terms, return policy, fulfillment terms, and more. */
   listingTerms: CreateListingTermsInput;
   /**
-   * This object is required for multiple-SKU listings and not applicable to single-SKU listings. This object provides details on the available product variations within the listing, and which traits are different for each of these variations. Products in a multiple-variation listing tend to vary by one or more traits such as color and size, and interested buyers need to select which variation they want to purchase. For example, the `Blue, Large` t-shirt.
-   *
-   * **Maximum number of variations per multiple-SKU listing**: 250
+   * This container is required for multiple-SKU listings and not applicable to single-SKU listings. This container provides details on the available product variations within the listing, and which traits are different for each of these variations. Products in a multiple-variation listing tend to vary by one or more traits such as color and size, and interested buyers need to select which variation they want to purchase. For example, the 'Blue, Large' t-shirt.
+   * **Max number of variations per multiple-SKU listing**: 250.
    */
   listingVariations?: CreateListingVariationsInput | null | undefined;
   /** This field is used to identify the eBay marketplace where the listing will be created. See [`ListingMarketplace`] for list of supported enumeration values. It determines the regional settings, currency, and other marketplace-specific configurations. */
   marketplace: ListingMarketplace;
-  /** This object allows a user to run a **createListing** mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not create a listing. */
+  /** This container allows a user to run a **createListing** mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not create a listing.  */
   options?: ListingOptionsInput | null | undefined;
-  /** This object is used to provide product data for the listing. Product data under this object includes title, description, product aspects, item condition, images, and more. */
+  /** This container is used to provide product data for the listing. Product data under this container includes title, description, product aspects, item condition, images, and more. */
   product: CreateListingProductInput;
   /**
-   * This field is for the seller-defined Stock Keeping Unit (SKU) that identifies the entire listing. Providing a SKU at any level (listing or item) enables the listing to be tracked and managed by SKU.
+   *    This field is for the seller-defined Stock Keeping Unit (SKU) that identifies the entire listing. Providing a SKU at any level (listing or item) enables the listing to be tracked and managed by SKU.
    *
    * For **single-SKU listings**, this field provides the definitive SKU for the listing. If this field is omitted, the SKU provided on the single item within the `items` list can be used instead to identify the listing.
    *
    * For **multiple-SKU listings**, this field acts as an optional, overall identifier for the group of variations. Each individual variation must still have its own unique SKU.
-   *
-   * **Maximum length**: 50 characters
+   *    **Max length**: 50 characters.
    */
   sku?: string | null | undefined;
 };
@@ -872,48 +831,41 @@ export type CreateListingInput = {
 export type CreateListingItemAvailabilityInput = {
   /**
    * The quantity available for an item. For auction listings, this value must always be 1. For a multiple-SKU listing, each item variation can have its own quantity value, allowing sellers to manage inventory for each variation independently.
-   *
    * **Note**: For a multiple-SKU listing, the quantity for an item variation can be be set to 0 if the SKU is temporarily out of stock, but a seller wishes to retain the variation and restock inventory at a later time.
    */
   quantityAvailable: number;
 };
 
-/** This type is used to define motor vehicles or assemblies that are compatible with a **Parts & Accessories** item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. */
+/** This type is used to define motor vehicles or assemblies that are compatible with a Parts & Accessories item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. */
 export type CreateListingItemCompatibilitiesInput = {
   /**
    * This array is used to define a set of compatible vehicles or assemblies through a set of name-value pairs such as *Year*, *Make*, and *Model*. The required/applicable names and values are specific to the primary category for the listing, and can be found using the [getCompatibilityPropertyNames](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyNames) and [getCompatibilityPropertyValues](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyValues) methods of the **Metadata API**.
-   *
-   * **Maximum number of allowed compatibilities on the listing**: 3000
+   * **Max number of allowed compatibilities on the listing**: 3000
    */
   itemCompatibilities?: Array<CreateListingItemCompatibilityInput> | null | undefined;
 };
 
-/** This type is used to define motor vehicles or assemblies that are compatible with a **Parts & Accessories** item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. */
+/** This type is used to define motor vehicles or assemblies that are compatible with a Parts & Accessories item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. */
 export type CreateListingItemCompatibilityInput = {
   /**
    * This array is used to define a set of compatible vehicles or assemblies through a set of name-value pairs such as *Year*, *Make*, and *Model*. The required/applicable names and values are specific to the primary category for the listing, and can be found using the [getCompatibilityPropertyNames](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyNames) and [getCompatibilityPropertyValues](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyValues) methods of the **Metadata API**.
-   *
-   * **Maximum number of allowed compatibilities on the listing**: 3000
-   *
-   * **Maximum compatibility name length**: 65
-   *
-   * **Maximum compatibility value length**: 65
+   * **Max number of allowed compatibilities on the listing**: 3000
+   * **Max compatibility name length**: 65
+   * **Max compatibility value length**: 65
    */
   compatibilities: Array<NameValuesPairInput>;
   /**
    * The seller may optionally enter any notes pertaining to the parts compatibility being specified. For example, if this Compatibility information applies to a vehicle, a seller may use this field to specify the placement of the part on a vehicle or the type of vehicle a part fits.
-   *
-   * **Maximum length**: 500 characters
+   * **Max length**: 500 characters.
    */
   compatibilityNotes?: string | null | undefined;
 };
 
-/** This type is used to provide more item condition information through name-value pairs about single graded and ungraded trading cards in the following categories: *Non-Sport Trading Card Singles (183050)*, *CCG Individual Cards (183454)*, and *Sports Trading Card Singles (261328)*. Graded cards require the **Grader** and the **Grade** descriptors, while ungraded cards require a **Card Condition** descriptor unique to trading cards, such as `Near mint or better`. */
+/** This type is used to provide more item condition information through name-value pairs about single graded and ungraded trading cards in the following categories: *Non-Sport Trading Card Singles (183050)*, *CCG Individual Cards (183454)*, and *Sports Trading Card Singles (261328)*. Graded cards require the **Grader** and the **Grade** descriptors, while ungraded cards require a **Card Condition** descriptor unique to trading cards, such as 'Near mint or better'. */
 export type CreateListingItemConditionDescriptorInput = {
   /**
    * This field can be used to provide additional information about a condition descriptor. One example is using this field to specify the **Certification Number** for a graded card.
-   *
-   * **Maximum length**: 30 characters
+   * **Max length**: 30 characters.
    */
   additionalInformation?: string | null | undefined;
   /** This field is used to pass in the alphanumeric identifier of the condition descriptor that maps to the condition descriptor name. The IDs for condition descriptor names can be found by using the [getItemConditionPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getItemConditionPolicies) method of the **Metadata API**, passing in the category ID as a filter query parameter. Condition descriptor names for graded cards include **Grader** and **Grade** (both required) and **Certification Number** (optional), and condition descriptor names for ungraded cards include **Card Condition**. */
@@ -926,11 +878,10 @@ export type CreateListingItemConditionDescriptorInput = {
 export type CreateListingItemConditionInput = {
   /**
    * This field is used to provide additional details about a non-new item's physical state, including any defects, wear, or other characteristics that affect its condition. This field can be used for all categories except those that require the **conditionDescriptors** array.
-   *
-   * **Maximum length**: 1000 characters
+   * **Max length**: 1000 characters.
    */
   conditionDescription?: string | null | undefined;
-  /** This array is used to provide more item condition information through name-value pairs about single graded and ungraded trading cards in the following categories: *Non-Sport Trading Card Singles (183050)*, *CCG Individual Cards (183454)*, and *Sports Trading Card Singles (261328)*. Graded cards require the **Grader** and the **Grade** descriptors, while ungraded cards require a **Card Condition** descriptor unique to trading cards, such as `Near mint or better`. */
+  /** This array is used to provide more item condition information through name-value pairs about single graded and ungraded trading cards in the following categories: *Non-Sport Trading Card Singles (183050)*, *CCG Individual Cards (183454)*, and *Sports Trading Card Singles (261328)*. Graded cards require the **Grader** and the **Grade** descriptors, while ungraded cards require a **Card Condition** descriptor unique to trading cards, such as 'Near mint or better'. */
   conditionDescriptors?: Array<CreateListingItemConditionDescriptorInput> | null | undefined;
   /** This field is used to set the item's condition using the numeric identifier for a condition. Some common condition IDs include *1000 New* and *3000 Used*. Supported conditions and the text used to describe the conditions vary by marketplace and leaf category. Use the [getItemConditionPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getItemConditionPolicies) method to get the supported condition IDs and their descriptions for leaf categories. */
   conditionId?: string | number | null | undefined;
@@ -938,14 +889,13 @@ export type CreateListingItemConditionInput = {
 
 /** This type is used to create a specific purchasable item within a listing. It includes a unique combination of identifying characteristics such as global identifiers, listing terms, availability, price, and regulatory information requirements. Every listing contains at least one item, providing a unified approach that works transparently across simple single-SKU listings and complex multiple-SKU listing. */
 export type CreateListingItemInput = {
-  /** This object is used to specify the pricing information, available quantity, and eco-participation fee (if applicable) for a purchasable item. Each item should have price and quantity. */
+  /** This container is used to specify the pricing information, available quantity, and eco-participation fee (if applicable) for a purchasable item. Each item should have price and quantity. */
   itemTerms: CreateListingItemTermsInput;
-  /** For either a single-SKU or a multiple-SKU listing, this object can be used to provide a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will prefill the listing being created. For a multiple-SKU listing, the **traits** array is required and identifies the unique traits of the variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are `Color` and `Size`. For example, a `Blue, Large` shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
+  /** For either a single-SKU or a multiple-SKU listing, this container can be used to provide a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will prefill the listing being created. For a multiple-SKU listing, the **traits** array is required and identifies the unique traits of the variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are 'Color' and 'Size'. For example, a 'Blue, Large' shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
   product?: CreateListingItemProductInput | null | undefined;
   /**
    * The seller-defined Stock-Keeping Unit (SKU) value uniquely identifies a purchasable item in the listing. Providing a SKU for any item ensures the entire listing can be managed by SKU. For single-SKU listings, this field acts as a fallback and its value is used only if a SKU is not provided at the top level (**CreateListingInput**) Otherwise, this field is ignored if provided. For multiple-SKU listings, however, this field is required and its value must be unique for each variation in the listing.
-   *
-   * **Maximum length**: 50 characters
+   * **Max length**: 50 characters.
    */
   sku?: string | null | undefined;
 };
@@ -957,57 +907,50 @@ export type CreateListingItemLocationInput = {
   /**
    * The field indicates the geographic location (city and state/province) where the listing is physically located. If you do not provide a value in this field, you must provide a value in the **postalCode** field and the field value will be derived from the postal code in the created listing.
    * For the CLASSIFIED_AD format for Motor vehicles, the value provided in the field is used as item location only if the **addressLine1** and **addressLine2** fields of the **CreateListingSellerContactInput** are not provided. If the **addressLine1** and **addressLine2* fields of the **CreateListingSellerContactInput** are provided, the item location field value is ignored.
-   *
-   * **Maximum length**: 200 characters
+   * **Max length**: 200 characters.
    */
   location?: string | null | undefined;
   /**
    * The postal code (zip code) where the listing is physically located. Either the **location** field or the **postalCode** field must be specified or an error will occur. Postal/zip code format varies by region. e.g. US: 5-digit numeric codes (e.g., 12345), Australia: 4-digit numeric codes (e.g., 2000), GB: Variable-length alphanumeric codes with letters and numbers (e.g., SW1A 1AA). Other regions follow local postal service standards.
-   *
-   * **Maximum length**: 32 characters
+   * **Max length**: 32 characters.
    */
   postalCode?: string | null | undefined;
 };
 
 /** This type is used to provide price data for an item in a listing, including the price for a fixed price listing or the 'Buy it Now' price for an auction listing. Other price fields include auction starting bid price, auction reserve price, and other settings related to discount pricing features. */
 export type CreateListingItemPricingTermsInput = {
-  /** This object is used to provide auction-specific price settings including starting bid price and reserve price. */
+  /** This container is used to provide auction-specific price settings including starting bid price and reserve price. */
   auctionPrice?: CreateListingAuctionPriceInput | null | undefined;
   /** This field sets the price of a fixed price item or the 'Buy it Now' price for an auction listing. This field is required for fixed price listings. The 'Buy it Now' option is disabled for an auction listing as soon as that listing has a qualifying bid. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
   fixedPrice?: unknown;
-  /** This object is used to provide pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
+  /** This container is used to provide pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
   marketingPrice?: CreateListingMarketingPriceInput | null | undefined;
 };
 
-/** This type can be used to provide a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will prefill the listing being created. For a multiple-SKU listing, the **traits** array is required and identifies the unique traits of the variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are `Color` and `Size`. For example, a `Blue, Large` shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
+/** This type can be used to provide a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will prefill the listing being created. For a multiple-SKU listing, the **traits** array is required and identifies the unique traits of the variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are 'Color' and 'Size'. For example, a 'Blue, Large' shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
 export type CreateListingItemProductInput = {
   /**
-   * This object is used to provide a Global Trade Item Number (GTIN) or an eBay product ID (ePID) for a product. If an eBay catalog product is found that maps to a GTIN or an ePID, product details of that eBay catalog product will be used to populate the listing. The product details in a catalog product include product title, product description, aspects, eBay leaf category, and stock photo.
-   *
+   * This container is used to provide a Global Trade Item Number (GTIN) or an eBay product ID (ePID) for a product. If an eBay catalog product is found that maps to a GTIN or an ePID, product details of that eBay catalog product will be used to populate the listing. The product details in a catalog product include product title, product description, aspects, eBay leaf category, and stock photo.
    * **Note**: If an eBay catalog product is found and used to prefill a listing, any other product-related details provided by the seller may be dropped.
    */
   productIdentifiers?: CreateListingProductIdentifiersInput | null | undefined;
   /**
-   * This array is required for multiple-SKU listings and is used to provide the traits that make each item unique in context of the multiple-SKU listing. Each item in a multiple-SKU listing must have a unique combination of trait values, and the trait names and trait values specified here must be defined as available trait names and trait values in the **variationDetails** object. An error will be thrown if the specified traits do not match the variation traits defined in the **variationDetails** object.
-   *
+   * This array is required for multiple-SKU listings and is used to provide the traits that make each item unique in context of the multiple-SKU listing. Each item in a multiple-SKU listing must have a unique combination of trait values, and the trait names and trait values specified here must be defined as available trait names and trait values in the **variationDetails** container. An error will be thrown if the specified traits do not match the variation traits defined in the **variationDetails** container.
    * **Note**: The traits must match the marketplace's language and locale.
-   *
-   * **Maximum allowed traits**: 5
-   *
-   * **Maximum length for trait names and values**: 65 characters
+   * **Max allowed traits**: 5.
+   * **Max length for trait names and values**: 65 characters.
    */
   traits?: Array<NameValuePairInput> | null | undefined;
 };
 
-/** This type is used to provide quantity and pricing information for a purchasable item. All SKUs within a multiple-SKU listing must have their own quantity and price values. All SKUs may have the same price, but prices also may vary by SKU. This type is also used to provide an eco-participation fee if applicable for the item. */
+/** This type is used to provide quantity and pricing information for a purchasable item. All SKUs within a multiple-SKU listing must have their own quantity and price values. All SKUs may have the same price, but prices also may vary by SKU. This container is also used to provide an eco-participation fee if applicable for the item. */
 export type CreateListingItemTermsInput = {
-  /** This object is used to provide the available quantity for a purchasable item. This field is required for all purchasable items. */
+  /** This container is used to provide the available quantity for a purchasable item. This field is required for all purchasable items. */
   availability: CreateListingItemAvailabilityInput;
-  /** This object is used to specify an eco-participation fee for an item. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries. */
+  /** This container is used to specify an eco-participation fee for an item. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries. */
   extendedProducerResponsibility?: CreateListingExtendedProducerResponsibilityInput | null | undefined;
   /**
-   * This object is used to provide price data for the item, including the price for a fixed price item or the *Buy it Now* price for an auction item. Other price fields include auction starting bid price, auction reserve price, and other settings related to discount pricing features.
-   *
+   * This container is used to provide price data for the item, including the price for a fixed price item or the *Buy it Now* price for an auction item. Other price fields include auction starting bid price, auction reserve price, and other settings related to discount pricing features.
    * **Note**: Each item within a multiple-SKU listing can have its own price, allowing for different pricing based on traits (e.g., larger sizes might cost more than smaller ones).
    */
   pricingTerms: CreateListingItemPricingTermsInput;
@@ -1017,7 +960,6 @@ export type CreateListingItemTermsInput = {
 export type CreateListingItemsInput = {
   /**
    * This array is used to define a list of purchasable items to be created for the listing. For a single-SKU listing, this array must contain exactly one item object. For a multiple-SKU listing, it must contain one item object for each product variation (e.g. one for "Red / Large", one for "Blue / Small").
-   *
    * **Maximum number of items for a multiple-SKU listing**: 250.
    */
   items: Array<CreateListingItemInput>;
@@ -1041,15 +983,14 @@ export type CreateListingLocalDistanceInput = {
 
 /** This type is used to provide the name and contact information for the manufacturer of the item. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
 export type CreateListingManufacturerInput = {
-  /** The street address for the product manufacturer is provided in this object. */
+  /** The street address for the product manufacturer is provided in this container. */
   address?: CreateListingBusinessEntityAddressInput | null | undefined;
   /**
    * This field specifies the name of the company that manufactured the product. This field is required if manufacturer information is supplied.
-   *
-   * **Maximum length**: 100 characters
+   * **Max length**: 100 characters.
    */
   companyName: string;
-  /** This object is used to provide the phone number, email address, and/or the Contact/Support page URL for the product manufacturer. At least one of the three is required if manufacturer information is supplied. */
+  /** This container is used to provide the phone number, email address, and/or the Contact/Support page URL for the product manufacturer. At least one of the three is required if manufacturer information is supplied. */
   contact?: CreateListingBusinessEntityContactInput | null | undefined;
 };
 
@@ -1061,50 +1002,43 @@ export type CreateListingMarketingPriceInput = {
   minimumAdvertisedPrice?: unknown;
   /**
    * This field is only applicable for the Minimum Advertised Price feature, and controls whether the discounted price is shown to buyers prior to checkout by the buyer clicking on a link on the View Item page, or the discounted price is shown just prior to checkout when the buyer has clicked the Buy button. See the [ListingMinimumAdvertisedPriceExposure] enum type for the list of possible values.
-   *
-   * **Default**: PRE_CHECKOUT
+   * **Default**: PRE_CHECKOUT.
    */
   minimumAdvertisedPriceExposure?: ListingMinimumAdvertisedPriceExposure | null | undefined;
   /** This field must be provided if a qualified seller is using the Strikethrough Price feature. The 'originalRetailPrice' price is the actual retail price set by the manufacturer (OEM). The price specified in this field should always be more than the price specified in the **fixedPrice** field. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
   originalRetailPrice?: unknown;
   /**
-   * This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOnEbay** field must be included and set to `true`, and it is acceptable for them both to be included and set to `true`. Set this field to `true` if the item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price.
-   *
-   * **Default**: false
+   * This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOnEbay** field must be included and set to 'true', and it is acceptable for them both to be included and set to 'true'. Set this field to 'true' if the item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price.
+   * **Default value**: false
    */
   soldOffEbay?: boolean | null | undefined;
   /**
-   * This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOffEbay** field must be included and set to `true`, and it is acceptable for them both to be included and set to `true`. Set this field to `true` if the item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price.
-   *
-   * **Default**: false
+   * This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOffEbay** field must be included and set to 'true', and it is acceptable for them both to be included and set to 'true'. Set this field to 'true' if the item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price.
+   * **Default value**: false
    */
   soldOnEbay?: boolean | null | undefined;
 };
 
-/** This type is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this object include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due. */
+/** This type is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this container include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due. */
 export type CreateListingMotorVehicleDepositInput = {
   /**
    * This field is used to set the due date (in days) for the buyer to pay off the full balance of the motor vehicle. The clock starts on the full payment due date as soon as the buyer commits to buying the vehicle by clicking the 'Buy It Now' button, by winning the auction, or by the seller accepting that buyer's Best Offer/counteroffer. The supported values here are `DAYS_3` `DAYS_7`, `DAYS_10`, and `DAYS_14`.
-   *
-   * **Default**: DAYS_7
+   * **Default value**: DAYS_7
    */
   daysToMakeFullPayment?: ListingTimeDuration | null | undefined;
   /**
-   * This field sets the required deposit amount to secure the purchase of a motor vehicle. This field is required if the seller is requiring a deposit. This deposit must be made immediately by the buyer if **immediatePay** is set to `true`, or within 24, 48, or 72 hours (set with **hoursToDeposit** field) if **immediatePay** is set to `false`.
-   *
-   * **Maximum value**: 2000 USD (non-immediate pay), 500 USD (immediate pay)
+   * This field sets the required deposit amount to secure the purchase of a motor vehicle. This field is required if the seller is requiring a deposit. This deposit must be made immediately by the buyer if **immediatePay** is set to 'true', or within 24, 48, or 72 hours (set with **hoursToDeposit** field) if **immediatePay** is set to 'false'.
+   * **Max value**: 2000 USD (non-immediate pay), 500 USD (immediate pay)
    */
   depositAmount?: unknown;
   /**
-   * This field is included and set to `true` if the seller requires a deposit to secure the purchase of a motor vehicle.
-   *
-   * **Default**: false
+   * This field is included and set to 'true' if the seller requires a deposit to secure the purchase of a motor vehicle.
+   * **Default value**: false
    */
   depositRequired?: boolean | null | undefined;
   /**
-   * This field is used to set the deadline (in hours) for the motor vehicle deposit. The deposit amount is specified in the **depositAmount** field. The clock starts on the deposit deadline as soon as the buyer commits to buying the vehicle by clicking the 'Buy It Now' button, by winning the auction, or by the seller accepting that buyer's Best Offer/counteroffer. The three supported integer values here are 24, 48, and 72 (hours). If **immediatePay** is `true`, and the listing qualifies for immediate payment (e.g. the 'Buy It Now' button is used), this field will not be applicable, since the buyer will be required to pay any deposit amount immediately (and not within 24, 48, and 72 hours).
-   *
-   * **Default**: 48
+   * This field is used to set the deadline (in hours) for the motor vehicle deposit. The deposit amount is specified in the **depositAmount** field. The clock starts on the deposit deadline as soon as the buyer commits to buying the vehicle by clicking the 'Buy It Now' button, by winning the auction, or by the seller accepting that buyer's Best Offer/counteroffer. The three supported integer values here are 24, 48, and 72 (hours). If **immediatePay** is 'true', and the listing qualifies for immediate payment (e.g. the 'Buy It Now' button is used), this field will not be applicable, since the buyer will be required to pay any deposit amount immediately (and not within 24, 48, and 72 hours).
+   * **Default value**: 48
    */
   hoursToDeposit?: number | null | undefined;
 };
@@ -1113,8 +1047,7 @@ export type CreateListingMotorVehicleDepositInput = {
 export type CreateListingMotorVehicleIdentifierInput = {
   /**
    * The Vehicle Identifier Number (VIN) of the motor vehicle that is to be sold. The VIN or the VRM IDs are needed for motor vehicle listings.
-   *
-   * **Maximum length**: 17 characters
+   * **Max length**: 17 characters.
    */
   vin?: string | number | null | undefined;
   /** The Vehicle Registration Mark (VRM) of the motor vehicle that is to be sold. The VIN or the VRM IDs are needed for motor vehicle listings. */
@@ -1126,12 +1059,11 @@ export type CreateListingOverrideShippingOptionInput = {
   /** This field is used to override the additional unit shipping cost set in the fulfillment business policy for the shipping service option identified through the corresponding **rank** field. The dollar value supplied here will be used when calculating the total shipping cost when a buyer is purchasing multiple quantities of the same line item. Note that this value should never be higher than the base shipping cost. */
   additionalUnitShippingCost?: unknown;
   /**
-   * This field is used to specify if the shipping service option identified through the corresponding **rank** field is a shipping service. The value of this field should be set to `false` if the shipping service is a domestic shipping service, and `true` if it is an international shipping service.
-   *
-   * **Default**: false
+   * This field is used to specify if the shipping service option identified through the corresponding **rank** field is a shipping service. The value of this field should be set to 'false' if the shipping service is a domestic shipping service, and 'true' if it is an international shipping service.
+   * **Default value**: false
    */
   internationalShippingOption?: boolean | null | undefined;
-  /** The integer value specified here identifies the shipping service in the fulfillment business policy whose cost value(s) will be overridden. This should be a positive integer from 1 to 4 if overriding a domestic shipping service option or from 1 to 5 if overriding an international shipping service option. A rank value of `1` means it is the first shipping option displayed in the View Item page. */
+  /** The integer value specified here identifies the shipping service in the fulfillment business policy whose cost value(s) will be overridden. This should be a positive integer from 1 to 4 if overriding a domestic shipping service option or from 1 to 5 if overriding an international shipping service option. A rank value of '1' means it is the first shipping option displayed in the View Item page. */
   rank: number;
   /** This field is used to override the shipping cost set in the fulfillment business policy for the shipping service option identified through the corresponding **rank** field. The dollar value supplied here will be used when calculating the total shipping cost for the line item. */
   shippingCost?: unknown;
@@ -1141,85 +1073,67 @@ export type CreateListingOverrideShippingOptionInput = {
 export type CreateListingPackageDimensionsInput = {
   /**
    * The height (or depth) of the shipping package specified according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
-   *
-   * **Maximum value**: As allowed by the selected shipping service
+   * **Maximum value**: As allowed by the selected shipping service.
    */
   height: number;
   /**
    * The length of the shipping package according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
-   *
-   * **Maximum value**: As allowed by the selected shipping service
+   * **Maximum value**: As allowed by the selected shipping service.
    */
   length: number;
   /**
    * The width of the shipping package according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
-   *
-   * **Maximum value**: As allowed by the selected shipping service
+   * **Maximum value**: As allowed by the selected shipping service.
    */
   width: number;
 };
 
 /**
  * This type is used to specify the weight of the shipping package according to the unit of measurement applicable to the marketplace. The weight of the shipping package is required when the listing is using the calculated shipping cost type. For English measurement system, the supported unit of measurement is pounds for **majorUnit** and ounces for **minorUnit**. For Metric measurement system, the supported unit of measurement is kilograms for **majorUnit** and grams for **minorUnit**.
- *
- * **Note**: When specifying the weight of the shipping package, at least one of the two values (major or minor) is required.
+ * Note: When specifying the weight of the shipping package, at least one of the two values (major or minor) is required.
  */
 export type CreateListingPackageWeightInput = {
   /**
    * The major weight value of the shipping package according to the unit of measurement applicable to the marketplace. The major weight value is the whole number part of the weight. For English measurement system, the supported unit of measurement for **majorUnit** is pounds. For Metric measurement system, the supported unit of measurement for **majorUnit** is kilograms.
-   *
    * **Note**: If the package weighs less than one pound or one kilogram, *0* can be used as the value for this field.
-   *
    * **Minimum value**: 0
-   *
-   * **Maximum value**: As allowed by the selected shipping service
+   * **Maximum value**: As allowed by the selected shipping service.
    */
   majorUnit?: number | null | undefined;
   /**
    * The minor weight value of the shipping package according to the unit of measurement applicable to the marketplace. The minor weight value is the decimal part of the weight. For English measurement system, the supported unit of measurement for **minorUnit** is ounces. For Metric measurement system, the supported unit of measurement for **minorUnit** is grams.
-   *
    * **Minimum value**: 0
-   *
-   * **Maximum value**: 15 for English measurement system (ounces); 999 for Metric measurement system (grams)
+   * **Maximum value**: 15 for English measurement system (ounces); 999 for Metric measurement system (grams).
    */
   minorUnit?: number | null | undefined;
 };
 
 /** This type is used to provide various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This type also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
 export type CreateListingPaymentTermsInput = {
-  /** This field is used to specify a payment business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to specify a payment business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
-   * This field should be included and set to `true` if the seller wishes to require immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-   *
+   *    This field should be included and set to 'true' if the seller wishes to require immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
+   *    **Default value**: false
    * **Note**: This field is not applicable if the seller is using business policies.
-   *
-   * **Default**: false
    */
   immediatePay?: boolean | null | undefined;
   /**
-   * This object is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this object include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due.
-   *
-   * **Note**: This object is not applicable if the seller is using business policies.
+   *    This container is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this container include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   motorVehicleDeposit?: CreateListingMotorVehicleDepositInput | null | undefined;
   /**
-   * This field is used if the seller has any instructions related to payment instructions.
-   *
+   *    This field is used if the seller has any instructions related to payment instructions.
+   *    **Max length**: 500 characters.
    * **Note**: This field is not applicable if the seller is using business policies.
-   *
-   * **Maximum length**: 500 characters
    */
   paymentInstructions?: string | null | undefined;
   /**
-   * This array is used to specify one or more offline payment methods for listings that support offline transactions. Use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see the payment methods supported for a leaf category.
-   *
+   *    This array is used to specify one or more offline payment methods for listings that support offline transactions. Use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see the payment methods supported for a leaf category.
    * **Note**: This array is not applicable if the seller is using business policies.
    */
   paymentMethods?: Array<ListingPaymentMethod> | null | undefined;
@@ -1231,19 +1145,16 @@ export type CreateListingProductCategoriesInput = {
   primaryCategoryId: string | number;
   /**
    * The eBay category ID for the secondary category of the listing. This field is optional, but if specified, it must be a valid eBay leaf category. The [getCategoryTree](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getCategoryTree) or [getCategorySubtree](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getCategorySubtree) methods of the [Taxonomy API](https://developer.ebay.com/api-docs/sell/taxonomy/resources/methods) can be used to retrieve leaf category IDs. The **leafCategoryTreeNode** boolean field indicates which categories are leaf categories.
-   *
    * **Note**: The secondary category must be different from the primary category.
    */
   secondaryCategoryId?: string | number | null | undefined;
   /**
    * The eBay store primary category ID of the listing. This field is optional, but if specified, it must be a valid eBay store category ID. If this field is not specified, the listing will be placed in the default *Other* category of the seller's eBay store. The [getStoreCategories](https://developer.ebay.com/api-docs/sell/stores/resources/store/methods/getStoreCategories) method of the [Stores API Overview](https://developer.ebay.com/api-docs/sell/stores/overview.html) can be used to retrieve the unique store category IDs for the seller.
-   *
    * **Note**: eBay Stores can have up to three levels of store categories. Listings must only be placed in a store's terminal categories.
    */
   storePrimaryCategoryId?: string | number | null | undefined;
   /**
    * The eBay store secondary category ID of the listing. This field is optional, but if specified, it must be a valid eBay store category ID. The [getStoreCategories](https://developer.ebay.com/api-docs/sell/stores/resources/store/methods/getStoreCategories) method of the [Stores API Overview](https://developer.ebay.com/api-docs/sell/stores/overview.html) can be used to retrieve the unique store category IDs for the seller.
-   *
    * **Note**: eBay Stores can have up to three levels of store categories. Listings must only be placed in a store's terminal categories.
    */
   storeSecondaryCategoryId?: string | number | null | undefined;
@@ -1253,12 +1164,11 @@ export type CreateListingProductCategoriesInput = {
 export type CreateListingProductIdentifiersInput = {
   /** The unique identifier of an eBay catalog product. If this field is provided, the title, description, item specifics, and stock photo defined for that eBay product will be used in the resultant listing, overriding the seller provided information. The [search](https://developer.ebay.com/api-docs/commerce/catalog/resources/product_summary/methods/search) method of the **Catalog API** can be used to search for eBay catalog products and get their IDs. */
   ebayProductId?: string | number | null | undefined;
-  /** This object is used to specify a UPC, EAN, or ISBN value for a product, and optionally, try to match the value to an eBay catalog product so that the product details of that catalog product can be prefilled in the resultant listing. Some leaf categories require a GTIN, and the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see if a leaf category requires a UPC, EAN, or ISBN. */
+  /** This container is used to specify a UPC, EAN, or ISBN value for a product, and optionally, try to match the value to an eBay catalog product so that the product details of that catalog product can be prefilled in the resultant listing. Some leaf categories require a GTIN, and the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see if a leaf category requires a UPC, EAN, or ISBN. */
   globalIdentifiers?: CreateListingGlobalProductIdentifiersInput | null | undefined;
   /**
    * This field controls whether or not an eBay catalog product is leveraged to prefill a listing with that catalog product's details, including product title, product description, item specifics, and stock photo. If you want to use an eBay catalog product to populate your listing, you can either set this field to true or omit it entirely, as true is the default value. If you provide a GTIN (Global Trade Item Number) or eBay Product ID but do not want to use the corresponding eBay catalog product to prefill your listing, you must set this field to false. If set to false, you will be required to provide your own listing title, description, category, and at least one image. This is only applicable to single-SKU listings.
-   *
-   * **Default**: true
+   * **Default value**: true
    */
   includeEbayProductDetails?: boolean | null | undefined;
 };
@@ -1267,47 +1177,40 @@ export type CreateListingProductIdentifiersInput = {
 export type CreateListingProductInput = {
   /**
    * This array is used to set name-value pairs that define the product aspects. Most leaf categories require at least a few aspects, and the listing will fail if these are not provided. The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method can be used to see which aspects are required, recommended, or optional for a leaf category. This method also returns typical values for an aspect name and will indicate if an aspect name supports multiple values or just one value. For a multiple-SKU listing, only the common aspects will be specified in this array, and the pivoting aspects (aka traits) will be specified at the item level.
-   *
-   * **Maximum length**: 65 characters for each aspect name and value
+   * **Max length**: 65 characters for each aspect name and value.
    */
   aspects?: Array<NameValuesPairInput> | null | undefined;
   /**
-   * This object is used to provide the primary eBay category for the listing, and optionally, a secondary eBay category and eBay store categories. This object is required unless an eBay catalog product is used, and the eBay category is defined in that catalog product.
-   *
+   * This container is used to provide the primary eBay category for the listing, and optionally, a secondary eBay category and eBay store categories. This container is required unless an eBay catalog product is used, and the eBay category is defined in that catalog product.
    * **Note**: If a seller has an eBay store and does not specify a store category ID, eBay will automatically put that listing into the default *Other* category in the seller's eBay store.
    */
   categories?: CreateListingProductCategoriesInput | null | undefined;
   /**
    * This field is used to set the full description of the product or group of products. This field is required unless an eBay catalog product is being used and the product description is picked up from the catalog product instead. HTML markup and inline CSS can be used. However, a seller can not use any active content in their listing description. Active content includes animation or video via JavaScript, Flash, plug-ins, or form actions. All active content will be blocked/removed from a listing. Sellers are only allowed to provide links to product videos, freight shipping services, or other legally required information, and when providing these links in the listing description, the secure 'https' protocol must be used instead of 'http'. In addition, any valid links to sites outside of eBay should use the target="_blank" attribute in the a href tag so a new browser window will be loaded when the link is clicked instead of buyers being redirected off of eBay.
-   *
-   * **Maximum length**: 500,000 characters (including all markup tags/CSS)
+   * **Max length**: 500,000 characters (including all markup tags/CSS).
    */
   description?: string | null | undefined;
   /**
    * This array is used to specify a list of image URLs that will become photos in the listing's photo gallery. Most eBay categories support up to 24 photos per listing at no extra charge. The URLs used in this array must use 'https'. Either all eBay Picture Services (EPS) or all self-hosted picture URLs may be used in this array, but not a combination of both.
-   *
-   * **Maximum images allowed on a listing**: 24
+   * **Max images allowed on a listing**: 24
    */
   imageUrls?: Array<unknown> | null | undefined;
-  /** This object is used to express the condition of the item(s) in this listing. A large majority of eBay categories require a condition, and this condition is specified through a numeric identifier in the **conditionId** field. For non-new items, it is highly recommended that the **conditionDescription** field be used to provide specific details about the item's condition or 'wear and tear'. The **conditionDescriptor** array is used to provide condition details of graded and ungraded trading cards in a structured manner. */
+  /** This container is used to express the condition of the item(s) in this listing. A large majority of eBay categories require a condition, and this condition is specified through a numeric identifier in the **conditionId** field. For non-new items, it is highly recommended that the **conditionDescription** field be used to provide specific details about the item's condition or 'wear and tear'. The **conditionDescriptor** array is used to provide condition details of graded and ungraded trading cards in a structured manner. */
   itemCondition?: CreateListingItemConditionInput | null | undefined;
   /**
    * This array is used to define the motor vehicles or assemblies that are compatible with a Parts & Accessories item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. Year, Make, and Model are typical aspects used to identify a motor vehicle.
-   *
-   * **Maximum compatibilities allowed on a listing**: 3000
+   * **Max compatibilities allowed on a listing**: 3000
    */
   listingCompatibilities?: CreateListingItemCompatibilitiesInput | null | undefined;
-  /** This object is needed for motor vehicle listings to provide the Vehicle Identification Number (VIN) or the Vehicle Registration Mark (VRM) for the motor vehicle. */
+  /** This container is needed for motor vehicle listings to provide the Vehicle Identification Number (VIN) or the Vehicle Registration Mark (VRM) for the motor vehicle. */
   motorVehicleIdentifier?: CreateListingMotorVehicleIdentifierInput | null | undefined;
   /**
    * This field is used to add the product title displayed on the listing. This field is required unless the listing uses an eBay catalog product (in which case the title is obtained from the eBay catalog product) or if the listing is for a motor vehicle (in which case the vehicle’s Make, Model, and Year serve as the title).
-   *
-   * **Maximum length**: 80 characters
+   * **Max length**: 80 characters.
    */
   title?: string | null | undefined;
   /**
    * This array is used to add a seller's video to the listing. A unique identifier for a seller's video is passed into this array to add a product video to the listing. Although a video can be added to a listing before it is in the `LIVE` state, the video won't be available for viewing in the listing until it does reach this state. To know more about the video upload process and various states for a video, see the [Media API documentation](https://developer.ebay.com/api-docs/sell/media/overview).
-   *
    * **Note**: Currently, only one video may be added to each listing.
    */
   videoIds?: Array<string | number> | null | undefined;
@@ -1316,27 +1219,20 @@ export type CreateListingProductInput = {
 /** This type is used to provide product safety information for an item, including product safety statements and pictograms. The [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method can be used to see which leaf categories require or recommend product safety information. */
 export type CreateListingProductSafetyInput = {
   /**
-   * This free-form text field is used to provide additional product safety information that goes beyond what is expressed through the pictogram(s) and/or safety statements.
-   *
-   * **Note**: This field cannot be used without the **pictogramCodes** and/or **statementCodes** arrays.
-   *
-   * **Maximum length**: 120 characters
+   * This free-form text field is used to provide additional product safety information that goes beyond what is expressed through the pictogram(s) and/or safety statements.     **Note**: This field cannot be used without the **pictogramCodes** and/or **statementCodes** arrays.
+   * **Max length**: 120 characters
    */
   additionalInformation?: string | null | undefined;
   /**
    * This array is used to provide one to four product safety pictogram codes, and if successful, the pictogram(s) associated with these codes will be displayed on the View Item page. The [getProductSafetyLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getProductSafetyLabels) method can be used to get these codes, and this method will also return the URLs to the pictograms so that these pictograms can be previewed before adding them to a listing.
-   *
-   * **Maximum number of pictogram codes allowed**: 4 pictograms
-   *
-   * **Maximum length of each pictogram code**: 15 characters
+   * **Max number of pictogram codes allowed**: 4 pictograms.
+   * **Max length of each pictogram code**: 15 characters.
    */
   pictogramCodes?: Array<string | number> | null | undefined;
   /**
    * This array is used to provide one to eight product safety statement codes, and if successful, the safety statements associated with these codes will be displayed on the View Item page. The [getProductSafetyLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getProductSafetyLabels) method can be used to get these codes and the safety statements associated with them.
-   *
-   * **Maximum number of statement codes allowed**: 8 statements
-   *
-   * **Maximum length of each statement code**: 15 characters
+   * **Max number of statement codes allowed**: 8 statements.
+   * **Max length of each statement code**: 15 characters.
    */
   statementCodes?: Array<string | number> | null | undefined;
 };
@@ -1345,7 +1241,6 @@ export type CreateListingProductSafetyInput = {
 export type CreateListingRegionalProductCompliancePoliciesInput = {
   /**
    * This array is used to specify one or more country-specific product compliance policies.
-   *
    * **Note**: Up to 6 separate product compliance policies are allowed per country.
    */
   countryPolicies: Array<CreateListingCountryPolicyInput>;
@@ -1361,77 +1256,67 @@ export type CreateListingRegionalTakebackPoliciesInput = {
 export type CreateListingRegulatoryInput = {
   /**
    * This array is used to attach one or more documents to the listing using their unique identifiers. The **Media API** is used to upload documents to a seller's account. See the [DocumentTypeEnum](https://developer.ebay.com/api-docs/commerce/media/types/api:DocumentTypeEnum) type of the **Media API** for the full list of supported document types.
-   *
-   * **Maximum number of document IDs allowed**: 10
+   * **Max number of document IDs allowed**: 10.
    */
   documentIds?: Array<string | number> | null | undefined;
-  /** This object is used to provide Energy Efficiency Label related information for such category types as appliances, smart phones, and tablets. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend Energy Efficiency Label information. */
+  /** This container is used to provide Energy Efficiency Label related information for such category types as appliances, smart phones, and tablets. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend Energy Efficiency Label information. */
   energyEfficiencyLabel?: CreateListingEnergyEfficiencyLabelInput | null | undefined;
-  /** This object is used to provide hazardous material related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend hazardous material information. */
+  /** This container is used to provide hazardous material related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend hazardous material information. */
   hazardousMaterial?: CreateListingHazardousMaterialInput | null | undefined;
-  /** This object is used to provide the name and contact information for the manufacturer of the item. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
+  /** This container is used to provide the name and contact information for the manufacturer of the item. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
   manufacturer?: CreateListingManufacturerInput | null | undefined;
-  /** This object is used to provide product safety related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend product safety information. */
+  /** This container is used to provide product safety related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend product safety information. */
   productSafety?: CreateListingProductSafetyInput | null | undefined;
   /**
    * This field is used to provide the manufacturer's repair index score for a product. This value should be between 0.1 (extremely difficult to fix) to 10 (extremely easy to fix). A maximum of one digit to the right of the decimal point may be used. 0 or 0.0 should never be used as values as this would indicate that the product is not repairable.
-   *
-   * **Minimum value**: 0.1
-   * **Maximum value**: 10.0
+   * **Min value**: 0.1
+   * **Max value**: 10.0
    */
   repairIndexScore?: number | null | undefined;
   /**
    * This array is used to provide the name and contact information for one or more responsible persons based in the EU. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide either the product manufacturer or responsible person(s) contact information in their eBay listings. This array is only necessary if the product manufacturer contact is not based in an EU country.
-   *
-   * **Maximum number of EU responsible persons allowed**: 5
+   * **Max number of EU responsible persons allowed**: 5.
    */
   responsiblePersons?: Array<CreateListingResponsiblePersonInput> | null | undefined;
 };
 
 /** This type is used to provide the name and contact information for one or more responsible persons based in the EU. */
 export type CreateListingResponsiblePersonInput = {
-  /** This object is used to provide a street address for a responsible person. */
+  /** This container is used to provide a street address for a responsible person. */
   address?: CreateListingBusinessEntityAddressInput | null | undefined;
   /**
    * This field is used to provide the company name associated with the responsible person.
-   *
-   * **Maximum length**: 100 characters
+   * **Max length**: 100 characters.
    */
   companyName: string;
-  /** This object is used to provide the phone number, email address, and/or the Contact/Support page URL for the responsible person. At least one of the three is required if a responsible person is supplied. */
+  /** This container is used to provide the phone number, email address, and/or the Contact/Support page URL for the responsible person. At least one of the three is required if a responsible person is supplied. */
   contact?: CreateListingBusinessEntityContactInput | null | undefined;
   /**
    * This array is required for each responsible person specified, and the only allowed value is `EU_RESPONSIBLE_PERSON`.
-   *
-   * **Maximum number of person types allowed**: 1
+   * **Max number of person types allowed**: 1.
    */
   personTypes: Array<string>;
 };
 
 /** This type is used to provide a domestic return policy or an international return policy (if the seller ships internationally) that is to be used for the listing. This type also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this type if the seller's account is opted into business policies. */
 export type CreateListingReturnTermsInput = {
-  /** This field is used to specify a return business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all return policy settings are configured in the business policy instead. The [getReturnPolicies](https://developer.ebay.com/api-docs/sell/account/resources/return_policy/methods/getReturnPolicies) method can be used to retrieve all return business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to specify a return business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all return policy settings are configured in the business policy instead. The [getReturnPolicies](https://developer.ebay.com/api-docs/sell/account/resources/return_policy/methods/getReturnPolicies) method can be used to retrieve all return business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
-   * This object is used to state the seller's domestic return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
-   *
-   * **Note**: If the listing only has a domestic return policy set up, but the item is shipped internationally, the settings in this object will also apply to international returns.
-   *
-   * **Note**: This object is not applicable if the seller is using business policies.
+   * This container is used to state the seller's domestic return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
+   * **Note**: If the listing only has a domestic return policy set up, but the item is shipped internationally, the settings in this container will also apply to international returns.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   domesticReturnTerms?: CreateListingReturnTermsOptionsInput | null | undefined;
   /**
-   * This object is used to state the seller's international return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
-   *
-   * **Note**: This object is not applicable if the seller is using business policies.
+   * This container is used to state the seller's international return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   internationalReturnTerms?: CreateListingReturnTermsOptionsInput | null | undefined;
   /**
    * This free-form text field is used to provide more details about a seller's return policy. Currently, this field is only supported on the EBAY_DE, EBAY_AT, EBAY_FR, EBAY_IT, and EBAY_ES marketplaces.
-   *
    * **Note**: This field is not applicable if the seller is using business policies.
-   *
-   * **Maximum length**: 8000 (for EBAY_DE, EBAY_AT); 5000 (for EBAY_FR, EBAY_IT, EBAY_ES)
+   * **Max length**: 8000 (for EBAY_DE, EBAY_AT); 5000 (for EBAY_FR, EBAY_IT, EBAY_ES).
    */
   returnInstructions?: string | null | undefined;
 };
@@ -1440,14 +1325,12 @@ export type CreateListingReturnTermsInput = {
 export type CreateListingReturnTermsOptionsInput = {
   /**
    * This field specifies the refund method that will be used if the buyer returns the item. This field must be included if the seller accepts returns for the item. Currently, the only supported value for this field is `MONEY_BACK`.
-   *
    * **Note**: Although `MONEY_BACK_OR_REPLACEMENT` is defined in the schema, replacement items are not currently supported in Returns flow, so `MONEY_BACK` is the only option.
    */
   refundMethod?: ListingRefundMethod | null | undefined;
   /**
-   * This field must be included and set to `true` if the seller accepts returns for the item or `false` if the seller does not accept returns for the item.
-   *
-   * **Default**: false
+   * This field must be included and set to 'true' if the seller accepts returns for the item or 'false' if the seller does not accept returns for the item.
+   * **Default value**: false
    */
   returnAccepted?: boolean | null | undefined;
   /** This field specifies the amount of time the buyer has to return an item. The return duration begins when the item is marked 'delivered' at the buyer's specified ship-to location. This field must be included if the seller accepts returns for the item, and sets the number of days that a buyer has to return the item for a full refund. Supported values are `DAYS_14`, `DAYS_30`, and `DAYS_60`. The supported return periods can vary by category (with `DAYS_14` limited to just a few categories), and the [getReturnPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getReturnPolicies) method of the **Metadata API** can be used to see the supported return periods for a category. */
@@ -1456,24 +1339,21 @@ export type CreateListingReturnTermsOptionsInput = {
   returnShipmentInvoicee?: unknown;
 };
 
-/** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This type is used by the **primarySellerContactHours** and **secondarySellerContactHours** objects and the days specified here should not overlap between the two. */
+/** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This container is used by the **primarySellerContactHours** and **secondarySellerContactHours** containers and the days specified here should not overlap between the two. */
 export type CreateListingSellerContactHoursInput = {
   /**
-   * This field can be included and set to `true` if the seller is available the full 24 hours on the days specified through the **supportOnDays** field. If this field is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
-   *
-   * **Default**: false
+   * This field can be included and set to 'true' if the seller is available the full 24 hours on the days specified through the **supportOnDays** field. If this field is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
+   * **Default value**: false
    */
   anyTime?: boolean | null | undefined;
   /**
    * This field is used to indicate the end time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursEndAt** value should always be later than the **supportHoursStartAt** value.
-   *
-   * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
+   * **Note**: If the **anyTime** is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
   supportHoursEndAt?: unknown;
   /**
    * This field is used to indicate the start time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursStartAt** value should always be earlier than the **supportHoursEndAt** value.
-   *
-   * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
+   * **Note**: If the **anyTime** is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
   supportHoursStartAt?: unknown;
   /**
@@ -1490,9 +1370,13 @@ export type CreateListingSellerContactInput = {
   /** This field is used to specify the second line of the seller's street address. This field is not always used, but can be used for secondary address information such as 'Suite Number' or 'Apt Number'. */
   addressLine2?: string | null | undefined;
   /**
-   * This field is used to indicate whether potential buyers can contact the seller via email. A value of `true` in this field indicates that potential buyers can contact the seller of the listing via email.
-   *
-   * **Default**: false
+   * This field sets the company name (if any) associated with the seller.
+   * @deprecated Company name is no longer supported
+   */
+  companyName?: string | null | undefined;
+  /**
+   * This field is used to indicate whether potential buyers can contact the seller via email. A value of 'true' in this field indicates that potential buyers can contact the seller of the listing via email.
+   * **Default value**: false
    */
   contactByEmailEnabled?: boolean | null | undefined;
   /** Two-letter [ISO 3166 Country Codes](https://www.iso.org/iso-3166-country-codes.html) to indicate which country the seller is located. */
@@ -1501,9 +1385,9 @@ export type CreateListingSellerContactInput = {
   county?: string | null | undefined;
   /** This field is used to specify the seller's phone number. */
   phone?: string | null | undefined;
-  /** This object is used to provide the seller's primary support days and hours. This will generally be used to show support hours on weekdays. This object should always be provided to let potential buyers know when the seller may be contacted. */
+  /** This container is used to provide the seller's primary support days and hours. This will generally be used to show support hours on weekdays. This container should always be provided to let potential buyers know when the seller may be contacted. */
   primarySellerContactHours?: CreateListingSellerContactHoursInput | null | undefined;
-  /** This object is used to provide the seller's secondary support days and hours. This will generally be used to show support hours on weekends if the support hours vary on weekends. */
+  /** This container is used to provide the seller's secondary support days and hours. This will generally be used to show support hours on weekends if the support hours vary on weekends. */
   secondarySellerContactHours?: CreateListingSellerContactHoursInput | null | undefined;
 };
 
@@ -1513,23 +1397,29 @@ export type CreateListingShippingOptionsInput = {
   combinedShippingRuleId?: string | number | null | undefined;
   /**
    * This field sets the shipping cost type for locations within marketplace and outside of marketplace shipping. If this field is not included, the shipping cost type will default to flat-rate shipping. Note that all of the specified shipping services should support the shipping cost type specified here.
-   *
    * **Note**: To specify local pick only option for listings, set this field to `NOT_SPECIFIED`.
-   *
-   * **Default**: FLAT
    */
   costType?: ListingShippingType | null | undefined;
   /** This field can be included if the seller applies a flat-rate handling cost for shipping. This cost is in addition to whatever the final shipping cost is based on the buyer's location and selected shipping service option. */
   packageHandlingCost?: unknown;
   /**
-   * This field is included and set to `true` to enable a seller's promotional shipping discount for the listing. A seller can only have one promotional shipping discount active on a marketplace. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the details of the promotional shipping discount, and the [SetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/SetShippingDiscountProfiles.html) call can be used to add/modify the promotional shipping discount.
-   *
-   * **Default**: false
+   * This field is included and set to 'true' to enable a seller's promotional shipping discount for the listing. A seller can only have one promotional shipping discount active on a marketplace. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the details of the promotional shipping discount, and the [SetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/SetShippingDiscountProfiles.html) call can be used to add/modify the promotional shipping discount.
+   * **Default value**: false
    */
   promotionalShipping?: boolean | null | undefined;
   /**
    * This field is included to apply a location within marketplace and outside of marketplace shipping rate table for the listing. Shipping rate tables let sellers customize flat-rate shipping costs based on buyer's location and selected shipping service level. The numeric identifier for the shipping rate table is passed into this field. The numeric IDs for a seller's shipping rate tables can be retrieved with the [getRateTables](https://developer.ebay.com/api-docs/sell/account/resources/rate_table/methods/getRateTables) method, and details on a specific shipping rate table can be retrieved with the [getRateTable](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/getRateTable) method. The [updateShippingCost](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/updateShippingCost) method can be used to modify the shipping costs for a shipping rate table.
-   *
+   * **Note**: The shipping cost type must be set to flat-rate to use a shipping rate table.
+   * @deprecated Use shippingRateTableId instead
+   */
+  rateTableId?: string | number | null | undefined;
+  /**
+   * This field is included to apply a specific flat or calculated shipping discount for the listing. The numeric identifier for the shipping discount is passed into this field. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the numeric IDs of the shipping discounts defined for the seller's account. The shipping cost type must match the shipping discount type being enabled or the shipping discount will not be active in the listing.
+   * @deprecated Use combinedShippingRuleId instead
+   */
+  shippingDiscountRuleId?: string | number | null | undefined;
+  /**
+   * This field is included to apply a location within marketplace and outside of marketplace shipping rate table for the listing. Shipping rate tables let sellers customize flat-rate shipping costs based on buyer's location and selected shipping service level. The numeric identifier for the shipping rate table is passed into this field. The numeric IDs for a seller's shipping rate tables can be retrieved with the [getRateTables](https://developer.ebay.com/api-docs/sell/account/resources/rate_table/methods/getRateTables) method, and details on a specific shipping rate table can be retrieved with the [getRateTable](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/getRateTable) method. The [updateShippingCost](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/updateShippingCost) method can be used to modify the shipping costs for a shipping rate table.
    * **Note**: The shipping cost type must be set to flat-rate to use a shipping rate table.
    */
   shippingRateTableId?: string | number | null | undefined;
@@ -1538,26 +1428,23 @@ export type CreateListingShippingOptionsInput = {
 /** This type is used to provide information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. */
 export type CreateListingShippingPackageSpecificationsInput = {
   /**
-   * This field should be included and set to `true` if the package has an irregular or non-standard shape. A shipping carrier may charge additional handling fees for an irregular package.
-   *
-   * **Default**: false
+   * This field should be included and set to 'true' if the package has an irregular or non-standard shape. A shipping carrier may charge additional handling fees for an irregular package.
+   * **Default value**: false
    */
   irregularPackage?: boolean | null | undefined;
   /** The measurement system used by the marketplace for the package dimensions and weight. If the value is not supplied, the default measurement system for the marketplace will be used. See [`MeasurementSystem`] for the list of supported enumeration values. */
   measurementSystem?: MeasurementSystem | null | undefined;
-  /** This object is used to specify the dimensions of the shipping package. */
+  /** This container is used to specify the dimensions of the shipping package. */
   packageDimensions?: CreateListingPackageDimensionsInput | null | undefined;
   /** This field is used to indicate the type of package used to ship the item. See the [`ListingPackageType`] for the list of supported enumeration values. */
   packageType?: ListingPackageType | null | undefined;
-  /** This object is used to specify the weight of the shipping package. The weight of the shipping package is required when the listing is using the calculated shipping cost type. */
+  /** This container is used to specify the weight of the shipping package. The weight of the shipping package is required when the listing is using the calculated shipping cost type. */
   packageWeight?: CreateListingPackageWeightInput | null | undefined;
 };
 
 /**
  * This type is used to set the list of domestic or international shipping service options that are available to the buyer for shipment of the item, and the costs associated with using each one. Each available shipping service option is identified through the **shippingServiceCode** field.
- *
  * **Maximum number of domestic shipping services**: 4
- *
  * **Maximum number of international shipping services**: 5
  */
 export type CreateListingShippingServiceInput = {
@@ -1565,9 +1452,9 @@ export type CreateListingShippingServiceInput = {
   additionalUnitShippingCost?: unknown;
   /** This array can be used to set the geographical regions or individual countries that the corresponding international shipping service operates in. */
   includedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
-  /** The integer value specified here controls the order in which the corresponding shipping service will be displayed in the View Item page. This should be a positive integer from 1 to 4 for a shipping service that ships within the marketplace or from 5 to 9 for a shipping service that ships outside of marketplace. A rank value of `1` means it is the first shipping option displayed in the View Item page. If this field is not used, the rank and hence order of the shipping services will depend on the order they are specified under the **shippingServices** array. */
+  /** The integer value specified here controls the order in which the corresponding shipping service will be displayed in the View Item page. This should be a positive integer from 1 to 4 for a shipping service that ships within the marketplace or from 5 to 9 for a shipping service that ships outside of marketplace. A rank value of '1' means it is the first shipping option displayed in the View Item page. If this field is not used, the rank and hence order of the shipping services will depend on the order they are specified under the **shippingServices** array. */
   rank?: number | null | undefined;
-  /** This field sets the flat-rate shipping cost to ship one unit of the item using the corresponding shipping service. This field is required for each shipping service if flat-rate shipping is being used. This field must still be included and set to `0.0` if the corresponding shipping service is offered free of charge to the buyer. */
+  /** This field sets the flat-rate shipping cost to ship one unit of the item using the corresponding shipping service. This field is required for each shipping service if flat-rate shipping is being used. This field must still be included and set to '0.0' if the corresponding shipping service is offered free of charge to the buyer. */
   shippingCost?: unknown;
   /** This field identifies the domestic or international shipping service and is required for each specified shipping service. Use the [getShippingServices](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices) method to retrieve the full list of domestic and international shipping services supported on a marketplace. The enumeration values representing each shipping service option are returned in the [shippingService](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices#response.shippingServices.shippingService) fields of the **getShippingServices** response. */
   shippingServiceCode?: string | number | null | undefined;
@@ -1577,52 +1464,43 @@ export type CreateListingShippingServiceInput = {
 export type CreateListingShippingTermsInput = {
   /**
    * This field is used to provide information about the shipping business policy to be used for the listing.
-   * If this field is used, none of the other fields in CreateListingShippingTermsInput object should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace.
+   * If this field is used, none of the other fields in CreateListingShippingTermsInput container should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace.
    */
   businessPolicy?: CreateShippingBusinessPolicyInput | null | undefined;
   /**
    * This field is only applicable to motor vehicle listings and indicates if the buyer is responsible for shipping or picking up the purchased vehicle.
-   *
    * **Note**: This field is not needed if business policies are being used by the seller.
-   *
-   * **Default**: true
+   * **Default value**: true
    */
   buyerResponsibleForShipping?: boolean | null | undefined;
   /**
    * This array is used to specify locations where the seller will not ship the item. The values specified in this array can be continents, geographical regions, countries, or special locations within the marketplace. The **excludedShipToLocations** and **includedShipToLocations** lists should not contradict one another. If there is a contradiction between the shipping exclusions and inclusions, the exclusion usually takes precedence. This means if a location is both included and excluded, it will be treated as excluded.
-   *
    * **Note**: This array is not needed if business policies are being used by the seller.
    */
   excludedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
   /**
    * This field indicates how many business days that the seller needs to ship the item after payment is made by the buyer. The handling time is required by most categories. Top-rated sellers typically set the handling time to 0 or 1 day, but longer handling times are supported.
-   *
    * **Note**: This field is not needed if business policies are being used by the seller.
    */
   handlingTimeDuration?: ListingTimeDuration | null | undefined;
   /**
    * This array is used to specify locations where the seller will ship the item. The values specified in this array can be geographical regions or countries. The **excludedShipToLocations** and **includedShipToLocations** lists should not contradict one another. If there is a contradiction between the shipping exclusions and inclusions, the exclusion usually takes precedence. This means if a location is both included and excluded, it will be treated as excluded.
-   *
    * **Note**: This array is not needed if business policies are being used by the seller.
    */
   includedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
   /**
-   * This object is used to provide information on shipping options local to the country of the marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to specify a shipping rate table to use against the listings and fields to apply a shipping discount.
-   *
-   * **Note**: This object is not needed if business policies are being used by the seller.
+   * This container is used to provide information on shipping, local to the marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to specify a shipping rate table to use against the listings and fields to apply a shipping discount.
+   * **Note**: This container is not needed if business policies are being used by the seller.
    */
   marketplaceShippingOptions?: CreateListingShippingOptionsInput | null | undefined;
   /**
-   * This object is used to provide information on shipping options not local to the country of the eBay marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to specify a shipping rate table to use against the listings and fields to apply a shipping discount.
-   *
-   * **Note**: This object is not needed if business policies are being used by the seller.
+   * This container is used to provide information on shipping not local to the marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to specify a shipping rate table to use against the listings and fields to apply a shipping discount.
+   * **Note**: This container is not needed if business policies are being used by the seller.
    */
   nonMarketplaceShippingOptions?: CreateListingShippingOptionsInput | null | undefined;
   /**
-   * This array is used to provide information on one or more shipping services that are available to the buyer for shipment of the item, and the costs associated with using each one. Each available shipping service option is identified through the **shippingServiceCode** field.
-   *
-   * **Note**: Up to 10 shipping service options may be specified per listing, with up to five 'marketplace' shipping options and up to five 'non-marketplace' shipping options.
-   *
+   * This field is used to provide information of shipping services that are available to the buyer for shipment of the item, and the costs associated with using each one. Each available shipping service option is identified through the **shippingServiceCode** field.
+   * **Maximum number of shipping services**: 10, out of which 5 apply for locations within the marketplace and other 5 apply for locations outside of marketplace
    * **Note**: This array is not needed if business policies are being used by the seller.
    */
   shippingServices?: Array<CreateListingShippingServiceInput> | null | undefined;
@@ -1631,27 +1509,23 @@ export type CreateListingShippingTermsInput = {
 /** This type is used to provide various tax information, including VAT rates, sales tax rates tor US territories and Canadian provinces, and special tax category codes. */
 export type CreateListingTaxTermsInput = {
   /**
-   * This field is included and set to `true` if the seller wants the sales tax rate for the jurisdiction to apply to the cumulative amount of item cost and shipping charges. This field is only applicable if the **salesTaxPercentage** and **salesTaxJurisdictionId** fields are also set.
-   *
-   * **Default**: false
+   * This field is included and set to 'true' if the seller wants the sales tax rate for the jurisdiction to apply to the cumulative amount of item cost and shipping charges. This field is only applicable if the **salesTaxPercentage** and **salesTaxJurisdictionId** fields are also set.
+   * **Default value**: false
    */
   salesTaxApplicableToShipping?: boolean | null | undefined;
   /**
    * This field is used to specify a US territory or a Canadian province that will be charged the sales tax rate specified in the **salesTaxPercentage** field. The supported US territories are `AS` (America Samoa), `GU` (Guam), `MP` (Northern Mariana Islands), `PW` (Palau), and `VI` (US Virgin Islands). The two-letter codes for Canadian provinces can be found here on the [Government of Canada](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/completing-slips-summaries/financial-slips-summaries/return-investment-income-t5/provincial-territorial-codes.html) website.
-   *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
   salesTaxJurisdictionId?: string | null | undefined;
   /**
    * This field is used along with **salesTaxJurisdictionId** field to set the sales tax rate for a specific US territory or a Canadian province. The percentage set here will be applied to sale price as the sales tax for the line item. The value passed in is stored with a precision of 1 digits after the decimal point.
-   *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
   salesTaxPercentage?: unknown;
   /**
-   * This field is included and set to `true` if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to `true`, the values contained in the other sales tax fields (if set) in this object will be overridden by the values set in the sales tax table.
-   *
-   * **Default**: false
+   * This field is included and set to 'true' if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to 'true', the values contained in the other sales tax fields (if set) in this container will be overridden by the values set in the sales tax table.
+   * **Default value**: false
    */
   salesTaxTableUsed?: boolean | null | undefined;
   /** This field is used to provide a special category of tax such as a recycling fee or disposal tax. */
@@ -1659,128 +1533,114 @@ export type CreateListingTaxTermsInput = {
   /** This field is used to set the VAT (Value-added Tax) percentage rate that will be charged to buyers when an item is purchased from the listing. VAT is not applicable to all countries, including the US. Allowed VAT percentage rates can vary by region/country, so sellers should be aware of the rates they are legally required/allowed to charge, and they are responsible for charging the correct VAT rate. Only one digit is allowed to the right of the decimal point. */
   vatPercentage?: unknown;
   /**
-   * This field should be included and set to `true` if the seller is registered on the listing site as a Business Seller and intends to use listing features that are offered to business users only. This field must be included and set to `true` if the **vatRestrictedToBusinessUser** field is also included and set to `true`.
-   *
-   * **Default**: false
+   * This field should be included and set to 'true' if the seller is registered on the listing site as a Business Seller and intends to use listing features that are offered to business users only. This field must be included and set to 'true' if the **vatRestrictedToBusinessUser** field is also included and set to 'true'.
+   * **Default value**: false
    */
   vatRecognizedBusinessSeller?: boolean | null | undefined;
   /**
-   * This field is included and set to `true` if a business seller wishes to make the listing exclusively available to potential buyers registered on eBay as business users. This feature is only applicable to business sellers residing in Germany, Austria, or Switzerland who are listing in a B2B VAT-enabled category on the eBay Germany (EBAY_DE), Austria (EBAY_AT), or Switzerland (EBAY_CH) marketplaces. To set this field as `true`, the **vatRecognizedBusinessSeller** field must also be included and set to `true`.
-   *
-   * **Default**: false
+   * This field is included and set to 'true' if a business seller wishes to make the listing exclusively available to potential buyers registered on eBay as business users. This feature is only applicable to business sellers residing in Germany, Austria, or Switzerland who are listing in a B2B VAT-enabled category on the eBay Germany (EBAY_DE), Austria (EBAY_AT), or Switzerland (EBAY_CH) marketplaces. To set this field as 'true', the **vatRecognizedBusinessSeller** field must also be included and set to 'true'.
+   * **Default value**: false
    */
   vatRestrictedToBusinessUser?: boolean | null | undefined;
 };
 
 /** This type is used to provide listing terms details for the listing, including listing format, listing duration, item location, return policy, fulfillment terms, and more. */
 export type CreateListingTermsInput = {
-  /** This object is used for classified ad listings, and provides contact information for the seller, including days and hours when the seller accepts inquiries from potential buyers. */
+  /** This container is used for classified ad listings, and provides contact information for the seller, including days and hours when the seller accepts inquiries from potential buyers. */
   adsSellerContact?: CreateListingSellerContactInput | null | undefined;
   /**
-   * This object is used if the seller wishes to make the **Best Offer** feature available for a fixed price or auction listing. Optionally, 'auto accept' and/or 'auto decline' price thresholds can be set up so a **Best Offer** can be automatically accepted or declined based on the value of the **Best Offer**.
-   *
+   *    This container is used if the seller wishes to make the **Best Offer** feature available for a fixed price or auction listing. Optionally, 'auto accept' and/or 'auto decline' price thresholds can be set up so a **Best Offer** can be automatically accepted or declined based on the value of the **Best Offer**.
    * **Note**: Auction listings can use both the 'Buy it Now' or 'Best Offer' feature, but both cannot be used at the same time.
    */
   bestOfferTerms?: CreateListingBestOfferTermsInput | null | undefined;
-  /** This object is used to block/disable a seller's account-level buyer restrictions and/or set a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
+  /** This container is used to block/disable a seller's account-level buyer restrictions and/or set a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
   buyerRestrictions?: CreateListingBuyerRestrictionsInput | null | undefined;
   /**
-   * This object is used if the seller wishes to donate a set percentage of each sale on the listing to a non-profit organization that is registered to receive donations on eBay's platform.
-   *
+   * This container is used if the seller wishes to donate a set percentage of each sale on the listing to a non-profit organization that is registered to receive donations on eBay's platform.
    * **Note**: eBay for Charity is only supported on the eBay US, eBay UK, eBay Germany, and eBay Canada marketplaces.
    */
   charity?: CreateListingCharityInput | null | undefined;
-  /** This object is used to specify global or country-specific product compliance and/or takeback policies for a listing. */
+  /** This container is used to specify global or country-specific product compliance and/or takeback policies for a listing. */
   customPolicies?: CreateListingCustomPoliciesInput | null | undefined;
-  /** This object is used to provide details on how the item will be delivered to the buyer. The data under this object includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. This object also has a **businessPolicyId** field that is used to associate a fulfillment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. */
+  /** This container is used to provide details on how the item will be delivered to the buyer. The data under this container includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. This container also has a **businessPolicyId** field that is used to associate a fulfillment business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. */
   fulfillmentTerms?: CreateListingFulfillmentTermsInput | null | undefined;
   /**
-   * This field can be included and set to `true` if the seller wishes to make the listing private. With private listings, the eBay user and feedback scores for bidders and buyers are obfuscated to everyone except for the seller.
-   *
-   * **Default**: false
+   *    This field can be included and set to 'true' if the seller wishes to make the listing private. With private listings, the eBay user and feedback scores for bidders and buyers are obfuscated to everyone except for the seller.
+   * This field can be included and set to 'true' if the seller wishes to make the listing private. With private listings, the eBay user and feedback scores for bidders and buyers are obfuscated to everyone except for the seller.
+   *    **Default value**: false
    */
   hideParticipation?: boolean | null | undefined;
-  /** This array can be used if the seller wishes to add or modify site visibility settings. With site visibility, sellers can choose to actively display their listing on one or more other eBay marketplaces for a small fee. Currently, this feature can only be used on the EBAY_US, EBAY_CA, EBAY_GB, and EBAY_IE marketplaces. EBAY_US and EBAY_CA listings can specify `UNITED_KINGDOM` in this array to have their listing displayed on the EBAY_GB and EBAY_IE marketplaces, and EBAY_GB and EBAY_IE listings can specify `NORTH_AMERICA` in this array to have their listing display on the EBAY_US and EBAY_CA marketplaces. */
+  /** This array can be used if the seller wishes to actively display their listing on one or more other eBay marketplaces for a small fee. Currently, this feature can only be used on the EBAY_US, EBAY_CA, EBAY_GB, and EBAY_IE marketplaces. EBAY_US and EBAY_CA listings can specify `EBAY_GB` and `EBAY_IE` in this array to have their listing displayed on the EBAY_GB and EBAY_IE marketplaces, and EBAY_GB and EBAY_IE listings can specify `EBAY_US` and `EBAY_CA` in this array to have their listing display on the EBAY_US and EBAY_CA marketplaces. */
   internationalSiteVisibility?: Array<CrossBorderTradingRegion> | null | undefined;
-  /** This required object sets the actual physical location of the item(s) in this listing. The **country** field is always required, and then either the **location** or **postalCode** must be provided, but not necessarily both. */
+  /** This required container sets the actual physical location of the item(s) in this listing. The **country** field is always required, and then either the **location** or **postalCode** must be provided, but not necessarily both. */
   itemLocation: CreateListingItemLocationInput;
-  /** This object is used to set the duration of the listing, and can also be used to set a future date when the listing will become active. All listings require a **listingDurationInDays** value. */
+  /** This container is used to set the duration of the listing, and can also be used to set a future date when the listing will become active. All listings require a **listingDurationInDays** value. */
   lifecycleTerms: CreateListingLifecycleTermsInput;
   /** This required field sets the listing format. See [`ListingFormatType`] for the list of supported enumeration values. */
   listingFormat: ListingFormatType;
-  /** This object is needed if the seller is selling a motor vehicle through a Motors Local Listing. The value supplied in the **distance** field sets the radius of the area in which the vehicle will be available and exposed to interested local buyers. The seller's supplied **postalCode** or **location** field value will be used as the center point for this radius. You can use the [getMotorsListingPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getMotorsListingPolicies) method of the **Metadata API** to get the supported listing distance values for a leaf category. Seller provide the unit of measurement for the **distance** value through the **distanceUnit** field. */
+  /** This container is needed if the seller is selling a motor vehicle through a Motors Local Listing. The value supplied in the **distance** field sets the radius of the area in which the vehicle will be available and exposed to interested local buyers. The seller's supplied **postalCode** or **location** field value will be used as the center point for this radius. You can use the [getMotorsListingPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getMotorsListingPolicies) method of the **Metadata API** to get the supported listing distance values for a leaf category. Seller provide the unit of measurement for the **distance** value through the **distanceUnit** field. */
   localListingDistance?: CreateListingLocalDistanceInput | null | undefined;
   /**
    * This field is needed if the seller is selling a set of two or more similar/related items as a part of one listing. An example of a lot listing might be a collection of children's clothes. The value specified in this field will be the number of distinct items in the lot. Not all leaf categories support lot listings, and the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see which leaf categories do support lot listings.
-   *
-   * **Minimum value**: 2
-   *
-   * **Maximum value**: 450,000
+   * **Min value**: 2
+   * **Max value**: 450,000
    */
   lotSize?: number | null | undefined;
   /**
    * A reference identifier used to attribute the source of data across API families. This ID is returned in the response of the **listingPreviewsCreationTaskById** query of the **Inventory Mapping API**. To ensure continuity and traceability of the data flow, it is strongly recommend that you include this reference ID in any create, update, or relist mutation. Using this ID associates any mutations with the listing preview referenced to create or update the listing.
-   *
-   * **Maximum length**: 25
+   * **Max length**: 25
    */
   mappingReferenceId?: string | null | undefined;
-  /** This object is used to provide various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
+  /** This container is used to provide various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This container also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. This container is optional for sellers not opted into business policies. */
   paymentTerms?: CreateListingPaymentTermsInput | null | undefined;
-  /** This object is used to provide various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
+  /** This container is used to provide various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
   regulatory?: CreateListingRegulatoryInput | null | undefined;
-  /** This object is used to provide a domestic return policy and an international return policy (if the seller ships internationally) that is to be used for the listing. This object also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. With the exception of a few categories, this object is generally required even if the seller's *return policy* is to not accept returns. */
+  /** This container is used to provide a domestic return policy and an international return policy (if the seller ships internationally) that is to be used for the listing. This container also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. With the exception of a few categories, this container is generally required even if the seller's *return policy* is to not accept returns. */
   returnTerms?: CreateListingReturnTermsInput | null | undefined;
   /**
    * This field is used by the seller to provide custom, application-specific data associated with the listing. The string specified here is stored by eBay with the listing but it is not used by eBay in any way other than that.
-   *
-   * **Maximum length**: 32
+   * **Max length**: 32
    */
   sellerCustomData?: string | null | undefined;
-  /** This object is used to provide various tax information, including VAT rates, sales tax rates to US territories and Canadian provinces, and special tax category codes. */
+  /** This container is used to provide various tax information, including VAT rates, sales tax rates to US territories and Canadian provinces, and special tax category codes. */
   taxTerms?: CreateListingTaxTermsInput | null | undefined;
-  /** This object is used to enable listing upgrades such as bold titles in search results, Gallery Plus, or an added subtitle. Each of these listing upgrades will incur a small fee. */
+  /** This container is used to enable listing upgrades such as bold titles in search results, Gallery Plus, or an added subtitle. Each of these listing upgrades will incur a small fee. */
   visualEnhancements?: CreateListingVisualEnhancementsInput | null | undefined;
 };
 
 /** This type is used to identify the main trait by which SKUs within a multiple-SKU listing differ, and to provide image URLs demonstrating the variations of this trait for each item variation. */
 export type CreateListingVariationImagesVaryByTraitInput = {
-  /** The trait name by which pictures of the item variations vary. The specified trait will be used to determine which images to display when a buyer selects a variation in the View Item page. For example, if the trait is `Color`, then a corresponding product image in the **traitValueImages** array will be displayed when that color is selected in the View Item page. The trait name specified here must be one of the variation traits specified in the **variationTraits** array. */
+  /** The trait name by which pictures of the item variations vary. The specified trait will be used to determine which images to display when a buyer selects a variation in the View Item page. For example, if the trait is 'Color', then a corresponding product image in the **traitValueImages** array will be displayed when that color is selected in the View Item page. The trait name specified here must be one of the variation traits specified in the **variationTraits** array. */
   traitName: string;
-  /** This array is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is `Color`, each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the *traitImageUrls** array. */
+  /** This array is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is 'Color', each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the *traitImageUrls** array. */
   traitValueImages: Array<CreateListingVariationTraitValueImageInput>;
 };
 
-/** This type is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is `Color`, each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the **traitImageUrls** array. */
+/** This type is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is 'Color', each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the **traitImageUrls** array. */
 export type CreateListingVariationTraitValueImageInput = {
   /**
-   * An array of one or more images that demonstrate the corresponding **traitValue**. For example, if the **traitName** is `Color` and the **traitValue** is `Red`, the image(s) would show a red variation of the product. Depending on the product, one image per variation may be enough, but multiple images may be specified for each **traitValue**. For example, it is possible that a seller would want to show the front and back of each shirt in each color.
-   *
-   * **Note**: All images, whether they are hosted by eBay Picture Server (EPS) or self-hosted, must comply with eBay picture requirements. eBay Picture Server (EPS) and self-hosted picture URLs should not be mixed, and all URLs must use 'https' and not 'http'.
-   *
-   * **Maximum number of images per trait value**: 12
+   * An array of one or more images that demonstrate the corresponding **traitValue**. For example, if the **traitName** is 'Color' and the **traitValue** is 'Red', the image(s) would show a red variation of the product. Depending on the product, one image per variation may be enough, but multiple images may be specified for each **traitValue**. For example, it is possible that a seller would want to show the front and back of each shirt in each color.
+   * **Note** All images, whether they are hosted by eBay Picture Server (EPS) or self-hosted, must comply with eBay picture requirements. eBay Picture Server (EPS) and self-hosted picture URLs should not be mixed, and all URLs must use 'https' and not 'http'.
+   * **Max number of images per trait value**: 12.
    */
   traitImageUrls: Array<unknown>;
   /**
-   * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is `Color`, values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
-   *
-   * **Maximum length**: 65 characters
+   * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is 'Color', values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
+   * **Max length**: 65 characters.
    */
   traitValue: string;
 };
 
-/** This type is used to define name-value pairs for the traits where each SKU within a multiple-SKU listing differs, such as `Color` and `Size`. Each available color and each available size will be listed through the **variationTraits** array. If the listing featured t-shirts, each variation within that listing would have a unique color and size combination such as `Blue, Large`. */
+/** This type is used to define name-value pairs for the traits where each SKU within a multiple-SKU listing differs, such as 'Color' and 'Size'. Each available color and each available size will be listed through the **variationTraits** array. If the listing featured t-shirts, each variation within that listing would have a unique color and size combination such as 'Blue, Large'. */
 export type CreateListingVariationsInput = {
-  /** This object identifies the main trait by which variations differ, and provides image URLs demonstrating the variations of this trait for each variation. For example, the varying trait may be `Color`, and image URLs would be provided showcasing the different color of each variation. */
+  /** This container identifies the main trait by which variations differ, and provides image URLs demonstrating the variations of this trait for each variation. For example, the varying trait may be 'Color', and image URLs would be provided showcasing the different color of each variation. */
   imagesVaryByTrait?: CreateListingVariationImagesVaryByTraitInput | null | undefined;
   /**
-   * This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be `Color`, and all of the available colors would be specified in the corresponding **values** array. Another trait might be `Size`, and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as `Color` and `Size`, each variation would have a different combination of each of these traits, such as a `Large, Red` shirt.
+   * This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be 'Color', and all of the available colors would be specified in the corresponding **values** array. Another trait might be 'Size', and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as 'Color' and 'Size', each variation would have a different combination of each of these traits, such as a 'Large, Red' shirt.
    * The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method of the **Taxonomy API** can be used to retrieve aspects that are optional, recommended or required for a specific category. The  [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method in the **Taxonomy API** works similarly but is processed asynchronously and provides optional, recommended or required aspects every leaf category on an eBay marketplace. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method can be paired up with the **Taxonomy SDK** to help maintain an up-to-date list of aspects for each leaf category.
-   *
-   * **Maximum number of traits**: 5
-   *
-   * **Maximum values per trait**: 50
-   *
-   * **Maximum length of each trait name and value**: 65 characters
+   * **Max number of traits**: 5.
+   * **max values per trait**: 50.
+   * **Max length of each trait name and value**: 65 characters.
    */
   variationTraits: Array<NameValuesPairInput>;
 };
@@ -1788,374 +1648,376 @@ export type CreateListingVariationsInput = {
 /** This type is used to enable listing upgrades such as bold titles in search results, Gallery Plus, or an added subtitle. Each of these listing upgrades will incur a small fee. */
 export type CreateListingVisualEnhancementsInput = {
   /**
-   * This field is included and set to `true` if the seller wants the listing title to be in boldface type in search results for greater visibility. Applicable listing fees apply.
-   *
-   * **Note**: This feature cannot be enabled for a motor vehicle listing as motor vehicle listing titles are automatically generated by eBay based on Year, Make, Model, and other aspects of the vehicle such as engine type and trim.
-   *
-   * **Default**: false
+   * This field is included and set to 'true' if the seller wants the listing title to be in boldface type in search results for greater visibility. Applicable listing fees apply. **Note**: This feature cannot be enabled for a motor vehicle listing as motor vehicle listing titles are automatically generated by eBay based on Year, Make, Model, and other aspects of the vehicle such as engine type and trim.
+   * **Default value**: false
    */
   boldTitle?: boolean | null | undefined;
   /**
-   * This field is included and set to `true` if the seller wants to use the Gallery Plus feature. With Gallery Plus, a larger gallery image of the item is displayed in search results.
-   *
+   * This field is included and set to 'true' if the seller wants to use the Gallery Plus feature. With Gallery Plus, a larger gallery image of the item is displayed in search results.
    * **Note**: This feature cannot be enabled for a motor vehicle listing.
-   *
-   * **Default**: false
+   * **Default value**: false
    */
   galleryPlus?: boolean | null | undefined;
   /**
    * This field is used to provide a customized subtitle for the listing. By using a subtitle, more keywords can be provided and search results may be improved.
-   *
-   * **Maximum length**: 55 characters
+   * **Max length**: 55 characters.
    */
   subtitle?: string | null | undefined;
 };
 
 /** The base type of the **createSecondChanceListing** mutation. A Second Chance Offer is an offer that a seller makes to a buyer who was a competitive bidder on a recently ended auction listing. */
 export type CreateSecondChanceListingInput = {
-  /** This object is used to identify a recently ended listing from which a Second Chance listing will be derived from. The user can either identify the ended listing using its **listingId** value or the item's **sku** value (if defined). */
+  /** This container is used to identify a recently ended listing from which a Second Chance listing will be derived from. The user can either identify the ended listing using its **listingId** value or the item's **sku** value (if defined). */
   listingIdentifier: ListingIdentifierInput;
-  /** This object is used to set the duration of the Second Chance listing. For auctions involving motor vehicles or other high-priced items where the Reserve Price was never met and there was no winning bidder, the **fixedPrice** should be included. Otherwise, the Second Chance listing price automatically defaults to the recipient user's highest bid during the ending auction and the **fixedPrice** should not be included. */
+  /** This container is used to set the duration of the Second Chance listing. For auctions involving motor vehicles or other high-priced items where the Reserve Price was never met and there was no winning bidder, the **fixedPrice** should be included. Otherwise, the Second Chance listing price automatically defaults to the recipient user's highest bid during the ending auction and the **fixedPrice** should not be included. */
   listingTerms: SecondChanceListingTermsInput;
   /** The marketplace identifier of the listing. See [`ListingMarketplace`] enum for supported values. */
   marketplace: ListingMarketplace;
-  /** This object allows a user to run a **createSecondChanceListing** mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not create the Second Chance Offer. */
+  /** This container allows a user to run a **createSecondChanceListing** mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not create the Second Chance Offer.  */
   options?: ListingOptionsInput | null | undefined;
   /** The eBay User ID of the bidder who will receive the Second Chance Offer. This user must have made at least one qualifying bid in the ended auction listing. */
   recipientUserId: string | number;
   /**
    * This field can be used if the seller wishes to share a message with the buyer about why the offer is being made and perhaps highlighting the conditions of the offer. The recipient will get this offer in eBay Inbox, and the text provided here will be included in that email.
-   *
    * **Note**: The provided message can not contain HTML markup, asterisks, or quotes.
-   *
-   * **Maximum length**: 1000 characters
+   * **Max length**: 1000 characters.
    */
   sellerMessage?: string | null | undefined;
 };
 
-/** This input type is used to provide information of shipping business policy to be used for the listing. If this field is used, none of the other fields in **CreateListingShippingTermsInput** object should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace. */
+/**
+ * This container is used to provide information of shipping business policy to be used for the listing.
+ * If this field is used, none of the other fields in CreateListingShippingTermsInput container should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace.
+ */
 export type CreateShippingBusinessPolicyInput = {
-  /** This field is used to specify a fulfillment business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to specify a fulfillment business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId: string | number;
   /** This array is used to override the shipping costs for one or more shipping service options defined in the fulfillment terms being used for the listing. */
   overrideShippingOptions?: Array<CreateListingOverrideShippingOptionInput> | null | undefined;
 };
 
-/** This enumerated type is used to enable active cross-border trading. In active cross-border trading, sellers selling on eBay US, eBay Canada, eBay UK, and eBay Ireland marketplaces can pay a small fee to have their listing exposed on other eBay marketplaces. */
+/** The enumeration values in this type are used to enable active cross-border trading. In active cross-border trading, sellers selling on eBay US, eBay Canada, eBay UK, and eBay Ireland marketplaces can pay a small fee to have their listing exposed on other eBay marketplaces. */
 export type CrossBorderTradingRegion =
   /** This enumerated value is used by sellers selling on the eBay UK and eBay Ireland marketplaces if they want their listing to be exposed on North America marketplaces, including eBay US, US Motors, and eBay Canada (English and French versions) for a fee. */
   | 'NORTH_AMERICA'
   /** This enumerated value is used by sellers selling on the eBay US and eBay Canada (English and French versions) marketplaces if they want their listing to be exposed on eBay UK and eBay Ireland marketplaces for a fee. */
   | 'UNITED_KINGDOM';
 
-/**
- * This enumerated type provides ISO 4217 three-letter currency codes. Each code represents an officially recognized national or supranational currency.
- *
- * **Note**: A supranational currency is a monetary unit issued or managed by a multi-country union or a central authority, rather than by a single country (for example, the euro).
- */
+/** This enumeration type list the three-letter codes that represent currency types used in countries and territories of the world. */
 export type CurrencyAlpha3Code =
   /** This three-letter code indicates the currency is the United Arab Emirates Dirham. */
   | 'AED'
-  /** This three-letter code indicates the currency is the Afghan Afghani. */
+  /** 	United Arab Emirates dirham */
   | 'AFN'
-  /** This three-letter code indicates the currency is the Albanian Lek. This value replaced ALK code. */
+  /** 	Afghan afghani */
   | 'ALL'
-  /** This three-letter code indicates the currency is the Armenian Dram. */
+  /** 	Albanian lek */
   | 'AMD'
-  /** This three-letter code indicates the currency is the Angolan Kwanza. */
+  /** 	Armenian dram */
   | 'AOA'
-  /** This three-letter code indicates the currency is the Argentine peso. */
+  /** 	Angolan kwanza */
   | 'ARS'
-  /** This three-letter code indicates the currency is the Australian dollar. */
+  /** 	Argentine peso */
   | 'AUD'
-  /** This three-letter code indicates the currency is the Aruban florin. */
+  /** 	Australian dollar */
   | 'AWG'
-  /** This three-letter code indicates the currency is the Azerbaijani manat. */
+  /** 	Aruban florin */
   | 'AZN'
-  /** This three-letter code indicates the currency is the Bosnia and Herzegovina Convertible Mark. */
+  /** 	Azerbaijani manat */
   | 'BAM'
-  /** This three-letter code indicates the currency is the Barbadian dollar. */
+  /** 	Bosnia and Herzegovina convertible mark */
   | 'BBD'
-  /** This three-letter code indicates the currency is the Bangladesh taka. */
+  /** 	Barbados dollar */
   | 'BDT'
-  /** This three-letter code indicates the currency is the Bulgarian lev. */
+  /** 	Bangladeshi taka */
   | 'BGN'
-  /** This three-letter code indicates the currency is the Bahraini dinar. */
+  /** 	Bulgarian lev */
   | 'BHD'
-  /** This three-letter code indicates the currency is the Burundian franc. */
+  /** 	Bahraini dinar */
   | 'BIF'
-  /** This three-letter code indicates the currency is the Bermudian dollar. */
+  /** 	Burundian franc */
   | 'BMD'
-  /** This three-letter code indicates the currency is the Brunei Dollar. */
+  /** 	Bermudian dollar */
   | 'BND'
-  /** This three-letter code indicates the currency is the Boliviano (the currency of Bolivia). */
+  /** 	Brunei dollar */
   | 'BOB'
-  /** This three-letter code indicates the currency is the Brazilian real. */
+  /** 	Bolivian Mvdol (funds code) */
   | 'BRL'
-  /** This three-letter code indicates the currency is the Bahamian dollar. */
+  /** 	Brazilian real */
   | 'BSD'
-  /** This three-letter code indicates the currency is the Bhutanese ngultrum. */
+  /** 	Bahamian dollar */
   | 'BTN'
-  /** This three-letter code indicates the currency is the Botswana Pula. */
+  /** 	Bhutanese ngultrum */
   | 'BWP'
-  /** This three-letter code indicates the currency is the Belarusian Ruble. */
+  /** 	Botswana pula */
   | 'BYN'
-  /** This three-letter code indicates the currency is the Belize Dollar. */
+  /** 	Belarusian ruble */
   | 'BZD'
-  /** This three-letter code indicates the currency is the Canadian Dollar. */
+  /** 	Belize dollar */
   | 'CAD'
-  /** This three-letter code indicates the currency is the Congolese Franc (official currency of the Democratic Republic of the Congo) . */
+  /** 	Canadian dollar */
   | 'CDF'
-  /** This three-letter code indicates the currency is the Swiss Franc. */
+  /** 	WIR euro (complementary currency) */
   | 'CHF'
-  /** This three-letter code indicates the currency is the Chilean peso. */
+  /** 	Unidad de Fomento (funds code) */
   | 'CLP'
-  /** This three-letter code indicates the currency is the Chinese yuan (also known as renminbi). */
+  /** 	Chilean peso */
   | 'CNY'
-  /** This three-letter code indicates the currency is the Colombian Peso. */
+  /** 	Renminbi[6] */
   | 'COP'
-  /** This three-letter code indicates the currency is the Costa Rican colon. */
+  /** 	Unidad de Valor Real (UVR) (funds code)[7] */
   | 'CRC'
-  /** This three-letter code indicates the currency is the Cuban Peso. */
+  /** 	Costa Rican colon */
   | 'CUP'
-  /** This three-letter code indicates the currency is the Cape Verdean escudo (official currency of Cabo Verde island). */
+  /** 	Cuban peso */
   | 'CVE'
-  /** This three-letter code indicates the currency is the Czech Koruna. */
+  /** 	Cape Verdean escudo */
   | 'CZK'
-  /** This three-letter code indicates the currency is the Djiboutian franc. */
+  /** 	Czech koruna */
   | 'DJF'
-  /** This three-letter code indicates the currency is the Danish krone (official currency of Denmark, Greenland, and the Faroe Islands). */
+  /** 	Djiboutian franc */
   | 'DKK'
-  /** This three-letter code indicates the currency is the Dominican Peso (official currency of the Dominican Republic). */
+  /** 	Danish krone */
   | 'DOP'
-  /** This three-letter code indicates the currency is the Algerian Dinar. */
+  /** 	Dominican peso */
   | 'DZD'
-  /** This three-letter code indicates the currency is the Egyptian Pound. */
+  /** 	Algerian dinar */
   | 'EGP'
-  /** This three-letter code indicates the currency is the Eritrean nakfa. */
+  /** 	Egyptian pound */
   | 'ERN'
-  /** This three-letter code indicates the currency is the Ethiopian Birr. */
+  /** 	Eritrean nakfa */
   | 'ETB'
-  /** This three-letter code indicates the currency is the Euro, the currency used by countries in the European Union. */
+  /** 	Ethiopian birr */
   | 'EUR'
-  /** This three-letter code indicates the currency is the Fijian dollar. */
+  /** 	Euro */
   | 'FJD'
-  /** This three-letter code indicates the currency is the Falkland Islands Pound, which is pegged to the British Pound Sterling (GBP). */
+  /** 	Fiji dollar */
   | 'FKP'
-  /** This three-letter code indicates the currency is the British Pound Sterling (also known as Great British Pound). */
+  /** 	Faroese Króna */
   | 'GBP'
-  /** This three-letter code indicates the currency is the Georgian lari. */
+  /** 	Pound sterling */
   | 'GEL'
-  /** This three-letter code indicates the currency is the Ghana Cedi. */
+  /** 	Georgian lari */
   | 'GHS'
-  /** This three-letter code indicates the currency is the Gibraltar Pound, which is pegged to the British Pound Sterling (GBP). */
+  /** 	Guernsey Pound */
   | 'GIP'
-  /** This three-letter code indicates the currency is the Gambian dalasi (official currency of The Gambia). */
+  /** 	Gibraltar pound */
   | 'GMD'
-  /** This three-letter code indicates the currency is the Guinean Franc (official currency of Guinea). */
+  /** 	Gambian dalasi */
   | 'GNF'
-  /** This three-letter code indicates the currency is the Guatemalan Quetzal. */
+  /** 	Guinean franc */
   | 'GTQ'
-  /** This three-letter code indicates the currency is the Guyanese Dollar. */
+  /** 	Guatemalan quetzal */
   | 'GYD'
-  /** This three-letter code indicates the currency is the Hong Kong dollar. */
+  /** 	Guyanese dollar */
   | 'HKD'
-  /** This three-letter code indicates the currency is the Honduran lempira. */
+  /** 	Hong Kong dollar */
   | 'HNL'
-  /** This three-letter code indicates the currency is the Haitian gourde. */
+  /** 	Honduran lempira */
   | 'HTG'
-  /** This three-letter code indicates the currency is the Hungarian forint. Hungary is a EU country, but is not using the Euro. */
+  /** 	Haitian gourde */
   | 'HUF'
-  /** This three-letter code indicates the currency is the Indonesian Rupiah. */
+  /** 	Hungarian forint */
   | 'IDR'
-  /** This three-letter code indicates the currency is the Israeli Shekel. */
+  /** 	Indonesian rupiah */
   | 'ILS'
-  /** This three-letter code indicates the currency is the Indian Rupee. */
+  /** 	Israeli new shekel */
   | 'INR'
-  /** This three-letter code indicates the currency is the Iraqi dinar. */
+  /** 	Isle of Man Pound */
   | 'IQD'
-  /** This three-letter code indicates the currency is the Iranian Rial. */
+  /** 	Iraqi dinar */
   | 'IRR'
-  /** This three-letter code indicates the currency is the Icelandic Króna. */
+  /** 	Iranian rial */
   | 'ISK'
-  /** This three-letter code indicates the currency is the Jamaican dollar. */
+  /** 	Icelandic króna */
   | 'JMD'
-  /** This three-letter code indicates the currency is the Jordanian dinar. */
+  /** 	Jamaican dollar */
   | 'JOD'
-  /** This three-letter code indicates the currency is the Japanese Yen. */
+  /** 	Jordanian dinar */
   | 'JPY'
-  /** This three-letter code indicates the currency is the Kenyan Shilling. */
+  /** 	Japanese yen */
   | 'KES'
-  /** This three-letter code indicates the currency is the Kyrgyzstani som. */
+  /** 	Kenyan shilling */
   | 'KGS'
-  /** This three-letter code indicates the currency is the Cambodian riel. */
+  /** 	Kyrgyzstani som */
   | 'KHR'
-  /** This three-letter code indicates the currency is the Comoro Franc (the official currency of the Comoros islands in East Africa). */
+  /** 	Kiribati Dollar */
   | 'KMF'
-  /** This three-letter code indicates the currency is the South Korean won. */
+  /** 	North Korean won */
   | 'KRW'
-  /** This three-letter code indicates the currency is the Kuwaiti dinar. */
+  /** 	South Korean won */
   | 'KWD'
-  /** This three-letter code indicates the currency is the Cayman Islands Dollar. */
+  /** 	Kuwaiti dinar */
   | 'KYD'
-  /** This three-letter code indicates the currency is the Kazakhstani tenge. */
+  /** 	Cayman Islands dollar */
   | 'KZT'
-  /** This three-letter code indicates the currency is the Laotian kip. */
+  /** 	Kazakhstani tenge */
   | 'LAK'
-  /** This three-letter code indicates the currency is the Lebanese Pound. */
+  /** 	Lao kip */
   | 'LBP'
-  /** This three-letter code indicates the currency is the Sri Lankan Rupee. */
+  /** 	Lebanese pound */
   | 'LKR'
-  /** This three-letter code indicates the currency is the Liberian Dollar. */
+  /** 	Sri Lankan rupee */
   | 'LRD'
-  /** This three-letter code indicates the currency is the Lesotho loti (the official currency of the Kingdom of Lesotho). */
+  /** 	Liberian dollar */
   | 'LSL'
-  /** This three-letter code indicates the currency is the Libyan Dinar. */
+  /** 	Lesotho loti */
   | 'LYD'
-  /** This three-letter code indicates the currency is the Moroccan Dirham. */
+  /** 	Libyan dinar */
   | 'MAD'
-  /** This three-letter code indicates the currency is the Moldovan Leu. */
+  /** 	Moroccan dirham */
   | 'MDL'
-  /** This three-letter code indicates the currency is the Malagasy Ariary (the official currency of Madagascar). */
+  /** 	Moldovan leu */
   | 'MGA'
-  /** This three-letter code indicates the currency is the Macedonian Denar (the official currency of North Macedonia). */
+  /** 	Malagasy ariary */
   | 'MKD'
-  /** This three-letter code indicates the currency is the Myanmar Kyat. */
+  /** 	Macedonian denar */
   | 'MMK'
-  /** This three-letter code indicates the currency is the Mongolian Tögrög. */
+  /** 	Myanmar kyat */
   | 'MNT'
-  /** This three-letter code indicates the currency is the Macanese Pataca (the official currency of Macau). */
+  /** 	Mongolian tögrög */
   | 'MOP'
-  /** This three-letter code indicates the currency is the Mauritanian ouguiya. */
+  /** 	Macanese pataca */
   | 'MRU'
-  /** This three-letter code indicates the currency is the Mauritian rupee (the official currency of Mauritius). */
+  /** 	Mauritanian ouguiya */
   | 'MUR'
-  /** This three-letter code indicates the currency is the Maldivian rufiyaa (the official currency of the Maldives). */
+  /** 	Mauritian rupee */
   | 'MVR'
-  /** This three-letter code indicates the currency is the Malawian Kwacha. */
+  /** 	Maldivian rufiyaa */
   | 'MWK'
-  /** This three-letter code indicates the currency is the Mexican peso. */
+  /** 	Malawian kwacha */
   | 'MXN'
-  /** This three-letter code indicates the currency is the Malaysian Ringgit. */
+  /** 	Mexican Unidad de Inversion (UDI) (funds code) */
   | 'MYR'
-  /** This three-letter code indicates the currency is the Mozambican metical. */
+  /** 	Malaysian ringgit */
   | 'MZN'
-  /** This three-letter code indicates the currency is the Namibian Dollar. */
+  /** 	Mozambican metical */
   | 'NAD'
-  /** This three-letter code indicates the currency is the Nigerian naira. */
+  /** 	Namibian dollar */
   | 'NGN'
-  /** This three-letter code indicates the currency is the Nicaraguan Córdoba Oro. */
+  /** 	Nigerian naira */
   | 'NIO'
-  /** This three-letter code indicates the currency is the Norwegian krone. */
+  /** 	Nicaraguan córdoba */
   | 'NOK'
-  /** This three-letter code indicates the currency is the Nepalese Rupee. */
+  /** 	Norwegian krone */
   | 'NPR'
-  /** This three-letter code indicates the currency is the New Zealand dollar. */
+  /** 	Nepalese rupee */
   | 'NZD'
-  /** This three-letter code indicates the currency is the Omani rial. */
+  /** 	New Zealand dollar */
   | 'OMR'
-  /** This three-letter code indicates the currency is the Panamanian Balboa. */
+  /** 	Omani rial */
   | 'PAB'
-  /** This three-letter code indicates the currency is the Peruvian Sol. */
+  /** 	Panamanian balboa */
   | 'PEN'
-  /** This three-letter code indicates the currency is the Papua New Guinean kina. */
+  /** 	Peruvian sol */
   | 'PGK'
-  /** This three-letter code indicates the currency is the Philippine Peso. */
+  /** 	Papua New Guinean kina */
   | 'PHP'
-  /** This three-letter code indicates the currency is the Pakistani Rupee. */
+  /** 	Philippine peso[11] */
   | 'PKR'
-  /** This three-letter code indicates the currency is the Polish zloty. */
+  /** 	Pakistani rupee */
   | 'PLN'
-  /** This three-letter code indicates the currency is the Paraguayan guaraní. */
+  /** 	Polish złoty */
   | 'PYG'
-  /** This three-letter code indicates the currency is the Qatari riyal. */
+  /** 	Paraguayan guaraní */
   | 'QAR'
-  /** This three-letter code indicates the currency is the Romanian New Leu. */
+  /** 	Qatari riyal */
   | 'RON'
-  /** This three-letter code indicates the currency is the Serbian dinar. */
+  /** 	Romanian leu */
   | 'RSD'
-  /** This three-letter code indicates the currency is the Russian Ruble. */
+  /** 	Serbian dinar */
   | 'RUB'
-  /** This three-letter code indicates the currency is the Rwandan franc. */
+  /** 	Russian ruble */
   | 'RWF'
-  /** This three-letter code indicates the currency is the Saudi riyal. */
+  /** 	Rwandan franc */
   | 'SAR'
-  /** This three-letter code indicates the currency is the Solomon Islands dollar. */
+  /** 	Saudi riyal */
   | 'SBD'
-  /** This three-letter code indicates the currency is the Seychellois Rupee, the official currency of the Seychelles. */
+  /** 	Solomon Islands dollar */
   | 'SCR'
-  /** This three-letter code indicates the currency is the Sudanese Pound. */
+  /** 	Seychelles rupee */
   | 'SDG'
-  /** This three-letter code indicates the currency is the Swedish Krona. */
+  /** 	Sudanese pound */
   | 'SEK'
-  /** This three-letter code indicates the currency is the Singapore Dollar. */
+  /** 	Swedish krona */
   | 'SGD'
-  /** This three-letter code indicates the currency is the Saint Helena Pound, the official currency in Saint Helena and Ascension Island . */
+  /** 	Singapore dollar */
   | 'SHP'
-  /** This three-letter code indicates the currency is the Sierra Leonean Leone. */
+  /** 	Saint Helena pound */
   | 'SLE'
-  /** This three-letter code indicates the currency is the Somalian Shilling. */
+  /** 	Sierra Leonean leone (new leone)[12][13][14] */
   | 'SOS'
-  /** This three-letter code indicates the currency is the Surinamese Dollar. */
+  /** 	Somalian shilling */
   | 'SRD'
-  /** This three-letter code indicates the currency is the South Sudanese Pound. */
+  /** 	Surinamese dollar */
   | 'SSP'
-  /** This three-letter code indicates the currency is the São Tomé and Príncipe dobra. */
+  /** 	South Sudanese pound */
   | 'STN'
-  /** This three-letter code indicates the currency is the Syrian Pound. */
+  /** 	Salvadoran colón */
   | 'SYP'
-  /** This three-letter code indicates the currency is the  Eswatini Lilangeni, the official currency of Eswatini (formerly Swaziland). */
+  /** 	Syrian pound */
   | 'SZL'
-  /** This three-letter code indicates the currency is the Thai Baht. */
+  /** 	Swazi lilangeni */
   | 'THB'
-  /** This three-letter code indicates the currency is the Tajikistani somoni. */
+  /** 	Thai baht */
   | 'TJS'
-  /** This three-letter code indicates the currency is the Turkmenistan manat. */
+  /** 	Tajikistani somoni */
   | 'TMT'
-  /** This three-letter code indicates the currency is the Tunisian Dinar. */
+  /** 	Turkmenistan manat */
   | 'TND'
-  /** This three-letter code indicates the currency is the Tongan paʻanga. */
+  /** 	Tunisian dinar */
   | 'TOP'
-  /** This three-letter code indicates the currency is the Turkish lira. */
+  /** 	Tongan paʻanga */
   | 'TRY'
-  /** This three-letter code indicates the currency is the Trinidad and Tobago Dollar. */
+  /** 	Turkish lira */
   | 'TTD'
-  /** This three-letter code indicates the currency is the New Taiwan dollar. */
+  /** 	Tuvaluan Dollar */
   | 'TWD'
-  /** This three-letter code indicates the currency is the Tanzanian Shilling. */
+  /** 	New Taiwan dollar */
   | 'TZS'
-  /** This three-letter code indicates the currency is the Ukrainian hryvnia. */
+  /** 	Tanzanian shilling */
   | 'UAH'
-  /** This three-letter code indicates the currency is the Ugandan shilling. */
+  /** 	Ukrainian hryvnia */
   | 'UGX'
-  /** This three-letter code indicates the currency is the United States dollar. */
+  /** 	Ugandan shilling */
   | 'USD'
-  /** This three-letter code indicates the currency is the Uruguayan peso. */
+  /** 	Uruguay Peso en Unidades Indexadas (URUIURUI) (funds code) */
   | 'UYU'
-  /** This three-letter code indicates the currency is the Uzbekistani som. */
+  /** 	Unidad previsional[16] */
   | 'UZS'
-  /** This three-letter code is no longer valid, and was replaced by VED to represent the Bolívar Digital, the official currency of Venezuela. */
+  /** 	Venezuelan digital bolívar[17] */
   | 'VES'
-  /** This three-letter code indicates the currency is the Vietnamese đồng. */
+  /** 	Venezuelan sovereign bolívar[11] */
   | 'VND'
-  /** This three-letter code indicates the currency is the Vanuatu vatu. */
+  /** 	Vietnamese đồng */
   | 'VUV'
-  /** This three-letter code indicates the currency is the Samoan tala. */
+  /** 	Vanuatu vatu */
   | 'WST'
-  /** This three-letter code indicates the currency is the Central African CFA franc, which is the official currency for six Central African countries that form the Economic and Monetary Community of Central Africa (CEMAC). */
+  /** 	Arab Accounting Dinar[18] */
   | 'XAF'
-  /** This three-letter code indicates the currency is the Eastern Caribbean dollar, the official currency shared by eight island countries and territories in the Eastern Caribbean. */
+  /** 	European Unit of Account 17 (E.U.A.-17) (bond market unit) */
   | 'XCD'
-  /** This three-letter code refers to the West African CFA franc, which is the official currency for eight West African countries that form the West African Economic and Monetary Union (UEMOA). */
+  /** 	Special drawing rights */
   | 'XOF'
-  /** This three-letter code refers to the CFP franc (franc Pacifique or Pacific franc), the official currency used in three French overseas collectivities in the Pacific Ocean. */
+  /** 	Palladium (one troy ounce) */
   | 'XPF'
-  /** This three-letter code indicates the currency is the Yemeni rial. */
+  /** 	No currency */
   | 'YER'
-  /** This three-letter code indicates the currency is the South African rand. */
+  /** 	Yemeni rial */
   | 'ZAR'
-  /** This three-letter code indicates the currency is the Zambian kwacha. */
+  /** 	South African rand */
   | 'ZMW';
+
+/** This enumerated type consists of the units of measurement that are used to specify shipping package dimensions. */
+export type DimensionUnitType =
+  /** This enumeration value indicates that the shipping package dimensions are measured in centimeters. */
+  | 'CENTIMETER'
+  /** This enumeration value indicates that the shipping package dimensions are measured in feet. */
+  | 'FEET'
+  /** This enumeration value indicates that the shipping package dimensions are measured in inches. */
+  | 'INCH'
+  /** This enumeration value indicates that the shipping package dimensions are measured in meters. */
+  | 'METER';
 
 /** This enumeration type defines the supported units for measurement of distance . */
 export type DistanceUnit =
@@ -2166,8 +2028,13 @@ export type DistanceUnit =
 export type EndListingInput = {
   /** The field is used to provide the seller's reason to end the listing. See the [`EndListingReason`] for the list of supported enumeration values. */
   endListingReason: EndListingReason;
-  /** This object is used to identify the listing to be ended. It can either be identified with the **listingId** or the SKU value if defined in the active listing. */
+  /** This container is used to identify the listing to be ended. It can either be identified with the **listingId** or the SKU value if defined in the active listing. */
   listingIdentifier: ListingIdentifierInput;
+  /**
+   * This container is used to identify the listing to be ended. It can either be identified with the **listingId** or the SKU value if defined in the active listing.
+   * @deprecated use listingIdentifier instead
+   */
+  listingIdentifierInput?: ListingIdentifierInput | null | undefined;
 };
 
 /** This enumeration type is used to define the enumeration values that can be used/returned as a reason why a seller is ending an eBay listing before its scheduled end date. */
@@ -2190,15 +2057,15 @@ export type EndListingReason =
 /** This type is used to specify product aspect name-value pairs of an external product. Each aspect is defined by a name and a list of one or more values. The maximum number of aspects allowed is 50. */
 export type ExternalProductDetailsAspectInput = {
   /**
-   * The name of the aspect for the external product.
+   *  The name of the aspect for the external product.
    *
-   * **Maximum length**: 100 characters
+   * **Max length**: 100 characters
    */
   name: string;
   /**
    * An array of one or more corresponding values for the aspect.
    *
-   * **Maximum length**: 100 characters
+   * **Max length**: 100 characters
    */
   values: Array<string>;
 };
@@ -2211,27 +2078,25 @@ export type ExternalProductDetailsAspectInput = {
 export type ExternalProductDetailsInput = {
   /** An array of product aspect name-value pairs for the external product. If the array is included, it is required that it contain no null entries. Some aspects will only have one value and other aspects will have multiple values. **Example** `[{"name":"Color","values":["Black","Red"]},{"name":"Storage Capacity","values":["64GB"]}]` */
   aspects?: Array<ExternalProductDetailsAspectInput> | null | undefined;
-  /** The listing category of the external product. A simple category name can be supplied here such as "Smart Watches", or you can provide the path to the category, such as /Electronics/Cell Phones & Accessories/Smart Watches.` */
+  /** The listing category of the external product. A simple category name can be supplied here such as "Smart Watches", or you can provide the path to the category, such as /Electronics/Cell Phones & Accessories/Smart Watches.`  */
   categoryName?: string | null | undefined;
-  /** This object is used to provide a Global Trade Identifier Number (GTIN) for an external product. If a GTIN value is provided for an external product, no other data under **externalProductDetails** shall be provided. */
+  /** This container is used to provide a Global Trade Identifier Number (GTIN) for an external product. If a GTIN value is provided for an external product, no other data under **externalProductDetails** shall be provided. */
   externalProductIdentifierInput?: ExternalProductIdentifierInput | null | undefined;
   /**
    * An array of image URLs provided for the external product. Each provided image must be a valid URL that uses 'https'.  If the array is included, it is required that it contain no null entries.
-   *
-   * **Maximum images**: 24
+   * **Max images**: 24
    */
   images?: Array<unknown> | null | undefined;
   /** The SKU (Stock Keeping Unit) of the external product. This value is a seller-defined identifier for the product. This is an optional field, but it is highly recommended as it acts as a key to track/identify different external products. */
   sku?: string | null | undefined;
   /**
    * The title of the external product. The title field should not contain HTML or JavaScript code. Any HTML characters will be treated as plain text. The title should be a string of characters, with support for all characters in the Unicode character set. An example of a title is **`Apple iPhone 11 Pro Max`**.
-   *
-   * **Maximum length**: 250 characters
+   * **Max length:** 250 characters
    */
   title?: string | null | undefined;
 };
 
-/** An enumerated type defining values for different external product types. */
+/**  An enumerated type defining values for different external product types.  */
 export type ExternalProductIdentifierEnum =
   /**
    * A European Article Number (EAN) is a unique 8 or 13-digit identifier code that identifies products worldwide.
@@ -2251,17 +2116,17 @@ export type ExternalProductIdentifierEnum =
    */
   | 'UPC';
 
-/** This type is used to provide a Global Trade Identifier Number (GTIN) for an external product. */
+/**  This type is used to provide a Global Trade Identifier Number (GTIN) for an external product.  */
 export type ExternalProductIdentifierInput = {
   /** The GTIN value of the external product, corresponding to the GTIN type specified in the **productType** field. The pattern of characters in this field should match the **productId** type. */
   productId: string;
-  /** The GTIN type of the external product. `UPC`, `ISBN`, and `EAN` are the supported values and one of these should be specified in this field. */
+  /** The GTIN type of the external product. `UPC`, `ISBN`, and `EAN` are the supported values and one of these should be specified in this field.  */
   productType: ExternalProductIdentifierEnum;
 };
 
 /** This enumeration type contains the values that indicate the block of days when a classified ad seller can be contacted by potential buyers to answer questions about an item. */
 export type ListingDaysCode =
-  /** This enumeration value indicates that the corresponding support hours are effective each day of the week. If the **anyTime** boolean field is `true`, that would indicate that the seller may be contacted 24 x 7. */
+  /** This enumeration value indicates that the corresponding support hours are effective each day of the week. If the **anyTime** boolean field is 'true', that would indicate that the seller may be contacted 24 x 7. */
   | 'EVERYDAY'
   /** This enumeration value indicates that the corresponding support hours are effective each weekday (Monday through Friday). */
   | 'WEEKDAYS'
@@ -2292,7 +2157,11 @@ export type ListingDurationInDays =
   | 'DAYS_90'
   /** This enumeration value indicates that the listing duration is 120 days. */
   | 'DAYS_120'
-  /** This enumeration value indicates that the listing will remain active until it is cancelled by the seller or the item is sold out (without the seller having Out of Stock option enabled). `GTC` stands for *Good 'Til Cancelled*. All fixed-price listings must have `GTC` set as their listing duration. As long as the listing has inventory, eBay will automatically renew the listing each month. Note that insertion fees may apply with renewal each month. */
+  /**
+   * This enumeration value indicates that the listing will remain active until it is cancelled by the seller or the item is sold out (without the seller have Out of Stock option enabled).
+   * `GTC` stands for *Good 'Til Cancelled*. All fixed-price listings must have `GTC` set as their listing duration.
+   * As long as the listing has inventory, eBay will automatically renew the listing each month. Note that insertion fees may apply with renewal each month.
+   */
   | 'GTC';
 
 /** This enumeration type lists the type of discounts that may be applied towards a seller's listing-related fees. */
@@ -2308,11 +2177,20 @@ export type ListingFeeType =
   | 'BOLD'
   /** This enum value indicates a Buy it Now fee was charged for the auction listing. If a seller adds a Buy it Now option to an auction listing, a user will have the opportunity to buy the item at that price before competitive bidding begins. Once an auction listing gets its first qualifying bid, the Buy it Now feature will be disabled, but the seller will still be liable for this listing-related fee. */
   | 'BUYITNOW'
-  /** This enum value indicates a Listing Designer fee was charged for the listing. */
+  /**
+   * This enum value indicates a Listing Designer fee was charged for the listing.
+   * **Note**: This fee type is deprecated.
+   */
   | 'DESIGNER'
-  /** This enum value indicates an Extended Listing Duration fee was charged for the listing. */
+  /**
+   *    This enum value indicates an Extended Listing Duration fee was charged for the listing.
+   * **Note**: This fee type is deprecated.
+   */
   | 'EXTENDED_DURATION_LISTING'
-  /** This enum value indicates a Gallery fee was charged for the listing. */
+  /**
+   *    This enum value indicates a Gallery fee was charged for the listing.
+   * **Note**: This fee type is deprecated.
+   */
   | 'GALLERY'
   /** This enum value indicates a Gallery Plus fee was charged for the listing. With Gallery Plus, the listing's main image will show in search results with a larger picture. */
   | 'GALLERY_PLUS'
@@ -2323,15 +2201,21 @@ export type ListingFeeType =
    * Fee for international listing option
    */
   | 'INTERNATIONAL_LISTING'
-  /** This enum value indicates a Picture Pack fee was charged for the listing. */
+  /**
+   * This enum value indicates a Picture Pack fee was charged for the listing.
+   * **Note**: This fee type is deprecated.
+   */
   | 'PHOTO_COUNT'
-  /** This enum value indicates a Private Listing fee was charged for the listing. */
+  /**
+   *    This enum value indicates a Private Listing fee was charged for the listing.
+   * **Note**: This fee type is deprecated.
+   */
   | 'PRIVATE_LISTING'
   /** This enum value indicates a Reserve Price fee was charged for the auction listing. A reserve price is the lowest price that a seller is willing to sell an item for through an auction listing. If this price is not matched or exceeded by the scheduled end of the listing, there will be no winning bidder. */
   | 'RESERVE'
-  /** This enum value indicates a Scheduled Listing fee was charged for the listing. With a schedule listing, a seller creates a listing but opts to publish the listing at a future date instead of publishing it immediately. */
+  /** This enum value indicates a Scheduled Listing fee was charged for the listing. With a schedule listing, a seller creates a listing but opts to publish the listing at a future date instead of publishing it immediately.  */
   | 'SCHEDULED'
-  /** This enum value indicates a Subtitle fee was charged for the listing. Sellers have the option of adding a subtitle to their listing for a small fee. A subtitle may help a listing get better search results due to more keywords being used and may also help an item stand out more than other comparable listings without subtitles. */
+  /** This enum value indicates a Subtitle fee was charged for the listing. Sellers have the option of adding a subtitle to their listing for a small fee. A subtitle may help a listing get better search results due to more keywords being used and may also help an item stand out more than other comparable listings without subtitles.  */
   | 'SUBTITLE';
 
 /** This enumeration type contains the list of available listing formats used for eBay listings. */
@@ -2340,38 +2224,33 @@ export type ListingFormatType =
   | 'AUCTION'
   /** This enumeration value indicates that the listing is a classified ad listing. Limited eBay categories support classified ad listings, and the actual sales transaction, if one occurs, will happen off of eBay's platform. Since classified ads do not generate revenue for eBay through the Final Value Fee, eBay will charge a higher insertion fee upfront. The amount of this fee varies based on the eBay category. */
   | 'CLASSIFIED_AD'
-  /** This enumeration value indicates that the listing is a fixed price listing. In a fixed price listing, the 'Buy it Now' price is set, although it is still possible for the seller to enable the Best Offer feature and accept/decline Best Offers from prospective buyers. The different versions of fixed-price listings include a single item with a quantity of `1`, multiple quantity of an identical item, or a multiple-variation listing where slightly different variations of the same item are made available for sale. */
+  /** This enumeration value indicates that the listing is a fixed price listing. In a fixed price listing, the 'Buy it Now' price is set, although it is still possible for the seller to enable the Best Offer feature and accept/decline Best Offers from prospective buyers. The different versions of fixed-price listings include a single item with a quantity of '1', multiple quantity of an identical item, or a multiple-variation listing where slightly different variations of the same item are made available for sale. */
   | 'FIXED_PRICE';
 
 /** A type used for identifying listings using either system-generated IDs or seller-defined SKUs. One of these identifiers must be provided to identify the listing to take action on. */
 export type ListingIdentifierInput = {
   /**
-   * The unique identifier of an eBay listing that is generated as soon as a listing is successfully created. This ID is permanent throughout the life of a listing and can be used for all subsequent operations on the listing.
-   *
+   *    The unique identifier of an eBay listing that is generated as soon as a listing is successfully created. This ID is permanent throughout the life of a listing and can be used for all subsequent operations on the listing.
    * **Note**: Either a **listingId** or a **sku** value must be used.
    */
   listingId?: string | number | null | undefined;
   /**
-   * The seller-defined Stock Keeping Unit (SKU) for the product. SKU values are optional for single-variation listings but required for multiple-variation listings. The **sku** value can be used as an alternative to the **listingId** to identify the listing in **Listing API** mutations and queries.
-   *
+   *    The seller-defined Stock Keeping Unit (SKU) for the product. SKU values are optional for single-variation listings but required for multiple-variation listings. The **sku** value can be used as an alternative to the **listingId** to identify the listing in **Listing API** mutations and queries.
+   *    **Max length**: 50 characters.
    * **Note**: Either a **listingId** or a **sku** value must be used.
-   *
-   * **Maximum length**: 50 characters
    */
   sku?: string | null | undefined;
 };
 
-/** This type is used to identify a specific item to update. An item within a single-SKU listing can be identified with a **listingId** or a **sku** value (if a sku value is defined in the listing). A **sku** value must be used for an item within a multiple-SKU listing. */
+/** This type is used to identify a specific item to update. An item within a single-SKU listing can be identified with a **listingId** or a **sku** value (if a sku value is defined in the listing). A **sku** value must be used for an item within a multiple-SKU listing.  */
 export type ListingItemIdentifierInput = {
   /**
-   * The unique identifier for the single-SKU fixed price listing to update.
-   *
+   *    The unique identifier for the single-SKU fixed price listing to update.
    * **Note**: This field cannot be used to identify an item within a multiple-SKU listing, and the **sku** field must be used instead.
    */
   listingId?: string | number | null | undefined;
   /**
    * The seller-defined Stock Keeping Unit (SKU) for the item to update. This field is required to identify a specific item within a multiple-SKU listing. For a single-SKU listing, either this field (if a SKU is defined in the listing) or the **listingId** can be used to identify the item.
-   *
    * **Format**: Alphanumeric string.
    */
   sku?: string | number | null | undefined;
@@ -2383,16 +2262,10 @@ export type ListingMarketplace =
   | 'EBAY_AT'
   /** This enumeration value indicates the applicable marketplace is eBay Australia. */
   | 'EBAY_AU'
-  /** This enumeration value indicates the applicable marketplace is Dutch language version of eBay Belgium. Deprecated value. Do not use. */
-  | 'EBAY_BE'
-  /** This enumeration value indicates the applicable marketplace is French language version of eBay Belgium. */
-  | 'EBAY_BEFR'
   /** This enumeration value indicates the applicable marketplace is Dutch language version of eBay Belgium. */
-  | 'EBAY_BENL'
+  | 'EBAY_BE'
   /** This enumeration value indicates the applicable marketplace is English language version of eBay Canada. */
   | 'EBAY_CA'
-  /** This enumeration value indicates the applicable marketplace is French language version of eBay Canada. */
-  | 'EBAY_CAFR'
   /** This enumeration value indicates the applicable marketplace is eBay Switzerland. */
   | 'EBAY_CH'
   /** This enumeration value indicates the applicable marketplace is eBay Germany. */
@@ -2409,8 +2282,6 @@ export type ListingMarketplace =
   | 'EBAY_IE'
   /** This enumeration value indicates the applicable marketplace is eBay Italy. */
   | 'EBAY_IT'
-  /** This enumeration value indicates the applicable marketplace is eBay US Motors. */
-  | 'EBAY_MOTORS_US'
   /** This enumeration value indicates the applicable marketplace is eBay Malaysia. */
   | 'EBAY_MY'
   /** This enumeration value indicates the applicable marketplace is eBay Netherlands. */
@@ -2424,18 +2295,17 @@ export type ListingMarketplace =
   /** This enumeration value indicates the applicable marketplace is eBay US. */
   | 'EBAY_US';
 
-/** This enumerated type controls how/when the Minimum Advertised Price is exposed to the buyer. */
+/** The enumeration values in this type control how/when the Minimum Advertised Price is exposed to the buyer. */
 export type ListingMinimumAdvertisedPriceExposure =
   /** This enumeration value indicates that the buyer must add the item to his/her cart before the discounted price can be displayed. */
   | 'DURING_CHECKOUT'
   /** This enumeration value indicates that the discounted price will only be shown to the buyer once the buyer reaches the eBay Checkout page. */
   | 'PRE_CHECKOUT';
 
-/** This type allows a user to run a mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not create/update/relist a listing. */
+/** This type allows a user to run a mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not create/update/relist a listing.  */
 export type ListingOptionsInput = {
   /**
-   * This field controls whether a successful mutation will actually create/update a live listing or validation mode can be used where all data is checked and validated, but no new listing is created nor an existing listing updated. If this field is omitted, the mutation will be processed in `EXECUTE` mode. To validate only, this field must be included and set to `VALIDATE`.
-   *
+   *    This field controls whether a successful mutation will actually create/update a live listing or validation mode can be used where all data is checked and validated, but no new listing is created nor an existing listing updated. If this field is omitted, the mutation will be processed in `EXECUTE` mode. To validate only, this field must be included and set to `VALIDATE`.
    * **Default**: EXECUTE
    */
   operationMode?: OperationMode | null | undefined;
@@ -2516,7 +2386,7 @@ export type ListingPackageType =
   /** This enumeration value is used as the package type for shipping wine or other glass bottles safely. */
   | 'WINE_PAK';
 
-/** This enumerated type consists of the offline payment methods that sellers can specify as available payment methods if the sales transaction happens off an eBay. Note that availability of specific offline payment methods may vary by eBay marketplace and category. The [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see which payment methods are supported by a leaf category. */
+/** This type consists of the offline payment methods that sellers can specify as available payment methods if the sales transaction happens off an eBay. Note that availability of specific offline payment methods may vary by eBay marketplace and category. The [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see which payment methods are supported by a leaf category. */
 export type ListingPaymentMethod =
   /** This enumeration value specifies/indicates that 'Cash on Delivery' is a payment method accepted by the seller for a sales transaction that happens off of eBay's platform. With this option, the shipping carrier collects payment from the buyer at the time of delivery and forwards it to the seller. */
   | 'CASH_ON_DELIVERY'
@@ -2539,9 +2409,8 @@ export type ListingPreviewProductAspectValueConfidenceEnum =
 /** The base type of the **listingPreviewsCreationTaskById** query request, where the **id** value for a listing preview task is passed in. */
 export type ListingPreviewsCreationTaskByIdInput = {
   /**
-   * The unique identifier of the listing preview task to retrieve. This **id** value is returned in the **StartListingPreviewsCreation** mutation response.
-   *
-   * **Maximum length**: 25 characters
+   *  The unique identifier of the listing preview task to retrieve. This **id** value is returned in the **StartListingPreviewsCreation** mutation response.
+   * **Max length**: 25 characters
    */
   id: string | number;
 };
@@ -2672,24 +2541,24 @@ export type PageInfoInput = {
   pageCursor?: string | null | undefined;
 };
 
-/** This input type controls the maximum number of listings to be displayed on each page data, as well as the page number of the page of data currently being viewed. */
+/** This container controls the maximum number of listings to be displayed on each page data, as well as the page number of the page of data currently being viewed. */
 export type PaginationInput = {
   /**
    * This integer value specifies the maximum number of entries to return in a single page of data. This value, along with the number of entries that match the input criteria, determines the total number of pages of data that is being returned.
    *
-   * **Note**: This field should only be used/included in the initial pagination query.
+   * **Note:** This field should only be used/included in the initial pagination query.
    */
   maxPageSize?: number | null | undefined;
   /**
    * Specifies the page number of the page of data to be displayed. This value is a positive integer equal to, or less than, the total number of pages of data returned by the initial request. For example, if 75 pages of data are available for display following the original query, to view data on page 18, enter `18` for this field.
    *
-   * **Note**: This field should not used/included in the initial pagination query.
+   * **Note:** This field should not used/included in the initial pagination query.
    */
   pageCursor?: string | null | undefined;
   /**
    * This field is the integer value corresponding to the numeric string specified by `pageCursor`. `pageIndex` should always be provided with `pageCursor`.
    *
-   * **Note**: This field should not used/included in the initial pagination query.
+   * **Note:** This field should not used/included in the initial pagination query.
    *
    * Refers to a page of data within the collection of data implied by pageCursor. `pageIndex` should always be provided with pageCursor, and like pageCursor should not be provided in an initial pagination query.
    */
@@ -2700,13 +2569,11 @@ export type PaginationInput = {
 export type RelistListingAuctionPriceInput = {
   /**
    * This field is used to set the lowest price at which the seller is willing to sell an auction listing. A small fee is charged to use this feature. If the **reservePrice** field value is not met or surpassed during bidding, the auction will end without a winning bidder. This price must be higher than the **startingBidPrice**. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format.
-   *
    * **Note**: The **reservePrice** value for an ended auction listing may retain that value. Regardless if the **reservePrice** value is retained or not, it is a good idea for the seller to evaluate the price and make an update if desired.
    */
   reservePrice?: unknown;
   /**
    * This field is mandatory for auction listings and sets the starting bid amount. The first bid must meet or exceed this value or it will be rejected. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format.
-   *
    * **Note**: The **startingBidPrice** value for an ended auction listing should retain that value. Regardless if the **startingBidPrice** value is retained or not, it is a good idea for the seller to evaluate the price and make an update if desired.
    */
   startingBidPrice?: unknown;
@@ -2715,23 +2582,19 @@ export type RelistListingAuctionPriceInput = {
 /** This type is used to make changes to **Best Offer** settings, including enabling or disabling the Best Offer feature, or to add, modify, or remove the auto-accept and auto-reject thresholds. */
 export type RelistListingBestOfferTermsInput = {
   /**
-   * Include this field to set, modify, or remove the auto-accept threshold price. Best Offers will be automatically accepted by the seller if they meet or exceed the price. For this field to have an effect, the listing category must support the Best Offer auto-accept feature and the corresponding **bestOfferEnabled** field must be included and set to `true`.
-   *
+   * Include this field to set, modify, or remove the auto-accept threshold price. Best Offers will be automatically accepted by the seller if they meet or exceed the price. For this field to have an effect, the listing category must support the Best Offer auto-accept feature and the corresponding **bestOfferEnabled** field must be included and set to 'true'.
    * **Note**: To remove the auto-accept threshold price if one is set up for the listing, included this field and use an empty or null value.
    */
   autoAcceptThreshold?: unknown;
   /**
-   * Include this field to set, modify, or remove the auto-decline threshold price. Best Offers will be automatically declined by the seller if the price is at or below this value. For this field to have an effect, the listing category must support the Best Offer auto-decline feature and the corresponding **bestOfferEnabled** field must be included and set to `true`.
-   *
+   * Include this field to set, modify, or remove the auto-decline threshold price. Best Offers will be automatically declined by the seller if the price is at or below this value. For this field to have an effect, the listing category must support the Best Offer auto-decline feature and the corresponding **bestOfferEnabled** field must be included and set to 'true'.
    * **Note**: To remove the auto-decline threshold price if one is set up for the listing, included this field and use an empty or null value.
    */
   autoDeclineThreshold?: unknown;
   /**
-   * This field is used to enable or disable the Best Offer feature for a fixed-price or auction listing. If set to `true`, the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to `false` the Best Offer feature is disabled.
-   *
-   * **Note**: For auction listings, the Buy It Now and Best Offer features cannot be used simultaneously.
-   *
-   * **Note**: If Best Offer is enabled for an auction listing, it is automatically disabled as soon as the listing receives a qualifying bid, and any pending offers or counteroffers are invalidated.
+   * This field is used to enable or disable the Best Offer feature for a fixed-price or auction listing. If set to 'true', the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to 'false' the Best Offer feature is disabled.
+   * **Note** For auction listings, the Buy It Now and Best Offer features cannot be used simultaneously.
+   * **Note** If Best Offer is enabled for an auction listing, it is automatically disabled as soon as the listing receives a qualifying bid, and any pending offers or counteroffers are invalidated.
    */
   bestOfferEnabled?: boolean | null | undefined;
 };
@@ -2740,34 +2603,29 @@ export type RelistListingBestOfferTermsInput = {
 export type RelistListingBusinessEntityAddressInput = {
   /**
    * This field adds or modifies the first line of the entity's street address.
-   *
-   * **Maximum length**: 180 characters
+   * **Max length**: 180 characters.
    */
   addressLine1?: string | null | undefined;
   /**
    * This field adds or modifies the second line of the entity's street address. This field is not always used, but can be used for secondary address information such as 'Suite Number' or 'Apt Number'.
-   *
-   * **Maximum length**: 180 characters
+   * **Max length**: 180 characters.
    */
   addressLine2?: string | null | undefined;
   /**
    * This field adds or modifies the city of the entity's street address.
-   *
-   * **Maximum length**: 64 characters
+   * **Max length**: 64 characters.
    */
   city?: string | null | undefined;
   /** The two letter ISO 3166-1 standard abbreviation of the country of the entity's address. */
   country?: CountryAlpha2Code | null | undefined;
   /**
    * This field adds or modifies the postal code of the entity's street address.
-   *
-   * **Maximum length**: 9 characters
+   * **Max length**: 9 characters.
    */
   postalCode?: string | null | undefined;
   /**
    * This field adds or modifies the state or province of the entity's street address.
-   *
-   * **Maximum length**: 64 characters
+   * **Max length**: 64 characters.
    */
   stateOrProvince?: string | null | undefined;
 };
@@ -2776,29 +2634,26 @@ export type RelistListingBusinessEntityAddressInput = {
 export type RelistListingBusinessEntityContactInput = {
   /**
    * This field is used to specify the entity's URL for their online Contact Us/Support page.
-   *
-   * **Maximum length**: 250 characters
+   * **Max length**: 250 characters.
    */
   contactUrl?: unknown;
   /**
    * This field is used to add or modify the entity's email address.
-   *
-   * **Maximum length**: 180 characters
+   * **Max length**: 180 characters.
    */
   email?: string | null | undefined;
   /**
    * This field is used to add or modify the entity's phone number.
-   *
-   * **Maximum length**: 64 characters
+   * **Max length**: 64 characters.
    */
   phone?: string | null | undefined;
 };
 
 /** This type is used to disable or enable a seller's account-level buyer restrictions and/or set or modify a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
 export type RelistListingBuyerRestrictionsInput = {
-  /** This field can be included and set to `true` if the seller wishes to disable all buyer restrictions (that are set in the seller's account) for the listing, or set to `false` if the seller wishes to have all account-level buyer restrictions to apply to the listing. */
+  /** This field can be included and set to 'true' if the seller wishes to disable all buyer restrictions (that are set in the seller's account) for the listing, or set to 'false' if the seller wishes to have all account-level buyer restrictions to apply to the listing. */
   disableBuyerRestrictions?: boolean | null | undefined;
-  /** This field is used to set or modify the maximum quantity of items that a single buyer may purchase during the duration of a fixed price listing (single or multiple-variation). The buyer is blocked from the purchase if that buyer is attempting to purchase a quantity of items that will exceed this value. Previous purchases made by the buyer are taken into account. For example, if **quantityLimitPerBuyer** is set to `5` for a listing, and *Buyer1* purchases a quantity of three in a previous sale, *Buyer1* is only allowed to purchase an additional quantity of two in subsequent orders on the same listing. */
+  /** This field is used to set or modify the maximum quantity of items that a single buyer may purchase during the duration of a fixed price listing (single or multiple-variation). The buyer is blocked from the purchase if that buyer is attempting to purchase a quantity of items that will exceed this value. Previous purchases made by the buyer are taken into account. For example, if **quantityLimitPerBuyer** is set to '5' for a listing, and *Buyer1* purchases a quantity of three in a previous sale, *Buyer1* is only allowed to purchase an additional quantity of two in subsequent orders on the same listing. */
   quantityLimitPerBuyer?: number | null | undefined;
 };
 
@@ -2808,9 +2663,8 @@ export type RelistListingCharityInput = {
   charityOrganizationId?: string | number | null | undefined;
   /**
    * This field sets the percentage of the purchase price that the seller chooses to donate to the selected non-profit organization for each sale generated by the listing. An integer value is used here with supported values ranging from 10 to 100. Within this range, only increments of 5 can be used, so 15, 20, 25, etc.
-   *
-   * **Minimum value**: 10
-   * **Maximum value**: 100
+   * **Min value**: 10
+   * **Max value**: 100
    */
   donationPercentage?: number | null | undefined;
 };
@@ -2821,7 +2675,6 @@ export type RelistListingCountryPolicyInput = {
   country: CountryAlpha2Code;
   /**
    * This array is used to set or modify one or more country-specific product compliance policy ID values or one takeback policy ID value that will apply to the corresponding country. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used to retrieve all policies defined for a seller's account.
-   *
    * **Note**: All country-specific product policies that the seller would like to apply to the corresponding country in the listing must be included in this array, and not just the new policies being added. There can only be one takeback policy per country, so there will only be just one takeback policy ID in this array.
    */
   policyIds: Array<string | number>;
@@ -2830,30 +2683,27 @@ export type RelistListingCountryPolicyInput = {
 /** This type is used to add or modify global or country-specific product compliance and/or takeback policies for a listing. */
 export type RelistListingCustomPoliciesInput = {
   /**
-   * This array is used to add or modify the global product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. The product compliance policies set with this array will apply to all countries where the seller operates. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies should be set with the **regionalProductCompliancePolicies** object instead.
-   *
-   *
-   * **Maximum number of product compliance policies allowed per listing**: 6
+   * This array is used to add or modify the global product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. The product compliance policies set with this array will apply to all countries where the seller operates. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies should be set with the **regionalProductCompliancePolicies** container instead.
+   * **Max number of product compliance policies allowed per listing**: 6.
+   * **Max length of each product compliance policy ID**: 15 characters.
    */
   productCompliancePolicyIds?: Array<string | number> | null | undefined;
   /**
-   * This object is used add or modify the country-specific product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies may be needed where countries might have special legal/regulatory requirements. For example, if you sell batteries in a country requiring disclosures that apply only to that country, a country-specific product compliance policy could contain this information. If country-specific policies are not needed, use the **productCompliancePolicyIds** array instead.
-   *
-   * **Maximum number of product compliance policies allowed per marketplace**: 6 (with supported countries being GB, DE, FR, IT, and ES)
-   * **Maximum number of product compliance policies allowed per listing**: 30 (6 per country)
+   * This container is used add or modify the country-specific product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies may be needed where countries might have special legal/regulatory requirements. For example, if you sell batteries in a country requiring disclosures that apply only to that country, a country-specific product compliance policy could contain this information. If country-specific policies are not needed, use the **productCompliancePolicyIds** array instead.
+   * **Maximum number of product compliance policies allowed per marketplace**: 6 (with supported countries being GB, DE, FR, IT, and ES).
+   * **Maximum number of product compliance policies allowed per listing**: 30 (6 per country).
    */
   regionalProductCompliancePolicies?: RelistListingRegionalProductCompliancePoliciesInput | null | undefined;
   /**
-   * This object is used to add or modify one or more country-specific takeback policies that will be used for a listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The law in some countries may require sellers to take back a used product when the buyer buys a new product but wishes to dispose of it. Each country may only have one specific takeback policy. If a country-specific takeback policy is not needed, one global takeback policy is set with the **takebackPolicyId** field.
-   *
-   * **Maximum number of takeback policies allowed per marketplace**: 1 (with supported countries being GB, DE, FR, IT, and ES)
-   * **Maximum number of takeback policies allowed per listing**: 5 (1 per country)
+   * This container is used to add or modify one or more country-specific takeback policies that will be used for a listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The law in some countries may require sellers to take back a used product when the buyer buys a new product but wishes to dispose of it. Each country may only have one specific takeback policy. If a country-specific takeback policy is not needed, one global takeback policy is set with the **takebackPolicyId** field.
+   * **Maximum number of takeback policies allowed per marketplace**: 1 (with supported countries being GB, DE, FR, IT, and ES).
+   * **Maximum number of takeback policies allowed per listing**: 5 (1 per country).
    */
   regionalTakebackPolicies?: RelistListingRegionalTakebackPoliciesInput | null | undefined;
   /**
-   * This field is used to add, change, or remove the global takeback policy to use for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The takeback policy set with this field will apply to all countries where the seller operates. Country-specific policies should be set with **regionalTakebackPolicies** object instead.
-   *
+   * This field is used to add, change, or remove the global takeback policy to use for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The takeback policy set with this field will apply to all countries where the seller operates. Country-specific policies should be set with **regionalTakebackPolicies** container instead.
    * **Note**: To remove a global takeback policy, include this field and set its value as empty or null.
+   * **Max length of takeback policy ID**: 15 characters.
    */
   takebackPolicyId?: string | number | null | undefined;
 };
@@ -2862,23 +2712,19 @@ export type RelistListingCustomPoliciesInput = {
 export type RelistListingEnergyEfficiencyLabelInput = {
   /**
    * This field is used to add or modify a brief text-based summary of the information included on the Energy Efficiency Label for a product. The description should be concise and informative, providing key details about the energy efficiency of the product. If this field is provided, the **imageUrl** must also be provided.
-   *
    * **Note**: If this field is included, the text in this field will overwrite the text in the current image description if it exists for the listing.
-   *
-   * **Maximum length**: 280 characters
+   * **Max length**: 280 characters
    */
   imageDescription?: string | null | undefined;
   /**
-   * This field is used to add or modify the URL to the Energy Efficiency Label image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
-   *
-   * **Maximum length**: 200 characters
+   * This field is used to specify the URL to the Energy Efficiency Label image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
+   * **Max length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including energy efficiency labels.
    */
   imageUrl?: unknown;
   /**
    * The URL to the Product Information Sheet image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
-   *
-   * **Maximum length**: 200 characters
+   * **Max length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including product information sheets.
    */
   productInformationSheetUrl?: unknown;
@@ -2890,36 +2736,33 @@ export type RelistListingExtendedProducerResponsibilityInput = {
   ecoParticipationFee: unknown;
 };
 
-/** This type is used to modify details on how the item will be delivered to the buyer. The data in this type includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
+/** This type is used to modify details on how the item will be delivered to the buyer. The data in this container includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
 export type RelistListingFulfillmentTermsInput = {
   /** This field should be included if the seller wishes to enable or disable digital delivery of an item. A digital delivery item is an item that can be downloaded via a link or delivered to the buyer via email. The  [getListingTypePolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getListingTypePolicies) method can be used to see if a leaf category supports digital delivery. */
   digitalDeliverySupported?: boolean | null | undefined;
   /** This field can be included if the seller wishes to enable or disable eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature. */
   globalShippingSupported?: boolean | null | undefined;
-  /** This object is used to add or modify information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. Package weight is required when calculated shipping is used, and shipping services generally have dimension and weight restrictions. */
+  /** This container is used to add or modify information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. Package weight is required when calculated shipping is used, and shipping services generally have dimension and weight restrictions. */
   packageSpecifications?: RelistListingShippingPackageSpecificationsInput | null | undefined;
-  /** This object is used to modify information about where the item can be shipped, the shipping cost type, the shipping services offered, the handling time, applicable shipping discounts, and more. */
+  /** This container is used to modify information about where the item can be shipped, the shipping cost type, the shipping services offered, the handling time, applicable shipping discounts, and more. */
   shippingTerms?: RelistListingShippingTermsInput | null | undefined;
 };
 
-/** This type is used to provide a Global Trade Item Number (GTIN) for the item. GTIN is a globally unique identifier for trade items used by companies to identify products. GTINs include UPCs, EANs, and ISBNs. Optionally, eBay will search for a catalog product against a provided GTIN if the **includeEbayProductDetails** field is included and set to `true`. If a matching eBay catalog product is found, the listing will automatically pick up product details of that catalog product, including product title, product description, product aspects, and stock photo(s). */
+/** This type is used to provide a Global Trade Item Number (GTIN) for the item. GTIN is a globally unique identifier for trade items used by companies to identify products. GTINs include UPCs, EANs, and ISBNs. Optionally, eBay will search for a catalog product against a provided GTIN if the **includeEbayProductDetails** field is included and set to 'true'. If a matching eBay catalog product is found, the listing will automatically pick up product details of that catalog product, including product title, product description, product aspects, and stock photo(s). */
 export type RelistListingGlobalProductIdentifiersInput = {
   /**
    * This field is used to supply a European Article Number (EAN) for a product. It is a 13-digit barcode standard used internationally for retail product identification. Also known as International Article Number. Some leaf categories may require an EAN, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this EAN, include the **includeEbayProductDetails** field and set its value to true.
-   *
-   * **Maximum length**: 13 characters
+   * **Max length**: 13 characters.
    */
   ean?: string | number | null | undefined;
   /**
    * This field is used to supply an International Standard Book Number (ISBN) for a product. It is a unique identifier for books and book-like products. Can be 10 digits (older format) or 13 digits (current format). Some leaf categories may require an ISBN, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this ISBN, include the **includeEbayProductDetails** field and set its value to true.
-   *
-   * **Maximum length**: 13 characters
+   * **Max length**: 13 characters.
    */
   isbn?: string | number | null | undefined;
   /**
-   * This field is used to supply a Universal Product Code (UPC) for a product. It is a 12-digit barcode standard used primarily in North America for retail product identification. Some leaf categories may require a UPC, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this UPC, include the **includeEbayProductDetails** field and set its value to `true`.
-   *
-   * **Maximum length**: 12 characters
+   * This field is used to supply a Universal Product Code (UPC) for a product. It is a 12-digit barcode standard used primarily in North America for retail product identification. Some leaf categories may require a UPC, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this UPC, include the **includeEbayProductDetails** field and set its value to 'true'.
+   * **Max length**: 12 characters.
    */
   upc?: string | number | null | undefined;
 };
@@ -2928,83 +2771,74 @@ export type RelistListingGlobalProductIdentifiersInput = {
 export type RelistListingHazardousMaterialInput = {
   /**
    * This field is used by the seller to add or modify component information for the listing. For example, component information can provide the specific material of Hazmat concern.
-   *
    * **Note**: If this field is included, the text in this field will overwrite the current additional info text if it exists for the listing.
-   *
-   * **Maximum length**: 120 characters
+   * **Max length**: 120 characters.
    */
   additionalInformation?: string | null | undefined;
   /**
-   * This array is used to add or modify one to four pictogram codes that represent the possible hazard(s) that a product poses. The pictograms that are stated on the product's Safety Data Sheet should be used. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the codes that can be passed into this array. The pictogram(s) that the code(s) represent will be painted on the created listing.
-   *
+   * This array is used to add or modify one to four pictogram codes that represent the possible hazard(s) that a product poses. The pictograms that are stated on the product's Safety Data Sheet should be used. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the codes that can be passed into this array. The pictogram(s) that the code(s) represent will be painted on the created listing.
    * **Note**: All pictogram codes that the seller wishes to associate with the listing should be included in this array, and not just the new ones that are being added.
-   *
-   * **Maximum number of pictogram codes allowed**: 4 pictograms
+   * **Max number of pictogram codes allowed**: 4 pictograms.
+   * **Max length of each pictogram code**: 15 characters.
    */
   pictogramCodes?: Array<string | number> | null | undefined;
-  /** This field is used to add or modify the hazardous material signal word for the product. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the strings that can be passed into this array. */
+  /**
+   * This field is used to add or modify the hazardous material signal word for the product. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the strings that can be passed into this array.
+   * **Max length**: 15 characters.
+   */
   signalWordCode?: string | number | null | undefined;
   /**
-   * This array is used to add or modify one to eight hazardous statement codes that are applicable to the product. These codes map to actual hazardous statement text. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the statement codes that can be passed into this array. The hazardous statements that the code(s) represent will be painted on the created listing.
-   *
+   * This array is used to add or modify one to eight hazardous statement codes that are applicable to the product. These codes map to actual hazardous statement text. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the statement codes that can be passed into this array. The hazardous statements that the code(s) represent will be painted on the created listing.
    * **Note**: All statement codes that the seller wishes to associate with the listing should be included in this array, and not just the new ones that are being added.
-   *
-   * **Maximum number of statement codes allowed**: 8 statements
+   * **Max no of statement codes allowed**: 8 statements.
+   * **Max length of each statement code**: 15 characters.
    */
   statementCodes?: Array<string | number> | null | undefined;
 };
 
-/** The base request type for the **relistListing** mutation. This type is used to provide product details, eBay listing terms, and price and quantity information for each item that will be available for sale in the new listing. This **relistListing** mutation is used to relist a recently ended listing, and the seller has the option to relist with all of the same data and settings, or the seller can also choose to make updates. For multiple-SKU listings, the **listingVariations** object will be used to add or modify variation information for a multiple-SKU listing. */
+/** The base request type for the **relistListing** mutation. This container is used to provide product details, eBay listing terms, and price and quantity information for each item that will be available for sale in the new listing. This **relistListing** mutation is used to relist a recently ended listing, and the seller has the option to relist with all of the same data and settings, or the seller can also choose to make updates. For multiple-SKU listings, the **listingVariations** container will be used to add or modify variation information for a multiple-SKU listing. */
 export type RelistListingInput = {
   /**
-   * This field allows the user to provide a client-side idempotency key to help avoid duplicate listings when a **relistListing** mutation is retried after a system failure. It must be 32 characters long, contain only hexadecimal characters (0–9 and A–F), and be unique for the seller across all eBay marketplaces.
-   *
-   * **Note**: The **idempotencyKey** value, if set for the ended listing, does not carry over to the relisted listing. To use this field for the relist request, provide a new value.
+   * This field allows the user to set up a client-side idempotency key, and having this key defined will help in avoiding duplicate listings due to a retry if a mutation fails due to a system problem.
+   * **Note**: The **idempotencyKey** value, if set for the ended listing, will not carry over to the relisted listing, so this field must be included with a new value if the user wishes to make use of it.
+   * **Max length**: 32 characters.
    */
   idempotencyKey?: unknown;
-  /** This object is used to identify the listing to be relisted. The listing can either be identified with the **listingId** or the SKU value if defined in the ended listing. */
+  /** This container is used to identify the listing to be relisted. The listing can either be identified with the **listingId** or the SKU value if defined in the ended listing. */
   listingIdentifier: ListingIdentifierInput;
   /**
    * An array of one or more purchasable items. A single-SKU listing will only have one item object, while a multiple-SKU listing will have numerous item objects. Each item object will have price, quantity, and global product identifiers if applicable. Item objects within multiple-SKU listings will show unique traits that differentiate them from the rest of the variations within the listing.
-   *
    * **Note**: A SKU value is optional for a single-SKU listing, but mandatory for a multiple-SKU listing.
-   *
    * **Note**: Price(s), Global Trade Item Numbers (GTINs), and the eBay Product ID (ePID) defined in the ended listing will be carried over in the relisted listing unless the seller desires to make updates. The quantity should be checked and updated as needed though.
-   *
-   * **Maximum number of items for a multiple-SKU listing**: 250.
+   * **Max number of items for a multiple-SKU listing**: 250.
    */
   listingItems?: RelistListingItemsInput | null | undefined;
   /**
-   * This object is used to provide listing terms details for the listing, including listing format, listing duration, payment terms, return policy, fulfillment terms, and more.
-   *
+   * This container is used to provide listing terms details for the listing, including listing format, listing duration, payment terms, return policy, fulfillment terms, and more.
    * **Note**: A majority of the listing terms defined in the ended listing will be carried over in the relisted listing unless the seller desires to make updates.
    */
   listingTerms?: RelistListingTermsInput | null | undefined;
   /**
-   * This object provides details on the available product variations within a multiple-SKU listing, and which traits are different for each of these variations. Products in a multiple-SKU listing tend to vary by one or more traits such as color and size, and interested buyers need to select which variation they want to purchase. For example, the `Blue, Large` t-shirt.
-   *
+   * This container provides details on the available product variations within a multiple-SKU listing, and which traits are different for each of these variations. Products in a multiple-SKU listing tend to vary by one or more traits such as color and size, and interested buyers need to select which variation they want to purchase. For example, the 'Blue, Large' t-shirt.
    * **Note**: A majority of the variation information defined in the ended listing will be carried over in the relisted multiple-SKU listing unless the seller desires to make updates.
    */
   listingVariations?: RelistListingVariationsInput | null | undefined;
-  /** This field is used to identify the eBay marketplace where the listing will be created. Generally, an ended listing will be relisted on the same eBay marketplace. See **ListingMarketplace** for list of supported enumeration values. It determines the regional settings, currency, and other marketplace-specific configurations. */
+  /** This field is used to identify the eBay marketplace where the listing will be created. Generally, an ended listing will be relisted on the same eBay marketplace. See [`ListingMarketplace`] for list of supported enumeration values. It determines the regional settings, currency, and other marketplace-specific configurations. */
   marketplace: ListingMarketplace;
-  /** This object allows a user to run a **relistListing** mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not relist a listing. */
+  /** This container allows a user to run a **relistListing** mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not relist a listing.  */
   options?: ListingOptionsInput | null | undefined;
   /**
-   * This object is used to add or modify product data for the listing. Product data under this object includes title, description, product aspects, item condition, images, and more.
-   *
+   * This container is used to add or modify product data for the listing. Product data under this container includes title, description, product aspects, item condition, images, and more.
    * **Note**: A majority of the product data defined in the ended listing will be carried over in the relisted listing unless the seller desires to make updates.
    */
   product?: RelistListingProductInput | null | undefined;
 };
 
-/** This type is used to update the available quantity for a purchasable item. */
+/** This type is used to update the available quantity for a purchaseable item. */
 export type RelistListingItemAvailabilityInput = {
   /**
    * The quantity available for an item. For auction listings, this value must always be 1, and it should still be 1 if the item in the ended auction listing didn't sell. For a multiple-SKU listing, each item variation can have its own quantity value, allowing sellers to manage inventory for each variation independently.
-   *
    * **Note**: For a multiple-SKU listing, the quantity for an item variation can be se set to 0 if the SKU is temporarily out of stock, but a seller wishes to retain the variation and restock inventory at a later time.
-   *
    * **Note**: It depends on how a listing was ended, but it is possible that any given purchasable item may still have quantity defined, but it is highly recommended that a seller revisits their inventory and makes sure that the quantity value is accurate.
    */
   quantityAvailable: number;
@@ -3014,15 +2848,12 @@ export type RelistListingItemAvailabilityInput = {
 export type RelistListingItemCompatibilitiesInput = {
   /**
    * This array is used to add or update the list of compatible vehicles or assemblies through a set of name-value pairs such as *Year*, *Make*, and *Model*. The required/applicable names and values are specific to the primary category for the listing, and can be found using the [getCompatibilityPropertyNames](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyNames) and [getCompatibilityPropertyValues](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyValues) methods of the **Metadata API**.
-   *
    * **Note**: The specified compatibility list of the ended listing will be retained, but this array will be needed if the seller wants to make any changes.
-   *
-   * **Maximum number of allowed compatibilities on the listing**: 3000
+   * **Max number of allowed compatibilities on the listing**: 3000
    */
   itemCompatibilities?: Array<RelistListingItemCompatibilityInput> | null | undefined;
   /**
    * This field indicates if the entire compatibility list is to be deleted. If `true`, all existing compatibilities will be removed from the listing's compatibility list. If `false` or omitted, the compatibilities specified in the `itemCompatibilities` will be added or updated in the listing's compatibility list.
-   *
    * **Default value**: false
    */
   replaceAll?: boolean | null | undefined;
@@ -3032,26 +2863,21 @@ export type RelistListingItemCompatibilitiesInput = {
 export type RelistListingItemCompatibilityInput = {
   /**
    * This array is used to add or modify the list of compatible vehicles or assemblies that are compatible with a Parts and Accessory item. The required/applicable names and values are specific to the primary category for the listing, and can be found using the [getCompatibilityPropertyNames](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyNames) and [getCompatibilityPropertyValues](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyValues) methods of the **Metadata API**.
-   *
    * **Note**: If any changes are being made to the compatibility list, the full set of compatibility name-value pairs that you wish to be on the listing must be included, and not just the compatibilities that are being added or modified.
-   *
-   * **Maximum number of allowed compatibilities on the listing**: 3000
-   * **Maximum compatibility name length**: 65
-   * **Maximum compatibility value length**: 65
+   * **Max number of allowed compatibilities on the listing**: 3000
+   * **Max compatibility name length**: 65
+   * **Max compatibility value length**: 65
    */
   compatibilities: Array<NameValuesPairInput>;
   /**
    * The seller can use this field to add or modify compatibility notes pertaining to the parts compatibility being specified. For example, if this compatibility information applies to a vehicle, a seller may use this field to specify the placement of the part on a vehicle or the type of vehicle a part fits.
-   *
    * **Note**: If this field is used, the text provided in the field will completely overwrite the current compatibility notes text if it exists for the listing.
-   *
-   * **Maximum length**: 500 characters
+   * **Max length**: 500 characters.
    */
   compatibilityNotes?: string | null | undefined;
   /**
    * This field indicates if the compatibility is to be deleted. If `true`, the compatibility specified by the `compatibilities` will be removed from the listing's compatibility list. If `false` or omitted, the compatibility specified by the `compatibilities` will be added or updated in the listing's compatibility list.
-   *
-   * **Default**: false
+   * **Default value**: false
    */
   removeCompatibilityFromListing?: boolean | null | undefined;
 };
@@ -3060,10 +2886,8 @@ export type RelistListingItemCompatibilityInput = {
 export type RelistListingItemConditionDescriptorInput = {
   /**
    * This field can be used to add or modify additional information about a condition descriptor. One example is using this field to specify the **Certification Number** for a graded card.
-   *
    * **Note**: If this field is used, the text provided in the field will completely overwrite the current additional information text if it exists for the listing.
-   *
-   * **Maximum length**: 30 characters
+   * **Max length**: 30 characters.
    */
   additionalInformation?: string | null | undefined;
   /** This field is used to add or change the alphanumeric identifier of the condition descriptor that maps to the condition descriptor name. The IDs for condition descriptor names can be found by using the [getItemConditionPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getItemConditionPolicies) method of the **Metadata API**, passing in the category ID as a filter query parameter. Condition descriptor names for graded cards include **Grader** and **Grade** (both required) and **Certification Number** (optional), and condition descriptor names for ungraded cards include **Card Condition**. */
@@ -3076,21 +2900,17 @@ export type RelistListingItemConditionDescriptorInput = {
 export type RelistListingItemConditionInput = {
   /**
    * This field is used to add or modify additional details about a non-new item's physical state, including any defects, wear, or other characteristics that affect its condition. This field can be used for all categories except those that require the **conditionDescriptors** array.
-   *
    * **Note**: If this field is used, the text provided in the field will completely overwrite the current condition description if one exists for the listing.
-   *
-   * **Maximum length**: 1000 characters
+   * **Max length**: 1000 characters.
    */
   conditionDescription?: string | null | undefined;
   /**
    * This array is used to add or modify item condition information (through name-value pairs) for a single graded and ungraded trading card listed in the following categories: *Non-Sport Trading Card Singles (183050)*, *CCG Individual Cards (183454)*, and *Sports Trading Card Singles (261328)*. Graded cards require the **Grader** and the **Grade** descriptors, while ungraded cards require a **Card Condition** descriptor unique to trading cards, such as 'Near mint or better'.
-   *
    * **Note**: If any changes are being made to condition descriptor data, the full set of condition descriptor name-value pairs that you wish to be on the listing must be included, and not just the condition descriptor data that is being added or modified.
    */
   conditionDescriptors?: Array<RelistListingItemConditionDescriptorInput> | null | undefined;
   /**
    * This field is used to change the item's condition using the numeric identifier for a condition. Supported conditions and the text used to describe the conditions vary by marketplace and leaf category. Use the [getItemConditionPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getItemConditionPolicies) method to get the supported condition IDs and their descriptions for leaf categories.
-   *
    * **Note**: The **conditionId** value will be retained from the original listing, so this field will generally not be needed unless the seller decides that a less appropriate item condition was being used previously.
    */
   conditionId?: string | number | null | undefined;
@@ -3098,22 +2918,19 @@ export type RelistListingItemConditionInput = {
 
 /** This type is used to modify a specific purchasable item within a listing, allowing you to create, update, or remove them. It includes a unique combination of identifying characteristics such as global identifiers, listing terms, availability, price, and regulatory information requirements. Every listing contains at least one item, providing a unified approach that works transparently across simple single-SKU listings and complex multiple-SKU listing. */
 export type RelistListingItemInput = {
-  /** This object is used to add or modify the pricing information, available quantity, and eco-participation fee (if applicable) for a purchasable item. Each item should have price and quantity. */
+  /** This container is used to add or modify the pricing information, available quantity, and eco-participation fee (if applicable) for a purchasable item. Each item should have price and quantity. */
   itemTerms?: RelistListingItemTermsInput | null | undefined;
-  /** For either a single-SKU or a multiple-SKU listing, this object can be used to provide a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will prefill the relisted listing. For a multiple-SKU listing, the **traits** array is required and identifies the unique traits of the variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are `Color` and `Size`. For example, a `Blue, Large` shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
+  /** For either a single-SKU or a multiple-SKU listing, this container can be used to provide a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will prefill the relisted listing. For a multiple-SKU listing, the **traits** array is required and identifies the unique traits of the variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are 'Color' and 'Size'. For example, a 'Blue, Large' shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
   product?: RelistListingItemProductInput | null | undefined;
   /**
    * The field indicates whether to delete this variation. If set to true, the variation is removed from the listing. Note that this is only applicable for multiple-SKU listings; for single-SKU listings, the field value is ignored if included.
-   *
    * **Default value**: false
    */
   removeItemFromListing?: boolean | null | undefined;
   /**
    * The seller-defined Stock-Keeping Unit (SKU) that uniquely identifies a purchasable item in the listing. When updating a SKU-managed listing, the behavior of this field is conditional. For single-SKU listings, this field is ignored, as the listing is already identified by its SKU. For multiple-SKU listings, you must provide a variation's existing SKU to identify it for modification (e.g. changing its price). To add a new variation, you must assign it a new SKU, and this value must be unique for each variation in the listing.
-   *
-   * **Note**: For relist operations, the presence of a SKU in the item object will cause the listing to be treated as a multiple-SKU (MSKU) listing.
-   *
-   * **Maximum length**: 50 characters
+   * **Note**: For relist operations, the presence of a SKU in the item container will cause the listing to be treated as a multiple-SKU (MSKU) listing.
+   * **Max length**: 50 characters.
    */
   sku?: string | null | undefined;
 };
@@ -3124,70 +2941,59 @@ export type RelistListingItemLocationInput = {
   country?: CountryAlpha2Code | null | undefined;
   /**
    * The field indicates the geographic location (city and state/province) where the listing is physically located. If you do not provide a value in this field, you must provide a value in the **postalCode** field and the field value will be derived from the postal code.
-   *
-   * For the `CLASSIFIED_AD` format for Motor vehicles, the value provided in the field is used as item location only if the **addressLine1** and **addressLine2** fields of the **UpdateListingSellerContactInput** are not provided. If the **addressLine1** and **addressLine2** fields of the **UpdateListingSellerContactInput** are provided, the item location field value is ignored.
-   *
-   * **Maximum length**: 200 characters
+   * For the CLASSIFIED_AD format for Motor vehicles, the value provided in the field is used as item location only if the **addressLine1** and **addressLine2** fields of the **UpdateListingSellerContactInput** are not provided. If the **addressLine1** and **addressLine2** fields of the **UpdateListingSellerContactInput** are provided, the item location field value is ignored.
+   * **Max length**: 200 characters.
    */
   location?: string | null | undefined;
   /**
    * The postal code (zip code) where the listing is physically located. Either the **location** field or the **postalCode** field must be specified or an error will occur. Postal/zip code format varies by region. e.g. US: 5-digit numeric codes (e.g., 12345), Australia: 4-digit numeric codes (e.g., 2000), GB: Variable-length alphanumeric codes with letters and numbers (e.g., SW1A 1AA). Other regions follow local postal service standards.
-   *
-   * **Maximum length**: 32 characters
+   * **Max length**: 32 characters.
    */
   postalCode?: string | null | undefined;
 };
 
 /** This type is used to add or modify price data for an item in a listing, including the price for a fixed price listing or the 'Buy it Now' price for an auction listing. Other price fields include auction starting bid price, auction reserve price, and other settings related to discount pricing features. */
 export type RelistListingItemPricingTermsInput = {
-  /** This object is used to add or modify auction-specific price settings including starting bid price and reserve price. */
+  /** This container is used to add or modify auction-specific price settings including starting bid price and reserve price. */
   auctionPrice?: RelistListingAuctionPriceInput | null | undefined;
   /**
    * This field sets or modifies the price of a fixed price item or the 'Buy it Now' price for an auction listing. This field is mandatory for fixed price listings. The 'Buy it Now' option is disabled for an auction listing as soon as that listing has a qualifying bid. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format.
-   *
    * **Note**: The **fixedPrice** values for all items in an ended fixed price listing should retain those values. The 'Buy it Now' price for an auction item may also be retained if the auction listing ended without bids. Regardless if the price values from the last listing have been retained or not, it is a good idea for the seller to evaluate the price(s) and make any necessary updates.
-   *
-   * **Note**: For relist operations when listing format is not provided, the mapping behavior depends on the presence of auction price object. If only `fixedPrice` is provided (no `auctionPrice` object), it will be treated as a fixed price listing. If `fixedPrice` is provided along with `auctionPrice` object, it will be treated as an auction listing.
+   * **Note**: For relist operations when listing format is not provided, the mapping behavior depends on the presence of auction price container. If only `fixedPrice` is provided (no `auctionPrice` container), it will be treated as a fixed price listing. If `fixedPrice` is provided along with `auctionPrice` container, it will be treated as an auction listing.
    */
   fixedPrice?: unknown;
-  /** This object is used to add or modify pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
+  /** This container is used to add or modify pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
   marketingPrice?: RelistListingMarketingPriceInput | null | undefined;
 };
 
 /** This type can be used to provide a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will prefill the relisted listing. */
 export type RelistListingItemProductInput = {
   /**
-   * This object is used to provide a Global Trade Item Number (GTIN) or an eBay product ID (ePID) for a product. If an eBay catalog product is found that maps to a GTIN or an ePID, product details of that eBay catalog product will be used to populate the listing. The product details in a catalog product include product title, product description, aspects, eBay leaf category, and stock photo.
-   *
+   * This container is used to provide a Global Trade Item Number (GTIN) or an eBay product ID (ePID) for a product. If an eBay catalog product is found that maps to a GTIN or an ePID, product details of that eBay catalog product will be used to populate the listing. The product details in a catalog product include product title, product description, aspects, eBay leaf category, and stock photo.
    * **Note**: If an eBay catalog product is found and used to prefill a relisted listing, any other product-related details defined in the ended listed and/or provided by the seller may be dropped.
    */
   productIdentifiers?: RelistListingProductIdentifiersInput | null | undefined;
   /**
-   * This array is mandatory for multiple-SKU listings and is used to provide the traits that make each item unique in context of the multiple-SKU listing. Each item in a multiple-SKU listing must have a unique combination of trait values, and the trait names and trait values specified here must be defined as available trait names and trait values in the **variationDetails** object. An error will be thrown if the specified traits do not match the variation traits defined in the **variationDetails** object.
-   *
+   * This array is mandatory for multiple-SKU listings and is used to provide the traits that make each item unique in context of the multiple-SKU listing. Each item in a multiple-SKU listing must have a unique combination of trait values, and the trait names and trait values specified here must be defined as available trait names and trait values in the **variationDetails** container. An error will be thrown if the specified traits do not match the variation traits defined in the **variationDetails** container.
    * **Note**: The trait names and values must match the marketplace's language and locale.
-   *
-   * **Max allowed traits**: 5
-   * **Maximum length for trait names and values**: 65 characters
+   * **Max allowed traits**: 5.
+   * **Max length for trait names and values**: 65 characters.
    */
   traits?: Array<NameValuePairInput> | null | undefined;
 };
 
-/** This type is used to provide quantity and pricing information for a purchasable item. All SKUs within a multiple-SKU listing must have their own quantity and price values. All SKUs may have the same price, but prices also may vary by SKU. This object is also used to provided an eco-participation fee if applicable for the item. */
+/** This type is used to provide quantity and pricing information for a purchasable item. All SKUs within a multiple-SKU listing must have their own quantity and price values. All SKUs may have the same price, but prices also may vary by SKU. This container is also used to provided an eco-participation fee if applicable for the item. */
 export type RelistListingItemTermsInput = {
   /**
-   * This object is used to provide the available quantity for a purchasable item. Quantity is mandatory for all purchasable items.
-   *
+   * This container is used to provide the available quantity for a purchasable item. Quantity is mandatory for all purchasable items.
    * **Note**: It depends on how a listing was ended, but it is possible that any given purchasable item may still have quantity defined, but it is highly recommended that a seller revisits their inventory and makes sure that the quantity value is accurate.
    */
   availability?: RelistListingItemAvailabilityInput | null | undefined;
-  /** This object is used to add or modify an eco-participation fee for an item. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries. */
+  /** This container is used to add or modify an eco-participation fee for an item. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries. */
   extendedProducerResponsibility?: RelistListingExtendedProducerResponsibilityInput | null | undefined;
   /**
-   * This object is used to provide price data for the item, including the price for a fixed price item or the *Buy it Now* price for an auction item. Other price fields include auction starting bid price, auction reserve price, and other settings related to discount pricing features.
-   *
+   * This container is used to provide price data for the item, including the price for a fixed price item or the *Buy it Now* price for an auction item. Other price fields include auction starting bid price, auction reserve price, and other settings related to discount pricing features.
    * **Note**: Each item within a multiple-SKU listing can have its own price, allowing for different pricing based on traits (e.g., larger sizes might cost more than smaller ones).
-   *
    * **Note**: Price settings will generally carry over from the ended listing, but it is highly recommended that the price data is rechecked and that any necessary adjustments are made.
    */
   pricingTerms?: RelistListingItemPricingTermsInput | null | undefined;
@@ -3197,8 +3003,7 @@ export type RelistListingItemTermsInput = {
 export type RelistListingItemsInput = {
   /**
    * This array is used to manage the list of items or variations in the listing, allowing you to create, update, or remove them. For a single-SKU listing, this array must contain exactly one item. For a multiple-SKU listing, it must contain one item for each product variation (e.g., one for "Red / Large", one for "Blue / Small").
-   *
-   * **Maximum number of items for a multiple-SKU listing**: 250
+   * **Maximum number of items for a multiple-SKU listing**: 250.
    */
   items: Array<RelistListingItemInput>;
 };
@@ -3221,15 +3026,14 @@ export type RelistListingLocalDistanceInput = {
 
 /** This type is used to add a product manufacturer contact or to update any of the data currently associated with the product manufacturer that is already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
 export type RelistListingManufacturerInput = {
-  /** This object adds or modifies the street address for the product manufacturer. */
+  /** This container adds or modifies the street address for the product manufacturer. */
   address?: RelistListingBusinessEntityAddressInput | null | undefined;
   /**
    * This field adds or modifies the name of the company that manufactured the product. This field is required if manufacturer information is supplied.
-   *
-   * **Maximum length**: 100 characters
+   * **Max length**: 100 characters.
    */
   companyName?: string | null | undefined;
-  /** This object is used to add or modify the phone number, email address, and/or the Contact/Support page URL for the product manufacturer. At least one of the three is required if manufacturer information is supplied. */
+  /** This container is used to add or modify the phone number, email address, and/or the Contact/Support page URL for the product manufacturer. At least one of the three is required if manufacturer information is supplied. */
   contact?: RelistListingBusinessEntityContactInput | null | undefined;
 };
 
@@ -3239,39 +3043,40 @@ export type RelistListingMarketingPriceInput = {
   madeForOutletComparisonPrice?: unknown;
   /** This field is used to add or modify the Minimum Advertised Price (MAP) for a listing. MAP is an agreement between suppliers (or manufacturers (OEM)) and the retailers (sellers) stipulating the lowest price a listing is allowed to be advertised at. Sellers can offer prices below MAP by means of other discounts. This only applies to fixed price listings and auction listings with the 'Buy It Now' option. This is a restricted feature that sellers must qualify to use. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
   minimumAdvertisedPrice?: unknown;
-  /** This field is only applicable for the Minimum Advertised Price feature, and controls whether the discounted price is shown to buyers prior to checkout by the buyer clicking on a link on the View Item page, or the discounted price is shown just prior to checkout when the buyer has clicked the Buy button. See **ListingMinimumAdvertisedPriceExposure** for the list of supported enumeration values. */
+  /** This field is only applicable for the Minimum Advertised Price feature, and controls whether the discounted price is shown to buyers prior to checkout by the buyer clicking on a link on the View Item page, or the discounted price is shown just prior to checkout when the buyer has clicked the Buy button. See [`ListingMinimumAdvertisedPriceExposure`] for the list of supported enumeration values. */
   minimumAdvertisedPriceExposure?: ListingMinimumAdvertisedPriceExposure | null | undefined;
-  /** This **originalRetailPrice** price must be provided if a qualified seller is using the Strikethrough Price feature. The **originalRetailPrice** price is the actual retail price set by the manufacturer (OEM). The price specified in this field should always be more than the price specified in the **fixedPrice** field. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
+  /** This 'originalRetailPrice' price must be provided if a qualified seller is using the Strikethrough Price feature. The 'originalRetailPrice' price is the actual retail price set by the manufacturer (OEM). The price specified in this field should always be more than the price specified in the **fixedPrice** field. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
   originalRetailPrice?: unknown;
-  /** This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOnEbay** field must be included and set to `true`, and it is acceptable for them both to be included and set to `true`. Set this field to `true` if the item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. */
+  /** This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOnEbay** field must be included and set to 'true', and it is acceptable for them both to be included and set to 'true'. Set this field to 'true' if the item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. */
   soldOffEbay?: boolean | null | undefined;
-  /** This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOffEbay** field must be included and set to `true`, and it is acceptable for them both to be included and set to `true`. Set this field to `true` if the item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. */
+  /** This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOffEbay** field must be included and set to 'true', and it is acceptable for them both to be included and set to 'true'. Set this field to 'true' if the item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. */
   soldOnEbay?: boolean | null | undefined;
 };
 
-/** This type is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this object include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due. */
+/** This type is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this container include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due. */
 export type RelistListingMotorVehicleDepositInput = {
   /** This field is used to set or modify the due date (in days) for the buyer to pay off the full balance of the motor vehicle. The clock starts on the full payment due date as soon as the buyer commits to buying the vehicle by clicking the 'Buy It Now' button, by winning the auction, or by the seller accepting that buyer's Best Offer/counteroffer. The supported values here are `DAYS_3` `DAYS_7`, `DAYS_10`, and `DAYS_14`. */
   daysToMakeFullPayment?: ListingTimeDuration | null | undefined;
   /**
-   * This field sets or modifies the deposit amount to secure the purchase of a motor vehicle. This field is required if the seller is requiring a deposit. This deposit must be made immediately by the buyer if **immediatePay** is set to `true`, or within 24, 48, or 72 hours (set with **hoursToDeposit** field) if **immediatePay** is set to `false`.
-   *
+   * This field sets or modifies the deposit amount to secure the purchase of a motor vehicle. This field is required if the seller is requiring a deposit. This deposit must be made immediately by the buyer if **immediatePay** is set to 'true', or within 24, 48, or 72 hours (set with **hoursToDeposit** field) if **immediatePay** is set to 'false'.
    * **Max value**: 2000 USD (non-immediate pay), 500 USD (immediate pay)
    */
   depositAmount?: unknown;
   /**
-   * This boolean field is included and set to `true` if the seller requires a deposit to secure the purchase of a motor vehicle.
-   *
-   * **Note**: If a motor vehicle deposit is currently required for the motor vehicle listing, but the seller wants to disable, the field can be included and set to `false`.
+   * This boolean field is included and set to 'true' if the seller requires a deposit to secure the purchase of a motor vehicle.
+   * **Note**: If a motor vehicle deposit is currently required for the motor vehicle listing, but the seller wants to disable, the field can be included and set to 'false'.
    */
   depositRequired?: boolean | null | undefined;
-  /** This field is used to set the deadline (in hours) for the motor vehicle deposit. The deposit amount is specified in the **depositAmount** field. The clock starts on the deposit deadline as soon as the buyer commits to buying the vehicle by clicking the 'Buy It Now' button, by winning the auction, or by the seller accepting that buyer's Best Offer/counteroffer. The three supported integer values here are 24, 48, and 72 (hours). If **immediatePay** is `true`, and the listing qualifies for immediate payment (e.g. the 'Buy It Now' button is used), this field will not be applicable, since the buyer will be required to pay any deposit amount immediately (and not within 24, 48, and 72 hours). */
+  /** This field is used to set the deadline (in hours) for the motor vehicle deposit. The deposit amount is specified in the **depositAmount** field. The clock starts on the deposit deadline as soon as the buyer commits to buying the vehicle by clicking the 'Buy It Now' button, by winning the auction, or by the seller accepting that buyer's Best Offer/counteroffer. The three supported integer values here are 24, 48, and 72 (hours). If **immediatePay** is 'true', and the listing qualifies for immediate payment (e.g. the 'Buy It Now' button is used), this field will not be applicable, since the buyer will be required to pay any deposit amount immediately (and not within 24, 48, and 72 hours). */
   hoursToDeposit?: number | null | undefined;
 };
 
 /** This type is needed for motor vehicle listings to provide the Vehicle Identification Number (VIN) or the Vehicle Registration Mark (VRM) for the motor vehicle. */
 export type RelistListingMotorVehicleIdentifierInput = {
-  /** This field is used to add or change the Vehicle Identifier Number (VIN) of the motor vehicle that is to be sold. The VIN or the VRM IDs are needed for motor vehicle listings. */
+  /**
+   * This field is used to add or change the Vehicle Identifier Number (VIN) of the motor vehicle that is to be sold. The VIN or the VRM IDs are needed for motor vehicle listings.
+   * **Max length**: 17 characters.
+   */
   vin?: string | number | null | undefined;
   /** This field is used to add or change the Vehicle Registration Mark (VRM) of the motor vehicle that is to be sold. The VIN or the VRM IDs are needed for motor vehicle listings. */
   vrm?: string | number | null | undefined;
@@ -3281,21 +3086,18 @@ export type RelistListingMotorVehicleIdentifierInput = {
 export type RelistListingOverrideShippingOptionInput = {
   /**
    * This field is used to override the additional unit shipping cost set in the fulfillment business policy for the shipping service option identified through the corresponding **rank** field. The dollar value supplied here will be used when calculating the total shipping cost when a buyer is purchasing multiple quantities of the same line item. Note that this value should never be higher than the base shipping cost.
-   *
    * **Note**: If the additional shipping cost of the corresponding shipping service was already overriding the cost set up in the fulfillment business policy, the dollar value supplied here will replace that value.
    */
   additionalUnitShippingCost?: unknown;
   /**
-   * This field is used to specify if the shipping service option identified through the corresponding **rank** field is a shipping service. The value of this field should be set to `false` if the shipping service is a domestic shipping service, and `true` if it is an international shipping service.
-   *
+   * This field is used to specify if the shipping service option identified through the corresponding **rank** field is a shipping service. The value of this field should be set to 'false' if the shipping service is a domestic shipping service, and 'true' if it is an international shipping service.
    * **Default value**: false
    */
   internationalShippingOption?: boolean | null | undefined;
-  /** The integer value specified here identifies the shipping service in the fulfillment business policy whose cost value(s) will be overridden. This should be a positive integer from 1 to 4 if overriding a shipping service option that ships within the marketplace or from 5 to 9 if overriding a shipping service option that ships outside of the marketplace. A rank value of `1` means it is the first shipping option displayed in the View Item page. */
+  /** The integer value specified here identifies the shipping service in the fulfillment business policy whose cost value(s) will be overridden. This should be a positive integer from 1 to 4 if overriding a shipping service option that ships within the marketplace or from 5 to 9 if overriding a shipping service option that ships outside of the marketplace. A rank value of '1' means it is the first shipping option displayed in the View Item page. */
   rank: number;
   /**
    * This field is used to override the shipping cost set in the fulfillment business policy for the shipping service option identified through the corresponding **rank** field. The dollar value supplied here will be used when calculating the total shipping cost for the line item.
-   *
    * **Note**: If the shipping cost of the corresponding shipping service was already overriding the cost set up in the fulfillment business policy, the dollar value supplied here will replace that value.
    */
   shippingCost?: unknown;
@@ -3305,21 +3107,18 @@ export type RelistListingOverrideShippingOptionInput = {
 export type RelistListingPackageDimensionsInput = {
   /**
    * The height (or depth) of the shipping package according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
    * **Maximum value**: As allowed by the selected shipping service.
    */
   height?: number | null | undefined;
   /**
    * The length of the shipping package according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
    * **Maximum value**: As allowed by the selected shipping service.
    */
   length?: number | null | undefined;
   /**
    * The width of the shipping package according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
    * **Maximum value**: As allowed by the selected shipping service.
    */
@@ -3330,50 +3129,41 @@ export type RelistListingPackageDimensionsInput = {
 export type RelistListingPackageWeightInput = {
   /**
    * The major weight value of the shipping package according to the unit of measurement applicable to the marketplace. The major weight value is the whole number part of the weight. For English measurement system, the supported unit of measurement for **majorUnit** is pounds. For Metric measurement system, the supported unit of measurement for **majorUnit** is kilograms.
-   *
    * **Note**: If the package weighs less than one pound or one kilogram, *0* can be used as the value for this field.
    */
   majorUnit?: number | null | undefined;
   /**
    * The minor weight value of the shipping package according to the unit of measurement applicable to the marketplace. The minor weight value is the decimal part of the weight. For English measurement system, the supported unit of measurement for **minorUnit** is ounces. For Metric measurement system, the supported unit of measurement for **minorUnit** is grams.
-   *
    * **Minimum value**: 0
    * **Maximum value**: 15 for English measurement system (ounces); 999 for Metric measurement system (grams).
    */
   minorUnit?: number | null | undefined;
 };
 
-/** This type is used to modify various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
+/** This type is used to modify various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This container also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
 export type RelistListingPaymentTermsInput = {
-  /** This field is used to add or change a payment business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to add or change a payment business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
    * This field is included to enable or disable the immediate payment requirement for fixed price listings and auction listings where the 'Buy it Now' option is used.
-   *
    * **Note**: This field is not applicable if the seller is using business policies.
    */
   immediatePay?: boolean | null | undefined;
   /**
-   * This object is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this object include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due.
-   *
-   * **Note**: This object is not applicable if the seller is using business policies.
+   * This container is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this container include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   motorVehicleDeposit?: RelistListingMotorVehicleDepositInput | null | undefined;
   /**
    * This field is used if the seller wants to add or modify instructions related to payment.
-   *
    * **Note**: If this field is included, the text provided will overwrite existing payment instructions if defined in the listing.
-   *
    * **Note**: This field is not applicable if the seller is using business policies.
-   *
-   * **Maximum length**: 500 characters
+   * **Max length**: 500 characters.
    */
   paymentInstructions?: string | null | undefined;
   /**
    * This array is used to modify the list of offline payment methods for listings that support offline transactions. Use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see the payment methods supported for a leaf category.
-   *
    * **Note**: The full list of payment methods must be included in the array, and not just the new ones that are being added.
-   *
    * **Note**: This array is not applicable if the seller is using business policies.
    */
   paymentMethods?: Array<ListingPaymentMethod> | null | undefined;
@@ -3383,25 +3173,21 @@ export type RelistListingPaymentTermsInput = {
 export type RelistListingProductCategoriesInput = {
   /**
    * This field is used if the seller wishes to change the eBay primary category of the listing. The [getCategoryTree](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getCategoryTree) or [getCategorySubtree](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getCategorySubtree) methods of the [Taxonomy API](https://developer.ebay.com/api-docs/sell/taxonomy/resources/methods) can be used to retrieve leaf category IDs. The **leafCategoryTreeNode** boolean field indicates which categories are leaf categories.
-   *
    * **Note**: If the eBay primary category is being changed, it is recommended that the user check to see if the optional, recommended, and required aspects are different for that new category and to make adjustments as needed.
    */
   primaryCategoryId?: string | number | null | undefined;
   /**
    * This field is used if the seller wishes to add or change the eBay secondary category of the listing. The [getCategoryTree](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getCategoryTree) or [getCategorySubtree](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getCategorySubtree) methods of the [Taxonomy API](https://developer.ebay.com/api-docs/sell/taxonomy/resources/methods) can be used to retrieve leaf category IDs. The **leafCategoryTreeNode** boolean field indicates which categories are leaf categories.
-   *
    * **Note**: The secondary category must be different from the primary category.
    */
   secondaryCategoryId?: string | number | null | undefined;
   /**
    * This field is used if the seller wishes to change the eBay store primary category of the listing. If this field was not specified during the original creation of the listing, the listing is placed in the default *Other* category of the seller's eBay store. The [getStoreCategories](https://developer.ebay.com/api-docs/sell/stores/resources/store/methods/getStoreCategories) method of the [Stores API Overview](https://developer.ebay.com/api-docs/sell/stores/overview.html) can be used to retrieve the unique store category IDs for the seller.
-   *
    * **Note**: eBay Stores can have up to three levels of store categories. Listings must only be placed in a store's terminal categories.
    */
   storePrimaryCategoryId?: string | number | null | undefined;
   /**
-   * This field is used if the seller wishes to add or change the eBay store secondary category of the listing. This field is optional, but if specified, it must be a valid eBay store category ID. The [getStoreCategories](https://developer.ebay.com/api-docs/sell/stores/resources/store/methods/getStoreCategories) method of the [Stores API Overview](https://developer.ebay.com/api-docs/sell/stores/overview.html) can be used to retrieve the unique store category IDs for the seller.
-   *
+   * This field is used if the seller wishes to add or change the eBay store secondary of the listing. This field is optional, but if specified, it must be a valid eBay store category ID. The [getStoreCategories](https://developer.ebay.com/api-docs/sell/stores/resources/store/methods/getStoreCategories) method of the [Stores API Overview](https://developer.ebay.com/api-docs/sell/stores/overview.html) can be used to retrieve the unique store category IDs for the seller.
    * **Note**: eBay Stores can have up to three levels of store categories. Listings must only be placed in a store's terminal categories.
    */
   storeSecondaryCategoryId?: string | number | null | undefined;
@@ -3411,11 +3197,10 @@ export type RelistListingProductCategoriesInput = {
 export type RelistListingProductIdentifiersInput = {
   /** The unique identifier of an eBay catalog product. If this field is provided, the title, description, item specifics, and stock photo defined for that eBay product will be used in the resultant listing, overriding the seller provided information and/or the information defined in the ended listing. The [search](https://developer.ebay.com/api-docs/commerce/catalog/resources/product_summary/methods/search) method of the **Catalog API** can be used to search for eBay catalog products and get their IDs. */
   ebayProductId?: string | number | null | undefined;
-  /** This object is used to specify a UPC, EAN, or ISBN value for a product, and optionally, try to match the value to an eBay catalog product so that the product details of that catalog product can be prefilled in the resultant listing. Some leaf categories require a GTIN, and the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see if a leaf category requires a UPC, EAN, or ISBN. */
+  /** This container is used to specify a UPC, EAN, or ISBN value for a product, and optionally, try to match the value to an eBay catalog product so that the product details of that catalog product can be prefilled in the resultant listing. Some leaf categories require a GTIN, and the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see if a leaf category requires a UPC, EAN, or ISBN. */
   globalIdentifiers?: RelistListingGlobalProductIdentifiersInput | null | undefined;
   /**
-   * This field controls whether or not an eBay catalog product is leveraged to prefill a listing with that catalog product's details, including product title, product description, item specifics, and stock photo. If you want to use an eBay catalog product to populate your listing, you can either set this field to `true` or omit it entirely, as `true` is the default value. If you provide a GTIN (Global Trade Item Number) or eBay Product ID but do not want to use the corresponding eBay catalog product to prefill your listing, you must set this field to false. If set to `false`, you will be required to provide your own listing title, description, category, and at least one image. This is only applicable to single-SKU listings.
-   *
+   * This field controls whether or not an eBay catalog product is leveraged to prefill a listing with that catalog product's details, including product title, product description, item specifics, and stock photo. If you want to use an eBay catalog product to populate your listing, you can either set this field to true or omit it entirely, as true is the default value. If you provide a GTIN (Global Trade Item Number) or eBay Product ID but do not want to use the corresponding eBay catalog product to prefill your listing, you must set this field to false. If set to false, you will be required to provide your own listing title, description, category, and at least one image. This is only applicable to single-SKU listings.
    * **Default value**: true
    */
   includeEbayProductDetails?: boolean | null | undefined;
@@ -3425,66 +3210,52 @@ export type RelistListingProductIdentifiersInput = {
 export type RelistListingProductInput = {
   /**
    * This array is used to set or modify name-value pairs that define the product aspects. Most leaf categories require at least a few aspects, and the listing will fail if these are not provided. The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method can be used to see which aspects are required, recommended, or optional for a leaf category. This method also returns typical values for an aspect name and will indicate if an aspect name supports multiple values or just one value. For a multiple-SKU listing, only the common aspects will be specified in this array, and the pivoting aspects (aka traits) will be specified at the item level.
-   *
    * **Note**: The specified aspects of the ended listing will be retained, but this array will be needed if the seller wants to make any changes. Changes most likely will be necessary if the primary eBay category is being changed.
-   *
    * **Note**: If any changes are being made to product aspects, the full set of aspect name-value pairs that you wish to be on the listing must be included, and not just the aspects that are being added or modified.
-   *
-   * **Maximum length**: 65 characters for each aspect name and value.
+   * **Max length**: 65 characters for each aspect name and value.
    */
   aspects?: Array<NameValuesPairInput | null | undefined> | null | undefined;
   /**
-   * This object is used to change the primary eBay category for the listing, and optionally, to add or modify a secondary eBay category and/or eBay store categories.
-   *
-   * **Note**: The specified categories of the ended listing will be retained, but this object can be used in case the seller wants to change or add new categories.
+   * This container is used to change the primary eBay category for the listing, and optionally, to add or modify a secondary eBay category and/or eBay store categories.
+   * **Note**: The specified categories of the ended listing will be retained, but this container can be used in case the seller wants to change or add new categories.
    */
   categories?: RelistListingProductCategoriesInput | null | undefined;
   /**
    * This field is used to modify the full description of the product or group of products. HTML markup and inline CSS can be used. However, a seller can not use any active content in their listing description. Active content includes animation or video via JavaScript, Flash, plug-ins, or form actions. All active content will be blocked/removed from a listing. Sellers are only allowed to provide links to product videos, freight shipping services, or other legally required information, and when providing these links in the listing description, the secure 'https' protocol must be used instead of 'http'. In addition, any valid links to sites outside of eBay should use the target="_blank" attribute in the a href tag so a new browser window will be loaded when the link is clicked instead of buyers being redirected off of eBay.
-   *
    * **Note**: The **description** of the ended listing will be retained, so this field will only need to be included if the seller wishes to modify the description.
-   *
-   * **Maximum length**: 500,000 characters (including all markup tags/CSS)
+   * **Max length**: 500,000 characters (including all markup tags/CSS)
    */
   description?: string | null | undefined;
   /**
    * This array is used to update the list of image URLs that will become photos in the listing's photo gallery. Most eBay categories support up to 24 photos per listing at no extra charge. The URLs used in this array must use 'https'. Either all eBay Picture Services (EPS) or all self-hosted picture URLs may be used in this array, but not a combination of both.
-   *
    * **Note**: The list of images of the ended listing will be retained, but this array will be needed if the seller wants to add or remove any images.
-   *
    * **Note**: The full set of image URLs that you wish to be images in the listing must be included, and not just the images that are being added.
-   *
    * **Max images allowed on a listing**: 24
    */
   imageUrls?: Array<unknown> | null | undefined;
   /**
-   * This object is used to change the condition of the item, to add or modify the condition description for a used item, or to make any changes to the condition descriptor data for a single trading cards listing.
-   *
-   * **Note**: All condition information of the ended listing will be retained, but this object will be needed if the seller wants to make any changes.
+   * This container is used to change the condition of the item, to add or modify the condition description for a used item, or to make any changes to the condition descriptor data for a single trading cards listing.
+   * **Note**: All condition information of the ended listing will be retained, but this container will be needed if the seller wants to make any changes.
    */
   itemCondition?: RelistListingItemConditionInput | null | undefined;
   /**
-   * This object is used to add or update the list of motor vehicles or assemblies that are compatible with a Parts & Accessories item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. Year, Make, and Model are typical aspects used to identify a motor vehicle.
-   *
-   * **Note**: The specified compatibility list of the ended listing will be retained, but this object will be needed if the seller wants to make any changes.
-   *
+   * This container is used to add or update the list of motor vehicles or assemblies that are compatible with a Parts & Accessories item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. Year, Make, and Model are typical aspects used to identify a motor vehicle.
+   * **Note**: The specified compatibility list of the ended listing will be retained, but this container will be needed if the seller wants to make any changes.
    * **Max compatibilities allowed on a listing**: 3000
    */
   listingCompatibilities?: RelistListingItemCompatibilitiesInput | null | undefined;
-  /** This object is needed for motor vehicle listings and is used to add or change the Vehicle Identification Number (VIN) or the Vehicle Registration Mark (VRM) for the motor vehicle. */
+  /** This container is needed for motor vehicle listings and is used to add or change the Vehicle Identification Number (VIN) or the Vehicle Registration Mark (VRM) for the motor vehicle. */
   motorVehicleIdentifier?: RelistListingMotorVehicleIdentifierInput | null | undefined;
   /**
    * This field is used to modify the product title displayed on the listing. The **title** of the ended listing will be retained, so this field will only need to be included if the seller wishes to modify the title.
-   *
-   * **Maximum length**: 80 characters
+   * **Max length**: 80 characters.
    */
   title?: string | null | undefined;
   /**
    * This array is used to add, replace, or remove a seller's video to the listing. A unique identifier for a seller's video is passed into this array to add a product video to the listing. Although a video can be added to a listing before it is in the `LIVE` state, the video won't be available for viewing in the listing until it does reach this state. To know more about the video upload process and various states for a video, see the [Media API documentation](https://developer.ebay.com/api-docs/sell/media/overview).
-   *
    * **Note**: Currently, only one video may be added to each listing.
-   *
    * **Note**: If set, the video attached to the ended listing will be retained, but this array will be needed if the seller wants to change or remove the video. If a video is already associated with a listing, but a new video ID is passed into this field, that video will replace the current one. To remove the current video and not add a new one, include this array as empty and the current video will be removed.
+   * **Max videos allowed on a listing**: 1
    */
   videoIds?: Array<string | number> | null | undefined;
 };
@@ -3493,28 +3264,23 @@ export type RelistListingProductInput = {
 export type RelistListingProductSafetyInput = {
   /**
    * This free-form text field is used to add or modify additional product safety information that goes beyond what is expressed through the pictogram(s) and/or safety statements.
-   *
    * **Note**: This field cannot be used without the **pictogramCodes** and/or **statementCodes** arrays.
-   *
    * **Note**: If this field is included, the text in this field will overwrite the current additional info text if it exists for the listing.
-   *
-   * **Maximum length**: 120 characters
+   * **Max length**: 120 characters
    */
   additionalInformation?: string | null | undefined;
   /**
    * This array is used to add or modify one to four product safety pictogram codes, and if successful, the pictogram(s) associated with these codes will be displayed on the View Item page. The [getProductSafetyLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getProductSafetyLabels) method can be used to get these codes, and this method will also return the URLs to the pictograms so that these pictograms can be previewed before adding them to a listing.
-   *
    * **Note**: All pictogram codes that the seller wishes to associate with the listing should be included in this array, and not just the new ones that are being added.
-   *
-   * **Max number of pictogram codes allowed**: 4 pictograms
+   * **Max number of pictogram codes allowed**: 4 pictograms.
+   * **Max length of each pictogram code**: 15 characters.
    */
   pictogramCodes?: Array<string | number> | null | undefined;
   /**
    * This array is used to add or modify one to eight product safety statement codes, and if successful, the safety statements associated with these codes will be displayed on the View Item page. The [getProductSafetyLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getProductSafetyLabels) method can be used to get these codes and the safety statements associated with them.
-   *
    * **Note**: All statement codes that the seller wishes to associate with the listing should be included in this array, and not just the new ones that are being added.
-   *
-   * **Max number of statement codes allowed**: 8 statements
+   * **Max number of statement codes allowed**: 8 statements.
+   * **Max length of each statement code**: 15 characters.
    */
   statementCodes?: Array<string | number> | null | undefined;
 };
@@ -3523,10 +3289,8 @@ export type RelistListingProductSafetyInput = {
 export type RelistListingRegionalProductCompliancePoliciesInput = {
   /**
    * This array is used to add or modify one or more country-specific product compliance policies.
-   *
    * **Note**: All country-specific product compliance policies that the seller wants to be attached to the listing should be included in this array, and not just any new ones that are being added.
-   *
-   * **Max number of product compliance policies allowed per marketplace**: 6
+   * **Max number of product compliance policies allowed per marketplace**: 6.
    */
   countryPolicies: Array<RelistListingCountryPolicyInput>;
 };
@@ -3535,10 +3299,8 @@ export type RelistListingRegionalProductCompliancePoliciesInput = {
 export type RelistListingRegionalTakebackPoliciesInput = {
   /**
    * This array is used to specify a country-specific takeback policy. Each country may only have one country-specific takeback policy.
-   *
    * **Note**: All country-specific takeback policies that the seller would like to apply to the listing must be included in this array, and not just the new policies being added.
-   *
-   * **Max number of takeback policies allowed per marketplace**: 1
+   * **Max number of takeback policies allowed per marketplace**: 1.
    */
   countryPolicies: Array<RelistListingCountryPolicyInput>;
 };
@@ -3547,83 +3309,71 @@ export type RelistListingRegionalTakebackPoliciesInput = {
 export type RelistListingRegulatoryInput = {
   /**
    * This array is used to attach one or more documents to the listing using their unique identifiers. The **Media API** is used to upload documents to a seller's account. See the [DocumentTypeEnum](https://developer.ebay.com/api-docs/commerce/media/types/api:DocumentTypeEnum) type of the **Media API** for the full list of supported document types.
-   *
    * **Note**: The document ID values for all documents that the seller would like to attach to the updated listing must be included in this array, and not just the new ones that are being added.
-   *
-   * **Max number of document IDs allowed**: 10
+   * **Max number of document IDs allowed**: 10.
+   * **Max length of each document ID**: 50 characters.
    */
   documentIds?: Array<string | number> | null | undefined;
-  /** This object is used to add or modify Energy Efficiency Label related information for such category types as appliances, smart phones, and tablets. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend Energy Efficiency Label information. */
+  /** This container is used to add or modify Energy Efficiency Label related information for such category types as appliances, smart phones, and tablets. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend Energy Efficiency Label information. */
   energyEfficiencyLabel?: RelistListingEnergyEfficiencyLabelInput | null | undefined;
-  /** This object is used to add or modify hazardous material related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend hazardous material information. */
+  /** This container is used to add or modify hazardous material related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend hazardous material information. */
   hazardousMaterial?: RelistListingHazardousMaterialInput | null | undefined;
-  /** This object is used to add a product manufacturer contact or to update any of the data currently associated with the product manufacturer that is already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
+  /** This container is used to add a product manufacturer contact or to update any of the data currently associated with the product manufacturer that is already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
   manufacturer?: RelistListingManufacturerInput | null | undefined;
-  /** This object is used to add or modify product safety related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend product safety information. */
+  /** This container is used to add or modify product safety related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend product safety information. */
   productSafety?: RelistListingProductSafetyInput | null | undefined;
   /**
    * This field is used to add or modify the manufacturer's repair index score for a product. This value should be between 0.1 (extremely difficult to fix) to 10 (extremely easy to fix). A maximum of one digit to the right of the decimal point may be used. 0 or 0.0 should never be used as values as this would indicate that the product is not repairable.
-   *
    * **Min value**: 0.1
    * **Max value**: 10.0
    */
   repairIndexScore?: number | null | undefined;
   /**
    * This array is used to add one or more responsible person contacts or to update any of the data currently associated with one or more of the responsible person entities that are already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide either the product manufacturer or responsible person(s) contact information in their eBay listings. This array is only necessary if the product manufacturer contact is not based in an EU country.
-   *
    * **Note**: If the listing already has one or more responsible persons defined, all current data must be included in the array, even the data that is not changing.
-   *
-   * **Max number of EU responsible persons allowed**: 5
+   * **Max number of EU responsible persons allowed**: 5.
    */
   responsiblePersons?: Array<RelistListingResponsiblePersonInput> | null | undefined;
 };
 
 /** This type is used to add one or more responsible person contacts or to update any of the data currently associated with one or more of the responsible person entities that are already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide either the product manufacturer or responsible person(s) contact information in their eBay listings. */
 export type RelistListingResponsiblePersonInput = {
-  /** This object is used to add or modify a street address for a responsible person. */
+  /** This container is used to add or modify a street address for a responsible person. */
   address?: RelistListingBusinessEntityAddressInput | null | undefined;
   /**
    * This field is used to add or modify the company name associated with the responsible person.
-   *
-   * **Maximum length**: 100 characters
+   * **Max length**: 100 characters.
    */
   companyName: string;
-  /** This object is used to add or modify the phone number, email address, and/or the Contact/Support page URL for the responsible person. At least one of the three is required if a responsible person is supplied. */
+  /** This container is used to add or modify the phone number, email address, and/or the Contact/Support page URL for the responsible person. At least one of the three is required if a responsible person is supplied. */
   contact?: RelistListingBusinessEntityContactInput | null | undefined;
   /**
    * This array is required for each responsible person specified, and the only allowed value is `EU_RESPONSIBLE_PERSON`.
-   *
-   * **Max number of person types allowed**: 1
+   * **Max number of person types allowed**: 1.
    */
   personTypes: Array<string>;
 };
 
-/** This input type is used to add or modify a domestic return policy or an international return policy (if the seller ships internationally) that is to be used for the listing. This type also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this type if the seller's account is opted into business policies. */
+/** This container is used to add or modify a domestic return policy or an international return policy (if the seller ships internationally) that is to be used for the listing. This container also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. */
 export type RelistListingReturnTermsInput = {
-  /** This field is used to add or change a return business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all return policy settings are configured in the business policy instead. The [getReturnPolicies](https://developer.ebay.com/api-docs/sell/account/resources/return_policy/methods/getReturnPolicies) method can be used to retrieve all return business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to add or change a return business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all return policy settings are configured in the business policy instead. The [getReturnPolicies](https://developer.ebay.com/api-docs/sell/account/resources/return_policy/methods/getReturnPolicies) method can be used to retrieve all return business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
-   * This object is used to modify the seller's domestic return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
-   *
-   * **Note**: If the listing only has a domestic return policy set up, but the item is shipped internationally, the settings in this object will also apply to international returns.
-   *
-   * **Note**: This object is not applicable if the seller is using business policies.
+   * This container is used to modify the seller's domestic return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
+   * **Note**: If the listing only has a domestic return policy set up, but the item is shipped internationally, the settings in this container will also apply to international returns.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   domesticReturnTerms?: RelistListingReturnTermsOptionsInput | null | undefined;
   /**
-   * This object is used to add or modify the seller's international return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
-   *
-   * **Note**: This object is not applicable if the seller is using business policies.
+   * This container is used to add or modify the seller's international return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   internationalReturnTerms?: RelistListingReturnTermsOptionsInput | null | undefined;
   /**
    * This free-form text field is used to add or modify details about a seller's return policy. Currently, this field is only supported on the EBAY_DE, EBAY_AT, EBAY_FR, EBAY_IT, and EBAY_ES marketplaces.
-   *
    * **Note**: If this field is included, the text provided will overwrite existing return instructions if defined in the listing.
-   *
    * **Note**: This field is not applicable if the seller is using business policies.
-   *
-   * **Maximum length**: 8000 (for EBAY_DE, EBAY_AT); 5000 (for EBAY_FR, EBAY_IT, EBAY_ES).
+   * **Max length**: 8000 (for EBAY_DE, EBAY_AT); 5000 (for EBAY_FR, EBAY_IT, EBAY_ES).
    */
   returnInstructions?: string | null | undefined;
 };
@@ -3632,11 +3382,10 @@ export type RelistListingReturnTermsInput = {
 export type RelistListingReturnTermsOptionsInput = {
   /**
    * This field specifies the refund method that will be used if the buyer returns the item. This field must be included if the seller accepts returns for the item. Currently, the only supported value for this field is `MONEY_BACK`.
-   *
    * **Note**: Although `MONEY_BACK_OR_REPLACEMENT` is defined in the schema, replacement items are not currently supported in Returns flow, so `MONEY_BACK` is the only option.
    */
   refundMethod?: ListingRefundMethod | null | undefined;
-  /** This field is used to indicate whether or not the seller accepts returns for the item. This field set to `true` if the seller accepts returns for the item or 'false' if the seller does not accept returns for the item. */
+  /** This field is used to indicate whether or not the seller accepts returns for the item. This field set to 'true' if the seller accepts returns for the item or 'false' if the seller does not accept returns for the item. */
   returnAccepted?: boolean | null | undefined;
   /** This field specifies the amount of time the buyer has to return an item. The return duration begins when the item is marked 'delivered' at the buyer's specified ship-to location. This field must be included if the seller accepts returns for the item, and sets the number of days that a buyer has to return the item for a full refund. Supported values are `DAYS_14`, `DAYS_30`, and `DAYS_60`. The supported return periods can vary by category (with `DAYS_14` limited to just a few categories), and the [getReturnPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getReturnPolicies) method of the **Metadata API** can be used to see the supported return periods for a category. */
   returnDuration?: ListingTimeDuration | null | undefined;
@@ -3644,20 +3393,18 @@ export type RelistListingReturnTermsOptionsInput = {
   returnShipmentInvoicee?: unknown;
 };
 
-/** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This object is used by the **primarySellerContactHours** and **secondarySellerContactHours** objects and the days specified here should not overlap between the two. */
+/** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This container is used by the **primarySellerContactHours** and **secondarySellerContactHours** containers and the days specified here should not overlap between the two. */
 export type RelistListingSellerContactHoursInput = {
-  /** This field can be included and set to `true` if the seller is available the full 24 hours on the days specified through the **supportOnDays** field. If this field is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used. */
+  /** This field can be included and set to 'true' if the seller is available the full 24 hours on the days specified through the **supportOnDays** field. If this field is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used. */
   anyTime?: boolean | null | undefined;
   /**
    * This field is used to indicate the end time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursEndAt** value should always be later than the **supportHoursStartAt** value.
-   *
-   * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
+   * **Note**: If the **anyTime** is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
   supportHoursEndAt?: unknown;
   /**
    * This field is used to indicate the start time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursStartAt** value should always be earlier than the **supportHoursEndAt** value.
-   *
-   * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
+   * **Note**: If the **anyTime** is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
   supportHoursStartAt?: unknown;
   /** This field is used to specify the block of days that the support hours will apply to. See [`ListingDaysCode`] for the list of supported enumeration values. */
@@ -3668,19 +3415,24 @@ export type RelistListingSellerContactHoursInput = {
 export type RelistListingSellerContactInput = {
   /** The first line of the street address of the seller. */
   addressLine1?: string | null | undefined;
-  /** The second line of the seller's street address. This field is not always used, but can be used for secondary address information such as `Suite Number` or `Apt Number`. */
+  /** The second line of the seller's street address. This field is not always used, but can be used for secondary address information such as 'Suite Number' or 'Apt Number'. */
   addressLine2?: string | null | undefined;
-  /** This field is used to indicate whether potential buyers can contact the seller via email. A value of `true` in this field indicates that potential buyers can contact the seller of the listing via email. */
+  /**
+   * This field adds or modifies the company name (if any) associated with the seller.
+   * @deprecated Company name is no longer supported
+   */
+  companyName?: string | null | undefined;
+  /** This field is used to indicate whether potential buyers can contact the seller via email. A value of 'true' in this field indicates that potential buyers can contact the seller of the listing via email. */
   contactByEmailEnabled?: boolean | null | undefined;
-  /** The two-letter [ISO 3166 Country Codes](https://www.iso.org/iso-3166-country-codes.html) to indicate which country the seller is located. */
+  /** Two-letter [ISO 3166 Country Codes](https://www.iso.org/iso-3166-country-codes.html) to indicate which country the seller is located. */
   country?: CountryAlpha2Code | null | undefined;
   /** The county where the seller resides. */
   county?: string | null | undefined;
   /** The seller's phone number. */
   phone?: string | null | undefined;
-  /** This object is used to add or modify the seller's primary support days and hours. This will generally be used to show support hours on weekdays. This object should always be provided to let potential buyers know when the seller may be contacted. */
+  /** This container is used to add or modify the seller's primary support days and hours. This will generally be used to show support hours on weekdays. This container should always be provided to let potential buyers know when the seller may be contacted. */
   primarySellerContactHours?: RelistListingSellerContactHoursInput | null | undefined;
-  /** This object is used to provide the seller's secondary support days and hours. This will generally be used to show support hours on weekends if the support hours vary on weekends. */
+  /** This container is used to provide the seller's secondary support days and hours. This will generally be used to show support hours on weekends if the support hours vary on weekends. */
   secondarySellerContactHours?: RelistListingSellerContactHoursInput | null | undefined;
 };
 
@@ -3688,29 +3440,37 @@ export type RelistListingSellerContactInput = {
 export type RelistListingShippingOptionsInput = {
   /**
    * This field is included to add, change or remove a specific flat or calculated shipping discount for the listing. The numeric identifier for the shipping discount is passed into this field. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the numeric IDs of the shipping discounts defined for the seller's account. The shipping cost type must match the shipping discount type being enabled or the shipping discount will not be active in the listing.
-   *
    * **Note**: To remove the existing combined shipping rule, include this field and leave value as empty.
    */
   combinedShippingRuleId?: string | number | null | undefined;
   /**
    * This field is used to change the shipping cost type for locations within marketplace and outside of marketplace shipping. Note that all of the specified shipping services should support the shipping cost type specified here.
-   *
    * **Note**: To specify local pick only option for listings, set this field to `NOT_SPECIFIED`.
    */
   costType?: ListingShippingType | null | undefined;
   /**
    * This field is included to add, modify, or remove a flat-rate handling cost for shipping. This cost is in addition to whatever the final shipping cost is based on the buyer's location and selected shipping service option.
-   *
-   * **Note**: To remove the existing package handling cost, include this field and set value to `0.0`.
+   * **Note**: To remove the existing package handling cost, include this field and set value to '0.0'.
    */
   packageHandlingCost?: unknown;
   /** This field is used to enable or disable a seller's promotional shipping discount for the listing. A seller can only have one promotional shipping discount active on a marketplace. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the details of the promotional shipping discount, and the [SetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/SetShippingDiscountProfiles.html) call can be used to add/modify the promotional shipping discount. */
   promotionalShipping?: boolean | null | undefined;
   /**
    * This field is included to add, change or remove a location within marketplace and outside of marketplace rate table for the listing. Shipping rate tables let sellers customize flat-rate shipping costs based on buyer's location and selected shipping service level. The numeric identifier for the shipping rate table is passed into this field. The numeric IDs for a seller's shipping rate tables can be retrieved with the [getRateTables](https://developer.ebay.com/api-docs/sell/account/resources/rate_table/methods/getRateTables) method, and details on a specific shipping rate table can be retrieved with the [getRateTable](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/getRateTable) method. The [updateShippingCost](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/updateShippingCost) method can be used to modify the shipping costs for a shipping rate table.
-   *
    * **Note**: The shipping cost type must be set to flat-rate to use a shipping rate table.
-   *
+   * **Note**: To remove the existing shipping rate table, include this field and leave value as empty.
+   * @deprecated Use shippingRateTableId instead
+   */
+  rateTableId?: string | number | null | undefined;
+  /**
+   * This field is included to add, change or remove a specific flat or calculated shipping discount for the listing. The numeric identifier for the shipping discount is passed into this field. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the numeric IDs of the shipping discounts defined for the seller's account. The shipping cost type must match the shipping discount type being enabled or the shipping discount will not be active in the listing.
+   * **Note**: To remove the existing shipping discount profile, include this field and leave value as empty.
+   * @deprecated Use combinedShippingRuleId instead
+   */
+  shippingDiscountRuleId?: string | number | null | undefined;
+  /**
+   * This field is included to add, change or remove a location within marketplace and outside of marketplace rate table for the listing. Shipping rate tables let sellers customize flat-rate shipping costs based on buyer's location and selected shipping service level. The numeric identifier for the shipping rate table is passed into this field. The numeric IDs for a seller's shipping rate tables can be retrieved with the [getRateTables](https://developer.ebay.com/api-docs/sell/account/resources/rate_table/methods/getRateTables) method, and details on a specific shipping rate table can be retrieved with the [getRateTable](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/getRateTable) method. The [updateShippingCost](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/updateShippingCost) method can be used to modify the shipping costs for a shipping rate table.
+   * **Note**: The shipping cost type must be set to flat-rate to use a shipping rate table.
    * **Note**: To remove the existing shipping rate table, include this field and leave value as empty.
    */
   shippingRateTableId?: string | number | null | undefined;
@@ -3722,11 +3482,11 @@ export type RelistListingShippingPackageSpecificationsInput = {
   irregularPackage?: boolean | null | undefined;
   /** The measurement system used by the marketplace for the package dimensions and weight. If the value is not supplied, the default measurement system for the marketplace will be used. See [`MeasurementSystem`] for the list of supported enumeration values. */
   measurementSystem?: MeasurementSystem | null | undefined;
-  /** This object is used to add or modify the dimensions of the shipping package. */
+  /** This container is used to add or modify the dimensions of the shipping package. */
   packageDimensions?: RelistListingPackageDimensionsInput | null | undefined;
   /** This field is used to change the type of package used to ship the item. See [`ListingPackageType`] for the list of supported enumeration values. */
   packageType?: ListingPackageType | null | undefined;
-  /** This object is used to add or modify the weight of the shipping package. The weight of the shipping package is required when the listing is using the calculated shipping cost type. */
+  /** This container is used to add or modify the weight of the shipping package. The weight of the shipping package is required when the listing is using the calculated shipping cost type. */
   packageWeight?: RelistListingPackageWeightInput | null | undefined;
 };
 
@@ -3736,13 +3496,12 @@ export type RelistListingShippingServiceInput = {
   additionalUnitShippingCost?: unknown;
   /**
    * This array is used to add or modify the list of geographical regions or individual countries that the corresponding international shipping service operates in.
-   *
    * **Note**: The full list of shipping locations must be included if any changes are being made, and not just the ones that are being added.
    */
   includedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
-  /** The integer value specified here controls the order in which the corresponding shipping service will be displayed in the View Item page. This should be a positive integer from 1 to 4 for a shipping service that ships within the marketplace or from 5 to 9 for a shipping service that ships outside of the marketplace. A rank value of `1` means it is the first shipping option displayed in the View Item page. If this field is not used, the rank and hence order of the shipping services will depend on the order they are specified under the **shippingServices** array. */
+  /** The integer value specified here controls the order in which the corresponding shipping service will be displayed in the View Item page. This should be a positive integer from 1 to 4 for a shipping service that ships within the marketplace or from 5 to 9 for a shipping service that ships outside of the marketplace. A rank value of '1' means it is the first shipping option displayed in the View Item page. If this field is not used, the rank and hence order of the shipping services will depend on the order they are specified under the **shippingServices** array. */
   rank?: number | null | undefined;
-  /** This field adds or modifies the flat-rate shipping cost to ship one unit of the item using the corresponding shipping service. This field is required for each shipping service if flat-rate shipping is being used. This field must still be included and set to `0.0` if the corresponding shipping service is offered free of charge to the buyer. */
+  /** This field adds or modifies the flat-rate shipping cost to ship one unit of the item using the corresponding shipping service. This field is required for each shipping service if flat-rate shipping is being used. This field must still be included and set to '0.0' if the corresponding shipping service is offered free of charge to the buyer. */
   shippingCost?: unknown;
   /** This field identifies the domestic or international shipping service and is required for each specified shipping service. Use the [getShippingServices](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices) method to retrieve the full list of domestic and international shipping services supported on a marketplace. The enumeration values representing each shipping service option are returned in the [shippingService](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices#response.shippingServices.shippingService) fields of the **getShippingServices** response. */
   shippingServiceCode?: string | number | null | undefined;
@@ -3750,53 +3509,46 @@ export type RelistListingShippingServiceInput = {
 
 /** This type is used to modify information about where the item can be shipped, the shipping cost type, the shipping service options offered, the handling time, applicable shipping discounts, and more. */
 export type RelistListingShippingTermsInput = {
-  /** This field is used to provide information about the shipping business policy to be used for the listing. If this field is used, none of the other fields in RelistListingShippingTermsInput object should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace. */
+  /**
+   * This field is used to provide information about the shipping business policy to be used for the listing.
+   * If this field is used, none of the other fields in RelistListingShippingTermsInput container should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace.
+   */
   businessPolicy?: RelistShippingBusinessPolicyInput | null | undefined;
   /**
    * This field is only applicable to motor vehicle listings and indicates if the buyer is responsible for shipping or picking up the purchased vehicle.
-   *
    * **Note**: This field is not applicable if business policies are being used by the seller.
    */
   buyerResponsibleForShipping?: boolean | null | undefined;
   /**
    * This array is used to add or modify locations where the seller will not ship the item. The values specified in this array can be continents, geographical regions, countries, or special locations within the marketplace. The **excludedShipToLocations** and **includedShipToLocations** lists should not contradict one another. If there is a contradiction between the shipping exclusions and inclusions, the exclusion usually takes precedence. This means if a location is both included and excluded, it will be treated as excluded.
-   *
    * **Note**: The entire array of excluded shipping locations must be included if the list is being updated, and not just locations that are being added.
-   *
    * **Note**: This array is not applicable if business policies are being used by the seller.
    */
   excludedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
   /**
    * This field indicates how many business days that the seller needs to ship the item after payment is made by the buyer. The handling time is required by most categories. Top-rated sellers typically set the handling time to 0 or 1 day, but longer handling times are supported.
-   *
    * **Note**: This field is not applicable if business policies are being used by the seller.
    */
   handlingTimeDuration?: ListingTimeDuration | null | undefined;
   /**
    * This array is used to add or modify locations where the seller will ship the item. The values specified in this array can be continents, geographical regions or countries. The **excludedShipToLocations** and **includedShipToLocations** lists should not contradict one another. If there is a contradiction between the shipping exclusions and inclusions, the exclusion usually takes precedence. This means if a location is both included and excluded, it will be treated as excluded.
-   *
    * **Note**: The entire array of shipping locations must be included if the list is being updated, and not just locations that are being added.
-   *
    * **Note**: This array is not applicable if business policies are being used by the seller.
    */
   includedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
   /**
-   * This object is used to modify information on shipping options local to the country of themarketplace, including the shipping cost type used (flat vs. calculated). There is also a field to add or change a shipping rate table to use against the listings and fields to add or change a shipping discount.
-   *
-   * **Note**: This object is not applicable if business policies are being used by the seller.
+   * This container is used to modify information on shipping local to marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to add or change a shipping rate table to use against the listings and fields to add or change a shipping discount.
+   * **Note**: This container is not applicable if business policies are being used by the seller.
    */
   marketplaceShippingOptions?: RelistListingShippingOptionsInput | null | undefined;
   /**
-   * This object is used to modify information on shipping options not local to the country of the marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to specify a shipping rate table to use against the listings and fields to add or change a shipping discount.
-   *
-   * **Note**: This object is not applicable if business policies are being used by the seller.
+   * This container is used to modify information on shipping not local to marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to specify a shipping rate table to use against the listings and fields to add or change a shipping discount.
+   * **Note**: This container is not applicable if business policies are being used by the seller.
    */
   nonMarketplaceShippingOptions?: RelistListingShippingOptionsInput | null | undefined;
   /**
-   * This array is used to provide information on one or more shipping services that are available to the buyer for shipment of the item, and the costs associated with using each one. Each available shipping service option is identified through the **shippingServiceCode** field.
-   *
-   * **Note**: Up to 10 shipping service options may be specified per listing, with up to five 'marketplace' shipping options and up to five 'non-marketplace' shipping options.
-   *
+   * This field is used to provide information of shipping services that are available to the buyer for shipment of the item, and the costs associated with using each one. Each available shipping service option is identified through the **shippingServiceCode** field.
+   * **Maximum number of shipping services**: 10, out of which 5 apply for locations within the marketplace and other 5 apply for locations outside of marketplace
    * **Note**: This array is not needed if business policies are being used by the seller.
    */
   shippingServices?: Array<RelistListingShippingServiceInput> | null | undefined;
@@ -3804,98 +3556,89 @@ export type RelistListingShippingTermsInput = {
 
 /** This type is used to add or modify various tax information, including VAT rates, sales tax rates tor US territories and Canadian provinces, and special tax category codes. */
 export type RelistListingTaxTermsInput = {
-  /** This field is included and set to `true` if the seller wants the sales tax rate for the jurisdiction to apply to the cumulative amount of item cost and shipping charges, or set to `false` if the seller does not want sales tax to apply to shipping charges. This field is only applicable if the **salesTaxPercentage** and **salesTaxJurisdictionId** fields are also set. */
+  /** This field is included and set to 'true' if the seller wants the sales tax rate for the jurisdiction to apply to the cumulative amount of item cost and shipping charges, or set to 'false' if the seller does not want sales tax to apply to shipping charges. This field is only applicable if the **salesTaxPercentage** and **salesTaxJurisdictionId** fields are also set. */
   salesTaxApplicableToShipping?: boolean | null | undefined;
   /**
    * This field is used to specify a US territory or a Canadian province that will be charged the sales tax rate specified in the **salesTaxPercentage** field. The supported US territories are `AS` (America Samoa), `GU` (Guam), `MP` (Northern Mariana Islands), `PW` (Palau), and `VI` (US Virgin Islands). The two-letter codes for Canadian provinces can be found here on the [Government of Canada](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/completing-slips-summaries/financial-slips-summaries/return-investment-income-t5/provincial-territorial-codes.html) website.
-   *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
   salesTaxJurisdictionId?: string | null | undefined;
   /**
    * This field is used along with **salesTaxJurisdictionId** field to set or modify the sales tax rate for a specific US territory or a Canadian province. The percentage set here will be applied to sale price as the sales tax for the order line item. The value passed in is stored with a precision of 1 digits after the decimal point.
-   *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
   salesTaxPercentage?: unknown;
-  /** This field is included and set to `true` if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to `true`, the values contained in the other sales tax fields (if set) in this object will be overridden by the values set in the sales tax table. */
+  /** This field is included and set to 'true' if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to 'true', the values contained in the other sales tax fields (if set) in this container will be overridden by the values set in the sales tax table. */
   salesTaxTableUsed?: boolean | null | undefined;
   /** This field is used to provide a special category of tax such as a recycling fee or disposal tax. */
   thirdPartyTaxCategoryCode?: string | null | undefined;
   /** This field is used to set or modify the VAT (Value-added Tax) percentage rate that will be charged to buyers when an item is purchased from the listing. VAT is not applicable to all countries, including the US. Allowed VAT percentage rates can vary by region/country, so sellers should be aware of the rates they are legally required/allowed to charge, and they are responsible for charging the correct VAT rate. Only one digit is allowed to the right of the decimal point. */
   vatPercentage?: unknown;
-  /** This field should be included and set to `true` if the seller is registered on the listing site as a Business Seller and intends to use listing features that are offered to business users only. This field must be included and set to `true` if the **vatRestrictedToBusinessUser** field is also included and set to `true`. */
+  /** This field should be included and set to 'true' if the seller is registered on the listing site as a Business Seller and intends to use listing features that are offered to business users only. This field must be included and set to 'true' if the **vatRestrictedToBusinessUser** field is also included and set to 'true'. */
   vatRecognizedBusinessSeller?: boolean | null | undefined;
-  /** This field is included and set to `true` if a business seller wishes to make the listing exclusively available to potential buyers registered on eBay as business users. This feature is only applicable to business sellers residing in Germany, Austria, or Switzerland who are listing in a B2B VAT-enabled category on the eBay Germany (EBAY_DE), Austria (EBAY_AT), or Switzerland (EBAY_CH) marketplaces. To set this field as `true`, the **vatRecognizedBusinessSeller** field must also be included and set to `true`. */
+  /** This field is included and set to 'true' if a business seller wishes to make the listing exclusively available to potential buyers registered on eBay as business users. This feature is only applicable to business sellers residing in Germany, Austria, or Switzerland who are listing in a B2B VAT-enabled category on the eBay Germany (EBAY_DE), Austria (EBAY_AT), or Switzerland (EBAY_CH) marketplaces. To set this field as 'true', the **vatRecognizedBusinessSeller** field must also be included and set to 'true'. */
   vatRestrictedToBusinessUser?: boolean | null | undefined;
 };
 
 /** This type is used to add or modify listing terms details for the listing, including listing duration, item location, return policy, fulfillment terms, and more. */
 export type RelistListingTermsInput = {
-  /** This object is used for classified ad listings, and adds or modifies contact information for the seller, including days and hours when the seller accepts inquiries from potential buyers. */
+  /** This container is used for classified ad listings, and adds or modifies contact information for the seller, including days and hours when the seller accepts inquiries from potential buyers. */
   adsSellerContact?: RelistListingSellerContactInput | null | undefined;
-  /** This object is used if the seller wishes to make changes to **Best Offer** settings, including enabling or disabling the Best Offer feature, or to add, modify, or remove the auto-accept and auto-reject thresholds. */
+  /** This container is used if the seller wishes to make changes to **Best Offer** settings, including enabling or disabling the Best Offer feature, or to add, modify, or remove the auto-accept and auto-reject thresholds. */
   bestOfferTerms?: RelistListingBestOfferTermsInput | null | undefined;
-  /** This object is used to disable or enable a seller's account-level buyer restrictions and/or set or modify a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
+  /** This container is used to disable or enable a seller's account-level buyer restrictions and/or set or modify a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
   buyerRestrictions?: RelistListingBuyerRestrictionsInput | null | undefined;
   /**
-   * This object is used if the seller wishes to make the listing a charitable listing, or if a charity is already set up, this object is used to change the charitable organization and/or the donation percentage per sale.
-   *
+   * This container is used if the seller wishes to make the listing a charitable listing, or if a charity is already set up, this container is used to change the charitable organization and/or the donation percentage per sale.
    * **Note**: eBay for Charity is only supported on the eBay US, eBay UK, eBay Germany, and eBay Canada marketplaces.
    */
   charity?: RelistListingCharityInput | null | undefined;
-  /** This object is used to add or modify global or country-specific product compliance and/or takeback policies for a listing. */
+  /** This container is used to add or modify global or country-specific product compliance and/or takeback policies for a listing. */
   customPolicies?: RelistListingCustomPoliciesInput | null | undefined;
-  /** This object is used to modify details on how the item will be delivered to the buyer. The data under this object includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. This object also has a **businessPolicyId** field that is used to associate a fulfillment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. */
+  /** This container is used to modify details on how the item will be delivered to the buyer. The data under this container includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. This container also has a **businessPolicyId** field that is used to associate a fulfillment business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. */
   fulfillmentTerms?: RelistListingFulfillmentTermsInput | null | undefined;
-  /** This field can be included and set to `true` if the seller wishes to make the listing private. With private listings, the eBay user and feedback scores for bidders and buyers are obfuscated to everyone except for the seller. If the ended listing was a private listing and the seller does not wish to keep this setting, this field should be included and set to `false`. */
+  /** This field can be included and set to 'true' if the seller wishes to make the listing private. With private listings, the eBay user and feedback scores for bidders and buyers are obfuscated to everyone except for the seller. If the ended listing was a private listing and the seller does not wish to keep this setting, this field should be included and set to 'false'. */
   hideParticipation?: boolean | null | undefined;
-  /** This array can be used if the seller wishes to add or modify site visibility settings. With site visibility, sellers can choose to actively display their listing on one or more other eBay marketplaces for a small fee. Currently, this feature can only be used on the EBAY_US, EBAY_CA, EBAY_GB, and EBAY_IE marketplaces. EBAY_US and EBAY_CA listings can specify `UNITED_KINGDOM` in this array to have their listing displayed on the EBAY_GB and EBAY_IE marketplaces, and EBAY_GB and EBAY_IE listings can specify `NORTH_AMERICA` in this array to have their listing display on the EBAY_US and EBAY_CA marketplaces. */
+  /** This array can be used if the seller wishes to add or modify site visibility settings. With site visibility, sellers can choose to actively display their listing on one or more other eBay marketplaces for a small fee. Currently, this feature can only be used on the EBAY_US, EBAY_CA, EBAY_GB, and EBAY_IE marketplaces. EBAY_US and EBAY_CA listings can specify `EBAY_GB` and `EBAY_IE` in this array to have their listing displayed on the EBAY_GB and EBAY_IE marketplaces, and EBAY_GB and EBAY_IE listings can specify `EBAY_US` and `EBAY_CA` in this array to have their listing display on the EBAY_US and EBAY_CA marketplaces. */
   internationalSiteVisibility?: Array<CrossBorderTradingRegion> | null | undefined;
-  /** This object is used to change the actual physical location of the item(s) in this listing. The **country** field is always required, and then either the **location** or **postalCode** must be provided, but not necessarily both. */
+  /** This container is used to change the actual physical location of the item(s) in this listing. The **country** field is always required, and then either the **location** or **postalCode** must be provided, but not necessarily both. */
   itemLocation?: RelistListingItemLocationInput | null | undefined;
-  /** This object is used to change the duration of the listing, and can also be used to set a future date when the listing will become active. */
+  /** This container is used to change the duration of the listing, and can also be used to set a future date when the listing will become active. */
   lifecycleTerms?: RelistListingLifecycleTermsInput | null | undefined;
   /**
    * This field can be used if the seller wishes to change the listing format. See [`ListingFormatType`] for the list of supported enumeration values.
-   *
-   * **Note**: If the listing format is being changed, there's a good chance that many other fields will need to be changed, added, or removed just because the requirements for each listing format are different.
+   * **Note^^: If the listing format is being changed, there's a good chance that many other fields will need to be changed, added, or removed just because the requirements for each listing format are different.
    */
   listingFormat?: ListingFormatType | null | undefined;
-  /** This object is used to add or modify the radius for a Motors Local Listing. The value supplied in the **distance** field sets the radius of the area in which the vehicle will be available and exposed to interested local buyers. The seller's supplied **postalCode** or **location** field value will be used as the center point for this radius. You can use the [getMotorsListingPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getMotorsListingPolicies) method of the **Metadata API** to get the supported listing distance values for a leaf category. Seller provide the unit of measurement for the **distance** value through the **distanceUnit** field. */
+  /** This container is used to add or modify the radius for a Motors Local Listing. The value supplied in the **distance** field sets the radius of the area in which the vehicle will be available and exposed to interested local buyers. The seller's supplied **postalCode** or **location** field value will be used as the center point for this radius. You can use the [getMotorsListingPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getMotorsListingPolicies) method of the **Metadata API** to get the supported listing distance values for a leaf category. Seller provide the unit of measurement for the **distance** value through the **distanceUnit** field. */
   localListingDistance?: RelistListingLocalDistanceInput | null | undefined;
   /**
    * This field is needed to modify the lot size for the lot-enabled listing. With lot-enabled listing, the seller is selling a set of two or more similar/related items as a part of one listing. An example of a lot listing might be a collection of children's clothes. The value specified in this field will be the number of distinct items in the lot. Not all leaf categories support lot listings, and the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see which leaf categories do support lot listings.
-   *
-   * **Minimum value**: 2
-   * **Maximum value**: 450,000
+   * **Min value**: 2
+   * **Max value**: 450,000
    */
   lotSize?: number | null | undefined;
   /**
    * A reference identifier used to attribute the source of data across API families. This ID is returned in the response of the **listingPreviewsCreationTaskById** query of the **Inventory Mapping API**. To ensure continuity and traceability of the data flow, it is strongly recommend that you include this reference ID in any create, update, or relist mutation. Using this ID associates any mutations with the listing preview referenced to create or update the listing.
-   *
-   * **Maximum length**: 25
+   * **Max length**: 25
    */
   mappingReferenceId?: string | null | undefined;
-  /** This object is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
+  /** This container is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This container also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. This container is optional for sellers not opted into business policies. */
   paymentTerms?: RelistListingPaymentTermsInput | null | undefined;
-  /** This object is used to add or modify various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
+  /** This container is used to add or modify various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
   regulatory?: RelistListingRegulatoryInput | null | undefined;
-  /** This object is used to modify a domestic return policy and/or an international return policy (if the seller ships internationally) that is to be used for the listing. This object also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. With the exception of a few categories, this object is generally required even if the seller's *return policy* is to not accept returns. */
+  /** This container is used to modify a domestic return policy and/or an international return policy (if the seller ships internationally) that is to be used for the listing. This container also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. With the exception of a few categories, this container is generally required even if the seller's *return policy* is to not accept returns. */
   returnTerms?: RelistListingReturnTermsInput | null | undefined;
   /**
    * This field is used by the seller to add or modify custom, application-specific data associated with the listing. The string specified here is stored by eBay with the listing but it is not used by eBay in any way other than that.
-   *
    * **Note**: If this field is included, the text provided will overwrite the custom data text that is currently associated with the listing.
-   *
-   * **Maximum length**: 32
+   * **Max length**: 32
    */
   sellerCustomData?: string | null | undefined;
-  /** This object is used to add or modify various tax information, including VAT rates, sales tax rates to US territories and Canadian provinces, and special tax category codes. */
+  /** This container is used to add or modify various tax information, including VAT rates, sales tax rates to US territories and Canadian provinces, and special tax category codes. */
   taxTerms?: RelistListingTaxTermsInput | null | undefined;
   /**
-   * This object is used to enable or disable Bold Title or Gallery Plus listing upgrades, or to add, modify, or remove a Subtitle. Each of these listing upgrades will incur a small fee when the item is relisted.
-   *
+   * This container is used to enable or disable Bold Title or Gallery Plus listing upgrades, or to add, modify, or remove a Subtitle. Each of these listing upgrades will incur a small fee when the item is relisted.
    * **Note**: Any listing upgrades set for the ended listing will carry over to the relisted listing and will incur fees upon relisting.
    */
   visualEnhancements?: RelistListingVisualEnhancementsInput | null | undefined;
@@ -3904,53 +3647,44 @@ export type RelistListingTermsInput = {
 /** This type is used to identify or modify the main trait by which SKUs within a multiple-SKU listing differ, and to provide image URLs demonstrating the variations of this trait for each item variation. */
 export type RelistListingVariationImagesVaryByTraitInput = {
   /**
-   * The trait name by which pictures of the item variations vary. The specified trait will be used to determine which images to display when a buyer selects a variation in the View Item page. For example, if the trait is `Color`, then a corresponding product image in the **traitValueImages** array will be displayed when that color is selected in the View Item page. The trait name specified here must be one of the variation traits specified in the **variationTraits** array.
-   *
-   * **Maximum length**: 65 characters.
+   * The trait name by which pictures of the item variations vary. The specified trait will be used to determine which images to display when a buyer selects a variation in the View Item page. For example, if the trait is 'Color', then a corresponding product image in the **traitValueImages** array will be displayed when that color is selected in the View Item page. The trait name specified here must be one of the variation traits specified in the **variationTraits** array.
+   * **Max length**: 65 characters.
    */
   traitName: string;
   /**
-   * This array is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is `Color`, each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the **traitImageUrls** array.
-   *
+   * This array is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is 'Color', each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the *traitImageUrls** array.
    * **Note**: The full list of trait value images must be included in this array, and not just the ones that are being added.
    */
   traitValueImages: Array<RelistListingVariationTraitValueImageInput>;
 };
 
-/** This type is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is `Color`, each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the **traitImageUrls** array. */
+/** This type is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is 'Color', each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the **traitImageUrls** array. */
 export type RelistListingVariationTraitValueImageInput = {
   /**
-   * An array of one or more images that demonstrate the corresponding **traitValue**. For example, if the **traitName** is `Color` and the **traitValue** is `Red`, the image(s) would show a red variation of the product. Depending on the product, one image per variation may be enough, but multiple images may be specified for each **traitValue**. For example, it is possible that a seller would want to show the front and back of each shirt in each color.
-   *
+   * An array of one or more images that demonstrate the corresponding **traitValue**. For example, if the **traitName** is 'Color' and the **traitValue** is 'Red', the image(s) would show a red variation of the product. Depending on the product, one image per variation may be enough, but multiple images may be specified for each **traitValue**. For example, it is possible that a seller would want to show the front and back of each shirt in each color.
    * **Note**: The full list of image URLs must be included in this array, and not just the ones that are being added.
-   *
-   * **Note**: All images, whether they are hosted by eBay Picture Server (EPS) or self-hosted, must comply with eBay picture requirements. eBay Picture Server (EPS) and self-hosted picture URLs should not be mixed, and all URLs must use 'https' and not 'http'.
-   *
-   * **Maximum number of images per trait value**: 12.
+   * **Note** All images, whether they are hosted by eBay Picture Server (EPS) or self-hosted, must comply with eBay picture requirements. eBay Picture Server (EPS) and self-hosted picture URLs should not be mixed, and all URLs must use 'https' and not 'http'.
+   * **Max number of images per trait value**: 12.
    */
   traitImageUrls: Array<unknown>;
   /**
-   * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is `Color`, values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
-   *
-   * **Maximum length**: 65 characters.
+   * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is 'Color', values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
+   * **Max length**: 65 characters.
    */
   traitValue: string;
 };
 
-/** This type is used to add or modify name-value pairs for the traits where each SKU within a multiple-variation listing differs, such as `Color` and `Size`. Each available color and each available size will be listed through the **variationTraits** array. If the listing featured t-shirts, each variation within that listing would have a unique color and size combination such as `Blue, Large`. */
+/** This type is used to add or modify name-value pairs for the traits where each SKU within a multiple-variation listing differs, such as 'Color' and 'Size'. Each available color and each available size will be listed through the **variationTraits** array. If the listing featured t-shirts, each variation within that listing would have a unique color and size combination such as 'Blue, Large'. */
 export type RelistListingVariationsInput = {
-  /** This object identifies the main trait by which variations differ, and provides image URLs demonstrating the variations of this trait for each variation. For example, the varying trait may be `Color`, and image URLs would be provided showcasing the different color of each variation. */
+  /** This container identifies the main trait by which variations differ, and provides image URLs demonstrating the variations of this trait for each variation. For example, the varying trait may be 'Color', and image URLs would be provided showcasing the different color of each variation. */
   imagesVaryByTrait?: RelistListingVariationImagesVaryByTraitInput | null | undefined;
   /**
-   * This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be `Color`, and all of the available colors would be specified in the corresponding **values** array. Another trait might be `Size`, and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as `Color` and `Size`, each variation would have a different combination of each of these traits, such as a `Large, Red` shirt.
-   *
+   * This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be 'Color', and all of the available colors would be specified in the corresponding **values** array. Another trait might be 'Size', and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as 'Color' and 'Size', each variation would have a different combination of each of these traits, such as a 'Large, Red' shirt.
    * The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method of the **Taxonomy API** can be used to retrieve aspects that are optional, recommended or required for a specific category. The  [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method in the **Taxonomy API** works similarly but is processed asynchronously and provides optional, recommended or required aspects every leaf category on an eBay marketplace. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method can be paired up with the **Taxonomy SDK** to help maintain an up-to-date list of aspects for each leaf category.
-   *
    * **Note**: The full list of all variation traits and values must be included in this array, and not just the ones that are being added.
-   *
-   * **Maximum number of traits**: 5
-   * **Maximum values per trait**: 50
-   * **Maximum length of each trait name and value**: 65 characters
+   * **Max number of traits**: 5.
+   * **max values per trait**: 50.
+   * **Max length of each trait name and value**: 65 characters.
    */
   variationTraits?: Array<NameValuesPairInput> | null | undefined;
 };
@@ -3959,29 +3693,25 @@ export type RelistListingVariationsInput = {
 export type RelistListingVisualEnhancementsInput = {
   /**
    * This field is used to enable or disable the Bold Title listing upgrade. With this upgrade, the listing title will be in boldface type in search results for greater visibility.
-   *
    * **Note**: This feature cannot be enabled for a motor vehicle listing as motor vehicle listing titles are automatically generated by eBay based on Year, Make, Model, and other aspects of the vehicle such as engine type and trim.
    */
   boldTitle?: boolean | null | undefined;
   /**
    * This field is used to enable or disable the Gallery Plus feature. With Gallery Plus, a larger gallery image of the item is displayed in search results.
-   *
    * **Note**: This feature cannot be enabled for a motor vehicle listing.
    */
   galleryPlus?: boolean | null | undefined;
   /**
    * This field is used to add or modify a customized subtitle for the listing. By using a subtitle, more keywords can be provided and search results may be improved.
-   *
    * **Note**: If this field is included, the text in this field will overwrite the current subtitle if one is defined for the listing.
-   *
-   * **Maximum length**: 55 characters.
+   * **Max length**: 55 characters.
    */
   subtitle?: string | null | undefined;
 };
 
-/** This type is used to add or modify a domestic return policy or an international return policy (if the seller ships internationally) that is to be used for the listing. This object also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. */
+/** This type is used to add or modify a domestic return policy or an international return policy (if the seller ships internationally) that is to be used for the listing. This container also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. */
 export type RelistShippingBusinessPolicyInput = {
-  /** This field is used to specify a fulfillment business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to specify a fulfillment business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId: string | number;
   /** This array is used to override the shipping costs for one or more shipping service options defined in the fulfillment terms being used for the listing. */
   overrideShippingOptions?: Array<RelistListingOverrideShippingOptionInput> | null | undefined;
@@ -4031,7 +3761,7 @@ export type SellerActiveListingSearchFilterInput = {
   /**
    * Filter seller listings by their listing IDs. When multiple listing ID values are provided, they are combined using a logical `OR` operation.
    *
-   * **Note**: The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
+   * **Note:** The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
    */
   listingIds?: Array<string | number> | null | undefined;
   /**
@@ -4049,7 +3779,7 @@ export type SellerActiveListingSearchFilterInput = {
   /**
    * Filter seller listings by their primary category ID. When multiple category ids are provided, they are combined using a logical `OR` operation.
    *
-   * **Note**: The maximum number of returned listings is 50. If more than 50 listings are identified `BAD_INPUT_VALUE` is returned.
+   * **Note:** The maximum number of returned listings is 50. If more than 50 listings are identified `BAD_INPUT_VALUE` is returned.
    */
   primaryCategoryIds?: Array<string | number> | null | undefined;
   /**
@@ -4057,8 +3787,8 @@ export type SellerActiveListingSearchFilterInput = {
    *
    * When multiple SKU values are provided, they are combined using a logical `OR` operation. For example, filtering seller listings using `skus ["SKU-1", "SKU-2"]` returns listings that exactly match SKU-1 **OR** SKU-2.
    *
-   * **Notes**:
-   * - SKU filter values are case-sensitive and must match an item's SKU exactly.
+   * **Notes:**
+   * - SKU filter values are case-senstive and must match an item's SKU exactly.
    * - A single SKU may match multiple listings; SKUs are not required to be unique.
    * - This filter returns all listings where the SKU exactly matches any value in the array.
    * - The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
@@ -4074,7 +3804,7 @@ export type SellerActiveListingSearchFilterInput = {
   startAtRange?: SellerListingDateTimeRangeInput | null | undefined;
 };
 
-/** This input type specifies criteria to apply when searching for a seller's active listings. It is strongly recommended that criteria be specified in order to limit the number of listings returned. If no criteria are specified, the search will require more time and the request may timeout. */
+/** Criteria to apply when searching for a seller's active listings. It is strongly recommended that criteria be specified in order to limit the number of listings returned. If no criteria are specified, the search will require more time and the request may timeout. */
 export type SellerActiveListingSearchInput = {
   /** The filter(s) to apply when searching for a seller's active listings. */
   filters?: SellerActiveListingSearchFilterInput | null | undefined;
@@ -4085,11 +3815,11 @@ export type SellerActiveListingSearchInput = {
    *
    * To retrieve more than 50,000 records, apply additional filters to narrow the search or use date range filters to segment the queries.
    *
-   * **Default Values**:
+   * **Default Values:**
    * - maxPageSize: 5
    * - pageIndex: 0 (zero-indexed)
    *
-   * **Constraints**:
+   * **Constraints:**
    * - maxPageSize <= 200
    * - (maxPageSize * (pageIndex + 1)) <= 50,000
    *
@@ -4125,7 +3855,7 @@ export type SellerEndedListingSearchFilterInput = {
   /**
    * Filter seller listings by their listing IDs. When multiple listing ID values are provided, they are combined using a logical `OR` operation.
    *
-   * **Note**: The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
+   * **Note:** The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
    */
   listingIds?: Array<string | number> | null | undefined;
   /**
@@ -4143,7 +3873,7 @@ export type SellerEndedListingSearchFilterInput = {
   /**
    * Filter seller listings by their primary category ID. When multiple category ids are provided, they are combined using a logical `OR` operation.
    *
-   * **Note**: The maximum number of returned listings is 50. If more than 50 listings are identified `BAD_INPUT_VALUE` is returned.
+   * **Note:** The maximum number of returned listings is 50. If more than 50 listings are identified `BAD_INPUT_VALUE` is returned.
    */
   primaryCategoryIds?: Array<string | number> | null | undefined;
   /**
@@ -4151,8 +3881,8 @@ export type SellerEndedListingSearchFilterInput = {
    *
    * When multiple SKU values are provided, they are combined using a logical `OR` operation. For example, filtering seller listings using `skus ["SKU-1", "SKU-2"]` returns listings that exactly match SKU-1 **OR** SKU-2.
    *
-   * **Notes**:
-   * - SKU filter values are case-sensitive and must match an item's SKU exactly.
+   * **Notes:**
+   * - SKU filter values are case-senstive and must match an item's SKU exactly.
    * - A single SKU may match multiple listings; SKUs are not required to be unique.
    * - This filter returns all listings where the SKU exactly matches any value in the array.
    * - The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
@@ -4168,7 +3898,7 @@ export type SellerEndedListingSearchFilterInput = {
   startAtRange?: SellerListingDateTimeRangeInput | null | undefined;
 };
 
-/** This input type specifies the criteria to apply when searching for a seller's ended listings. It is strongly recommended that criteria be specified in order to limit the number of listings returned. If no criteria are specified, the search will require more time and the request may timeout. */
+/** Criteria to apply when searching for a seller's ended listings. It is strongly recommended that criteria be specified in order to limit the number of listings returned. If no criteria are specified, the search will require more time and the request may timeout. */
 export type SellerEndedListingSearchInput = {
   /** The filters to apply when searching for a seller's listings that have ended. */
   filters?: SellerEndedListingSearchFilterInput | null | undefined;
@@ -4179,11 +3909,11 @@ export type SellerEndedListingSearchInput = {
    *
    * To retrieve more than 50,000 records, apply additional filters to narrow the search or use date range filters to segment the queries.
    *
-   * **Default Values**:
+   * **Default Values:**
    * - maxPageSize: 5
    * - pageIndex: 0 (zero-indexed)
    *
-   * **Constraints**:
+   * **Constraints:**
    * - maxPageSize <= 200
    * - (maxPageSize * (pageIndex + 1)) <= 50,000
    *
@@ -4194,12 +3924,12 @@ export type SellerEndedListingSearchInput = {
   sort?: SellerListingSortField | null | undefined;
 };
 
-/** This input type specifies the date range for which a list of the seller's listings is being requested. */
+/** Specifies the date range for which a list of the seller's listings is being requested. */
 export type SellerListingDateTimeRangeInput = {
   /**
    * Specifies the end date, expressed in ISO 8601 format, of the date range for which a list of the seller's listings is being requested.
    *
-   * **Format**: YYYY-MM-DDTHH:MM:SS.SSSZ
+   * **Format:** YYYY-MM-DDTHH:MM:SS.SSSZ
    *
    * **Example:** 2025-10-04T19:09:02.768Z
    */
@@ -4207,33 +3937,17 @@ export type SellerListingDateTimeRangeInput = {
   /**
    * Specifies the starting date, expressed in ISO 8601 format, of the date range for which a list of the seller's listings is being requested.
    *
-   * **Format**: YYYY-MM-DDTHH:MM:SS.SSSZ
+   * **Format:** YYYY-MM-DDTHH:MM:SS.SSSZ
    *
    * **Example:** 2025-09-04T19:09:02.768Z
    */
   startAt: string;
 };
 
-/** This type is used to identify a listing to retrieve in the **sellerListings** query. */
+/** The type is used to identify a listing to retrieve in the **sellerListings** query.  */
 export type SellerListingInput = {
-  /**
-   * This optional field allows a user to specify a specific item within a multiple-SKU listing to retrieve.
-   * - If omitted, all items in the listing are returned.
-   * - If the provided SKU value does not match any items in the listing, an empty items list is returned.
-   */
-  itemsFilter?: Array<SellerListingItemsSelectionInput> | null | undefined;
-  /** The unique identifier of the listing. */
+  /** ID of the listing */
   listingId: string | number;
-};
-
-/** This input type allows a user to specify a specific item within a multiple-SKU listing to retrieve. This type is only applicable for multiple-SKU listings. */
-export type SellerListingItemsSelectionInput = {
-  /**
-   * This field is used to specify which item in the multiple-SKU listing to retrieve by including the item's SKU value.
-   *
-   * **Note**: This field applies only to multiple-SKU listings.
-   */
-  sku?: string | null | undefined;
 };
 
 /** This type is used to specify sort criteria and sort order for the requested listings. */
@@ -4243,7 +3957,7 @@ export type SellerListingSortField = {
   /**
    * This enumeration value specifies if listings will be returned in ascending or descending order based on the specified `field` criteria.
    *
-   * **Default Value**: ASC
+   * **Default Value:** ASC
    */
   sortOrder?: SortOrder | null | undefined;
 };
@@ -4268,7 +3982,7 @@ export type SellerListingSortFieldEnum =
    * Available duration values are:
    * - Fixed duration listing values, in days: 1, 3, 5, 7, 10, 30
    * - Good 'Til Cancelled (GTC) listings are treated as having an infinite duration for sorting purposes.
-   *  *Note:** 'Buy It Now' listings have a duration of GTC.
+   *     **Note:** 'Buy It Now' listings have a duration of GTC.
    *
    * When sorted in Ascending order, GTC listings appear last: 1-day, 3-day, ..., 30-day, GTC
    *
@@ -4280,7 +3994,7 @@ export type SellerListingSortFieldEnum =
   /**
    * This enumeration value indicates listings will be sorted by their `formatType`. When sorting listings in ascending order, `AUCTION` listings are first, followed by `FIXED_PRICE` listings, and then `CLASSIFIED_AD` listings.
    *
-   * **Note**: Auction listings with a 'Buy It Now' price enabled are considered `AUCTION` listings when being sorted.
+   * **Note:** Auction listings with a 'Buy It Now' price enabled are considered `AUCTION` listings when being sorted.
    */
   | 'FORMAT'
   /** This enumeration value indicates listings will be sorted by the listed quantity. */
@@ -4314,11 +4028,7 @@ export type SellerListingSortFieldEnum =
 
 /** This type is used to pass in listing ID values for the **sellerListings** query. */
 export type SellerListingsInput = {
-  /**
-   * This array is used to pass in the unique identifiers of the listings to retrieve.
-   *
-   * **Note**: With the initial release, only one eBay listing may be retrieved with this query.
-   */
+  /** List of SellerListingInput for bulk retrieval */
   listings: Array<SellerListingInput>;
 };
 
@@ -4341,7 +4051,7 @@ export type SellerScheduledListingSearchFilterInput = {
   /**
    * Filter seller listings by their listing IDs. When multiple listing ID values are provided, they are combined using a logical `OR` operation.
    *
-   * **Note**: The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
+   * **Note:** The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
    */
   listingIds?: Array<string | number> | null | undefined;
   /**
@@ -4359,7 +4069,7 @@ export type SellerScheduledListingSearchFilterInput = {
   /**
    * Filter seller listings by their primary category ID. When multiple category ids are provided, they are combined using a logical `OR` operation.
    *
-   * **Note**: The maximum number of returned listings is 50. If more than 50 listings are identified `BAD_INPUT_VALUE` is returned.
+   * **Note:** The maximum number of returned listings is 50. If more than 50 listings are identified `BAD_INPUT_VALUE` is returned.
    */
   primaryCategoryIds?: Array<string | number> | null | undefined;
   /**
@@ -4367,8 +4077,8 @@ export type SellerScheduledListingSearchFilterInput = {
    *
    * When multiple SKU values are provided, they are combined using a logical `OR` operation. For example, filtering seller listings using `skus ["SKU-1", "SKU-2"]` returns listings that exactly match SKU-1 **OR** SKU-2.
    *
-   * **Notes**:
-   * - SKU filter values are case-sensitive and must match an item's SKU exactly.
+   * **Notes:**
+   * - SKU filter values are case-senstive and must match an item's SKU exactly.
    * - A single SKU may match multiple listings; SKUs are not required to be unique.
    * - This filter returns all listings where the SKU exactly matches any value in the array.
    * - The maximum number of returned listings is 200. If more than 200 listings are identified `BAD_INPUT_VALUE` is returned.
@@ -4395,11 +4105,11 @@ export type SellerScheduledListingSearchInput = {
    *
    * To retrieve more than 50,000 records, apply additional filters to narrow the search or use date range filters to segment the queries.
    *
-   * **Default Values**:
+   * **Default Values:**
    * - maxPageSize: 5
    * - pageIndex: 0 (zero-indexed)
    *
-   * **Constraints**:
+   * **Constraints:**
    * - maxPageSize <= 200
    * - (maxPageSize * (pageIndex + 1)) <= 50,000
    *
@@ -4410,69 +4120,59 @@ export type SellerScheduledListingSearchInput = {
   sort?: SellerListingSortField | null | undefined;
 };
 
-/** This enumeration type contains a list of enum values that cover large geographical regions as well as specific regions within a country. Some of these values can be used as both ship-to or excluded shipping locations in an eBay listing, and some can only be used for one or the other. */
+/** This enumeration type contains a list of enum values that cover large geographical regions as well as specific regions within a country. Some of these values can be used as both ship-to or excluded shipping locations in an eBay listing, and some can only be used for one or the other.  */
 export type SellerShippingRegionCode =
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to the Adelaide Metro area.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to the Adelaide Metro area.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'ADELAIDE_METRO'
   /**
-   * This enumeration value is used to indicate that a US-based seller will not ship to the states of Alaska or Hawaii.
-   *
+   *    This enumeration value is used to indicate that a US-based seller will not ship to the states of Alaska or Hawaii.
    * **Note**: This value can only be used as an excluded shipping location in an eBay US listing.
    */
   | 'ALASKA_HAWAII'
   /**
-   * This enumeration value is used to indicate that a seller will or will not ship to North America and South America.
-   *
+   *    This enumeration value is used to indicate that a seller will or will not ship to North America and South America.
    * **Note**: This enumeration value does not include Central America, which is grouped together with the Caribbean.
    */
   | 'AMERICAS'
   /**
-   * This enumeration value is used to indicate that a US-based seller will not ship to Army Post Office (APO) or a Fleet Post Office (FPO).
-   *
+   *    This enumeration value is used to indicate that a US-based seller will not ship to Army Post Office (APO) or a Fleet Post Office (FPO).
    * **Note**: This value can only be used as an excluded shipping location in an eBay US listing.
    */
   | 'APO_FPO'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to the Brisbane Metro area.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to the Brisbane Metro area.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'BRISBANE_METRO'
   /** This enumeration value is used to indicate that a seller will or will not ship to countries in Central America and in the Caribbean. */
   | 'CENTRAL_AMERICA_AND_CARIBBEAN'
   /**
-   * This enumeration value is used to indicate that a UK-based seller will not ship to the Channel Islands.
-   *
+   *    This enumeration value is used to indicate that a UK-based seller will not ship to the Channel Islands.
    * **Note**: This value can only be used as an excluded shipping location in an eBay UK listing.
    */
   | 'CHANNEL_ISLANDS'
   /** This enumeration value is used to indicate that a seller will or will not ship to European countries that belong to the European Union. */
   | 'EUROPEAN_UNION'
   /**
-   * This enumeration value is used to indicate that a Hong Kong-based seller will or will not ship to the Greater China area, which includes mainland China, Taiwan, Hong Kong, and Macau.
-   *
+   *    This enumeration value is used to indicate that a Hong Kong-based seller will or will not ship to the Greater China area, which includes mainland China, Taiwan, Hong Kong, and Macau.
    * **Note**: This value can only be used in an eBay Hong Kong listing.
    */
   | 'GREATER_CHINA'
   /**
-   * This enumeration value is used to indicate that a Germany-based seller will not ship to the German island of Hiddensee.
-   *
+   *    This enumeration value is used to indicate that a Germany-based seller will not ship to the German island of Hiddensee.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Germany listing.
    */
   | 'HIDDENSEE'
   /**
-   * This enumeration value is used to indicate that a UK-based seller will not ship to the Isle of Wight.
-   *
+   *    This enumeration value is used to indicate that a UK-based seller will not ship to the Isle of Wight.
    * **Note**: This value can only be used as an excluded shipping location in an eBay UK listing.
    */
   | 'ISLE_OF_WIGHT'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to the Melbourne Metro area.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to the Melbourne Metro area.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'MELBOURNE_METRO'
@@ -4481,184 +4181,156 @@ export type SellerShippingRegionCode =
   /** This enumeration value is used if the seller does not ship the item. This value is applicable for listings that only support local pickup or for an item where the buyer is responsible for arranging shipping. */
   | 'NONE'
   /**
-   * This enumeration value is used to indicate that a Germany-based seller will not ship to the North Frisian Islands.
-   *
+   *    This enumeration value is used to indicate that a Germany-based seller will not ship to the North Frisian Islands.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Germany listing.
    */
   | 'NORDFRIESISCHE_INSELN'
   /**
-   * This enumeration value is used to indicate that a UK-based seller will not ship to Northern Ireland.
-   *
+   *    This enumeration value is used to indicate that a UK-based seller will not ship to Northern Ireland.
    * **Note**: This value can only be used as an excluded shipping location in an eBay UK listing.
    */
   | 'NORTHERN_IRELAND'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to the Northern Territory region.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to the Northern Territory region.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'NORTHERN_TERRITORY'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to the New South Wales (NSW) region.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to the New South Wales (NSW) region.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'NSW_REGIONAL'
   /** This enumeration value is used to indicate that a seller will or will not ship to countries/islands located in Oceania, which includes New Zealand, Micronesia, Fiji, Papua New Guinea, Solomon Islands, Marshall Islands, Nauru, Wallis and Futuna, Western Samoa, Tonga, Tuvalu, Vanuatu, Kiribati, New Caledonia, Palau, American Samoa, Niue, French Polynesia, Cook Islands, Guam, and Australia. */
   | 'OCEANIA'
   /**
-   * This enumeration value is used to indicate that a Germany-based seller will not ship to the East Frisian Islands.
-   *
+   *    This enumeration value is used to indicate that a Germany-based seller will not ship to the East Frisian Islands.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Germany listing.
    */
   | 'OSTFRIESISCHE_INSELN'
   /**
-   * This enumeration value is used to indicate that a Germany-based seller will not ship to a Packstation, which is an automated DHL parcel locker system.
-   *
+   *    This enumeration value is used to indicate that a Germany-based seller will not ship to a Packstation, which is an automated DHL parcel locker system.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Germany listing.
    */
   | 'PACK_STATION'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to the Perth Metro area.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to the Perth Metro area.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'PERTH_METRO'
   /**
-   * This enumeration value is used to indicate that a seller will not ship to a Post Office (PO) Box.
-   *
+   *    This enumeration value is used to indicate that a seller will not ship to a Post Office (PO) Box.
    * **Note**: This value can only be used as an excluded shipping location in a listing across all eBay marketplaces.
    */
   | 'PO_BOX'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to Far North Queensland (QLD).
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to Far North Queensland (QLD).
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'QLD_FAR_NORTH'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to regions of Queensland (QLD) beside Far North Queensland and South East Queensland.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to regions of Queensland (QLD) beside Far North Queensland and South East Queensland.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'QLD_REGIONAL'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to South East Queensland (QLD).
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to South East Queensland (QLD).
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'QLD_SOUTH_EAST'
   /**
-   * This enumeration value is used to indicate that a Hong Kong-based seller will or will not ship to Asian countries outside of the Greater China area, which includes mainland China, Taiwan, Hong Kong, and Macau.
-   *
+   *    This enumeration value is used to indicate that a Hong Kong-based seller will or will not ship to Asian countries outside of the Greater China area, which includes mainland China, Taiwan, Hong Kong, and Macau.
    * **Note**: This value can only be used in an eBay Hong Kong listing.
    */
   | 'REST_OF_ASIA'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to Regional South Australia (SA).
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to Regional South Australia (SA).
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'SA_REGIONAL'
   /**
-   * This enumeration value is used to indicate that a UK-based seller will not ship to the Scilly Isles (also known as Isles of Scilly).
-   *
+   *    This enumeration value is used to indicate that a UK-based seller will not ship to the Scilly Isles (also known as Isles of Scilly).
    * **Note**: This value can only be used as an excluded shipping location in an eBay UK listing.
    */
   | 'SCILLY_ISLES'
   /**
-   * This enumeration value is used to indicate that a UK-based seller will not ship to the Scottish Highlands.
-   *
+   *    This enumeration value is used to indicate that a UK-based seller will not ship to the Scottish Highlands.
    * **Note**: This value can only be used as an excluded shipping location in an eBay UK listing.
    */
   | 'SCOTTISH_HIGHLANDS'
   /**
-   * This enumeration value is used to indicate that a UK-based seller will not ship to the Scottish Islands.
-   *
+   *    This enumeration value is used to indicate that a UK-based seller will not ship to the Scottish Islands.
    * **Note**: This value can only be used as an excluded shipping location in an eBay UK listing.
    */
   | 'SCOTTISH_ISLANDS'
   /**
-   * This enumeration value is used to indicate that a seller will or will not ship to Southeast Asia, which includes Cambodia, Indonesia, Vietnam, Hong Kong, Philippines, Malaysia, Taiwan, Laos, Thailand, Singapore, Macau, and Brunei Darussalam.
-   *
+   *    This enumeration value is used to indicate that a seller will or will not ship to Southeast Asia, which includes Cambodia, Indonesia, Vietnam, Hong Kong, Philippines, Malaysia, Taiwan, Laos, Thailand, Singapore, Macau, and Brunei Darussalam.
    * **Note**: This value should not be used by a Hong Kong-based seller. Instead, they should use GREATER_CHINA (which includes mainland China, Taiwan, Hong Kong, and Macau) and REST_OF_ASIA to include or exclude other Asian countries.
    */
   | 'SOUTHEAST_ASIA'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to the Sydney Metro area.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to the Sydney Metro area.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'SYDNEY_METRO'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to the island state of Tasmania .
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to the island state of Tasmania .
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'TASMANIA'
   /**
-   * This enumeration value is used to indicate that a US-based seller will not ship to any of the following US protectorates: Puerto Rico, Guam, American Samoa, Northern Mariana Islands, and U.S. Virgin Islands.
-   *
+   *    This enumeration value is used to indicate that a US-based seller will not ship to any of the following US protectorates: Puerto Rico, Guam, American Samoa, Northern Mariana Islands, and U.S. Virgin Islands.
    * **Note**: This value can only be used as an excluded shipping location in an eBay US listing.
    */
   | 'US_PROTECTORATES'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to Regional Victoria, which are areas of the Australian state of Victoria outside the greater Melbourne metropolitan area.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to Regional Victoria, which are areas of the Australian state of Victoria outside the greater Melbourne metropolitan area.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'VIC_REGIONAL'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to Regional Western Australia (WA), which are areas outside the greater Perth metropolitan area.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to Regional Western Australia (WA), which are areas outside the greater Perth metropolitan area.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'WA_REGIONAL'
   /**
-   * This enumeration value is used to indicate that a Australia-based seller will not ship to Remote Western Australia (WA), which are isolated areas far from major cities, especially in the north and northeast.
-   *
+   *    This enumeration value is used to indicate that a Australia-based seller will not ship to Remote Western Australia (WA), which are isolated areas far from major cities, especially in the north and northeast.
    * **Note**: This value can only be used as an excluded shipping location in an eBay Australia listing.
    */
   | 'WA_REMOTE'
   /**
-   * This enumeration value is used as a shipping location, and covers all continents, large geographical regions, countries, and special domestic locations.
-   *
+   *    This enumeration value is used as a shipping location, and covers all continents, large geographical regions, countries, and special domestic locations.
    * **Note**: It is generally accompanied by numerous excluded shipping locations unless a seller truly ships everywhere.
    */
   | 'WORLDWIDE';
 
 /** This enumerated type provides values for the sort order used in pagination. */
 export type SortOrder =
-  /** This enum value is used to sort results of a query response in sscending order. */
+  /** Ascending order (oldest to newest). */
   | 'ASC'
-  /** This enum value is used to sort results of a query response in descending order. */
+  /** Descending (newest to oldest). */
   | 'DESC';
 
 /** This is the base type for the **startListingPreviewsCreation** mutation. It contains an array of **externalProducts** that need to be converted into eBay listing previews. */
 export type StartListingPreviewsCreationInput = {
-  /** This array is used to provide details of external products. Product details include title, images, product identifiers, product aspects, category name, and SKU value. In order to successfully identify an external product, send a title or an image, and include other fields such as product id (UPC, ISBN, or EAN). A SKU is optional, but it is highly recommended as it acts as a key to track/identify different external products. */
+  /** This array is used to provide details of external products. Product details include title, images, product identifiers, product aspects, category name, and SKU value. In order to successfully identify an external product, send a title or an image, and include other fields such as product id (UPC, ISBN, or EAN). A SKU is optional, but it is highly recommended as it acts as a key to track/identify different external products.  */
   externalProducts?: Array<ExternalProductDetailsInput> | null | undefined;
 };
 
-/** This type is used to update the price and/or quantity for one to four items in fixed price listings. For each item identified in the array, either the price, the quantity, or both fields must be included. These items can all be separate SKUs in the same multiple-SKU listing, items in four different listings, or a combination of the two. */
+/** This type is used to update the price and/or quantity for one to four items in fixed price listings. For each item identified in the array, either the price, the quantity, or both fields must be included. These items can all be separate SKUs in the same multiple-SKU listing, items in four different listings, or a combination of the two.  */
 export type UpdateInventoryInput = {
   /**
-   * The new available quantity for the item in the fixed-price listing. If the available quantity for the item is not changing, this field does not need to be included.
-   *
+   *    The new available quantity for the item in the fixed-price listing. If the available quantity for the item is not changing, this field does not need to be included.
    * **Note**: If you are not changing the available quantity, you can include this field with no value, but providing a null value will result in an execution error.
    */
   availableQuantity?: number | null | undefined;
   /**
-   * The new 'Buy it Now' price for the item in the fixed-price listing. If the price for the item is not changing, this field does not need to be included.
-   *
-   * **Notes**:
-   * - Up to two digits can be included to the right of the decimal point to indicate the new price, and the price will be in the currency of the listing marketplace.
-   * - If you are not changing the price, you can include this field with no value, but providing a null value will result in an execution error.
+   *    The new 'Buy it Now' price for the item in the fixed-price listing. If the price for the item is not changing, this field does not need to be included.
+   * **Note**: Up to two digits can be included to the right of the decimal point to indicate the new price, and the price will be in the currency of the listing marketplace.
+   * **Note**: If you are not changing the price, you can include this field with no value, but providing a null value will result in an execution error.
    */
   fixedPrice?: unknown;
   /**
-   * This object is used to identify a specific item to update. An item within a single-SKU listing can be identified with a **listingId** or a **sku** value (if a sku value is defined in the listing). A **sku** value must be used for an item within a multiple-SKU listing.
-   *
+   *    This container is used to identify a specific item to update. An item within a single-SKU listing can be identified with a **listingId** or a **sku** value (if a sku value is defined in the listing). A **sku** value must be used for an item within a multiple-SKU listing.
    * **Note**: Either the **listingId** or **sku** value is used to identify but don't use both.
    */
   listingItemIdentifier: ListingItemIdentifierInput;
@@ -4668,15 +4340,12 @@ export type UpdateInventoryInput = {
 export type UpdateListingAuctionPriceInput = {
   /**
    * This field is used to add or modify the lowest price at which the seller is willing to sell an item in an auction listing. A small fee is charged to use this feature. If the **reservePrice** field value is not met or surpassed during bidding, the auction will end without a winning bidder. This price must be higher than the **startingBidPrice**. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format.
-   *
-   * **Notes**:
-   * - A Reserve Price can only be lowered in value and not increased, and if there are qualifying bids on the listing or the end time is less than 12 hours away, it can not be changed at all. See the [Setting a reserve price](https://www.ebay.com/help/selling/listings/selling-auctions/reserve-prices?id=4143) help topic for more information on how Reserve Prices work.
-   * - If there are no bids in the listing and the end time is more than 12 hours away, you can remove the Reserve Price be including this field and setting its value to `0.0`.
+   * **Note**: A Reserve Price can only be lowered in value and not increased, and if there are qualifying bids on the listing or the end time is less than 12 hours away, it can not be changed at all. See the [Setting a reserve price](https://www.ebay.com/help/selling/listings/selling-auctions/reserve-prices?id=4143) help topic for more information on how Reserve Prices work.
+   * **Note**: If there are no bids in the listing and the end time is more than 12 hours away, you can remove the Reserve Price be including this field and setting its value to '0.0'.
    */
   reservePrice?: unknown;
   /**
    * This field is used to change the starting bid price for an auction listing. The first bid must meet or exceed this value or it will be rejected. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format.
-   *
    * **Note**: The starting bid price cannot be changed once a listing has at least one qualifying bid.
    */
   startingBidPrice?: unknown;
@@ -4685,23 +4354,19 @@ export type UpdateListingAuctionPriceInput = {
 /** This type is used to make changes to **Best Offer** settings, including enabling or disabling the Best Offer feature, or to add, modify, or remove the auto-accept and auto-reject thresholds. */
 export type UpdateListingBestOfferTermsInput = {
   /**
-   * Include this field to set, modify, or remove the auto-accept threshold price. Best Offers will be automatically accepted by the seller if they meet or exceed the price. For this field to have an effect, the listing category must support the Best Offer auto-accept feature and the corresponding **bestOfferEnabled** field must be included and set to `true`.
-   *
+   * Include this field to set, modify, or remove the auto-accept threshold price. Best Offers will be automatically accepted by the seller if they meet or exceed the price. For this field to have an effect, the listing category must support the Best Offer auto-accept feature and the corresponding **bestOfferEnabled** field must be included and set to 'true'.
    * **Note**: To remove the auto-accept threshold price if one is set up for the listing, included this field and use an empty or null value.
    */
   autoAcceptThreshold?: unknown;
   /**
-   * Include this field to set, modify, or remove the auto-decline threshold price. Best Offers will be automatically declined by the seller if the price is at or below this value. For this field to have an effect, the listing category must support the Best Offer auto-decline feature and the corresponding **bestOfferEnabled** field must be included and set to `true`.
-   *
+   * Include this field to set, modify, or remove the auto-decline threshold price. Best Offers will be automatically declined by the seller if the price is at or below this value. For this field to have an effect, the listing category must support the Best Offer auto-decline feature and the corresponding **bestOfferEnabled** field must be included and set to 'true'.
    * **Note**: To remove the auto-decline threshold price if one is set up for the listing, included this field and use an empty or null value.
    */
   autoDeclineThreshold?: unknown;
   /**
-   * This boolean field is used to enable or disable the Best Offer feature for a fixed-price or auction listing. If set to `true`, the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to `false` the Best Offer feature is disabled.
-   *
-   * **Notes**
-   * - For auction listings, the Buy It Now and Best Offer features cannot be used simultaneously.
-   * - If Best Offer is enabled for an auction listing, it is automatically disabled as soon as the listing receives a qualifying bid, and any pending offers or counteroffers are invalidated.
+   * This boolean field is used to enable or disable the Best Offer feature for a fixed-price or auction listing. If set to 'true', the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to 'false' the Best Offer feature is disabled.
+   * **Note** For auction listings, the Buy It Now and Best Offer features cannot be used simultaneously.
+   * **Note** If Best Offer is enabled for an auction listing, it is automatically disabled as soon as the listing receives a qualifying bid, and any pending offers or counteroffers are invalidated.
    */
   bestOfferEnabled?: boolean | null | undefined;
 };
@@ -4710,30 +4375,29 @@ export type UpdateListingBestOfferTermsInput = {
 export type UpdateListingBusinessEntityAddressInput = {
   /**
    * This field adds or modifies the first line of the entity's street address.
-   *
-   * **Maximum length**: 180 characters.
+   * **Max length**: 180 characters.
    */
   addressLine1?: string | null | undefined;
   /**
    * This field adds or modifies the second line of the entity's street address. This field is not always used, but can be used for secondary address information such as 'Suite Number' or 'Apt Number'.
-   *
-   * **Maximum length**: 180 characters.
+   * **Max length**: 180 characters.
    */
   addressLine2?: string | null | undefined;
   /**
    * This field adds or modifies the city of the entity's street address.
-   *
-   * **Maximum length**: 64 characters.
+   * **Max length**: 64 characters.
    */
   city?: string | null | undefined;
   /** This field adds or modifies the two letter ISO 3166-1 standard abbreviation of the country of the entity's address. */
   country?: CountryAlpha2Code | null | undefined;
-  /** This field adds or modifies the postal code of the entity's street address. */
+  /**
+   * This field adds or modifies the postal code of the entity's street address.
+   * **Max length**: 9 characters.
+   */
   postalCode?: string | null | undefined;
   /**
    * This field adds or modifies the state or province of the entity's street address.
-   *
-   * **Maximum length**: 64 characters
+   * **Max length**: 64 characters.
    */
   stateOrProvince?: string | null | undefined;
 };
@@ -4742,29 +4406,26 @@ export type UpdateListingBusinessEntityAddressInput = {
 export type UpdateListingBusinessEntityContactInput = {
   /**
    * This field is used to specify the entity's URL for their online Contact Us/Support page.
-   *
-   * **Maximum length**: 250 characters
+   * **Max length**: 250 characters.
    */
   contactUrl?: unknown;
   /**
    * This field is used to add or modify the entity's email address.
-   *
-   * **Maximum length**: 180 characters
+   * **Max length**: 180 characters.
    */
   email?: string | null | undefined;
   /**
    * This field is used to add or modify the entity's phone number.
-   *
-   * **Maximum length**: 64 characters
+   * **Max length**: 64 characters.
    */
   phone?: string | null | undefined;
 };
 
 /** This type is used to disable or enable a seller's account-level buyer restrictions and/or set or modify a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
 export type UpdateListingBuyerRestrictionsInput = {
-  /** This field can be included and set to `true` if the seller wishes to disable all buyer restrictions (that are set in the seller's account) for the listing, or set to `false` if the seller wishes to have all account-level buyer restrictions to apply to the listing. */
+  /** This field can be included and set to 'true' if the seller wishes to disable all buyer restrictions (that are set in the seller's account) for the listing, or set to 'false' if the seller wishes to have all account-level buyer restrictions to apply to the listing. */
   disableBuyerRestrictions?: boolean | null | undefined;
-  /** This field is used to set or modify the maximum quantity of items that a single buyer may purchase during the duration of a fixed price listing (single or multiple-variation). The buyer is blocked from the purchase if that buyer is attempting to purchase a quantity of items that will exceed this value. Previous purchases made by the buyer are taken into account. For example, if **quantityLimitPerBuyer** is set to `5` for a listing, and *Buyer1* purchases a quantity of three in a previous sale, *Buyer1* is only allowed to purchase an additional quantity of two in subsequent orders on the same listing. */
+  /** This field is used to set or modify the maximum quantity of items that a single buyer may purchase during the duration of a fixed price listing (single or multiple-variation). The buyer is blocked from the purchase if that buyer is attempting to purchase a quantity of items that will exceed this value. Previous purchases made by the buyer are taken into account. For example, if **quantityLimitPerBuyer** is set to '5' for a listing, and *Buyer1* purchases a quantity of three in a previous sale, *Buyer1* is only allowed to purchase an additional quantity of two in subsequent orders on the same listing. */
   quantityLimitPerBuyer?: number | null | undefined;
 };
 
@@ -4774,9 +4435,8 @@ export type UpdateListingCharityInput = {
   charityOrganizationId?: string | number | null | undefined;
   /**
    * This field sets the percentage of the purchase price that the seller chooses to donate to the selected non-profit organization for each sale generated by the listing. An integer value is used here with supported values ranging from 10 to 100. Within this range, only increments of 5 can be used, so 15, 20, 25, etc.
-   *
-   * **Minimum value**: 10
-   * **Maximum value**: 100
+   * **Min value**: 10
+   * **Max value**: 100
    */
   donationPercentage?: number | null | undefined;
 };
@@ -4787,7 +4447,6 @@ export type UpdateListingCountryPolicyInput = {
   country: CountryAlpha2Code;
   /**
    * This array is used to set or modify one or more country-specific product compliance policy ID values or one takeback policy ID value that will apply to the corresponding country. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used to retrieve all policies defined for a seller's account.
-   *
    * **Note**: All country-specific product policies that the seller would like to apply to the corresponding country in the listing must be included in this array, and not just the new policies being added. There can only be one takeback policy per country, so there will only be just one takeback policy ID in this array.
    */
   policyIds: Array<string | number>;
@@ -4796,29 +4455,28 @@ export type UpdateListingCountryPolicyInput = {
 /** This type is used to add or modify global or country-specific product compliance and/or takeback policies for a listing. */
 export type UpdateListingCustomPoliciesInput = {
   /**
-   * This array is used to add or modify the global product compliance policies (up to 6) that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. The product compliance policies set with this array will apply to all countries where the seller operates. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies should be set with the **regionalProductCompliancePolicies** object instead.
-   *
+   * This array is used to add or modify the global product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. The product compliance policies set with this array will apply to all countries where the seller operates. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies should be set with the **regionalProductCompliancePolicies** container instead.
    * **Note**: All global product compliance policies that the seller would like to apply to the listing must be included in this array, and not just the new policies being added.
+   * **Max number of product compliance policies allowed per listing**: 6.
+   * **Max length of each product compliance policy ID**: 15 characters.
    */
   productCompliancePolicyIds?: Array<string | number> | null | undefined;
   /**
-   * This object is used add or modify the country-specific product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies may be needed where countries might have special legal/regulatory requirements. For example, if you sell batteries in a country requiring disclosures that apply only to that country, a country-specific product compliance policy could contain this information. If country-specific policies are not needed, use the **productCompliancePolicyIds** array instead.
-   *
+   * This container is used add or modify the country-specific product compliance policies that will be used for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all product compliance policies defined for a seller's account. Product compliance policies provide buyers with important information and disclosures about products. Country-specific policies may be needed where countries might have special legal/regulatory requirements. For example, if you sell batteries in a country requiring disclosures that apply only to that country, a country-specific product compliance policy could contain this information. If country-specific policies are not needed, use the **productCompliancePolicyIds** array instead.
    * **Maximum number of product compliance policies allowed per marketplace**: 6 (with supported countries being GB, DE, FR, IT, and ES).
    * **Maximum number of product compliance policies allowed per listing**: 30 (6 per country).
    */
   regionalProductCompliancePolicies?: UpdateListingRegionalProductCompliancePoliciesInput | null | undefined;
   /**
-   * This object is used to add or modify one or more country-specific takeback policies that will be used for a listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The law in some countries may require sellers to take back a used product when the buyer buys a new product but wishes to dispose of it. Each country may only have one specific takeback policy. If a country-specific takeback policy is not needed, one global takeback policy is set with the **takebackPolicyId** field.
-   *
+   * This container is used to add or modify one or more country-specific takeback policies that will be used for a listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The law in some countries may require sellers to take back a used product when the buyer buys a new product but wishes to dispose of it. Each country may only have one specific takeback policy. If a country-specific takeback policy is not needed, one global takeback policy is set with the **takebackPolicyId** field.
    * **Maximum number of take back policies allowed per marketplace**: 1 (with supported countries being GB, DE, FR, IT, and ES).
    * **Maximum number of take back policies allowed per listing**: 5 (1 per country).
    */
   regionalTakebackPolicies?: UpdateListingRegionalTakebackPoliciesInput | null | undefined;
   /**
-   * This field is used to add, change, or remove the global takeback policy to use for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The takeback policy set with this field will apply to all countries where the seller operates. Country-specific policies should be set with **regionalTakebackPolicies** object instead.
-   *
+   * This field is used to add, change, or remove the global takeback policy to use for the listing. The [getCustomPolicies](https://developer.ebay.com/api-docs/sell/account/resources/custom_policy/methods/getCustomPolicies) method can be used with the **policyTypes** query parameter to retrieve all takeback policies defined for a seller's account. The takeback policy set with this field will apply to all countries where the seller operates. Country-specific policies should be set with **regionalTakebackPolicies** container instead.
    * **Note**: To remove a global takeback policy, include this field and set its value as empty or null.
+   * **Max length of takeback policy ID**: 15 characters.
    */
   takebackPolicyId?: string | number | null | undefined;
 };
@@ -4827,23 +4485,19 @@ export type UpdateListingCustomPoliciesInput = {
 export type UpdateListingEnergyEfficiencyLabelInput = {
   /**
    * This field is used to add or modify a brief text-based summary of the information included on the Energy Efficiency Label for a product. The description should be concise and informative, providing key details about the energy efficiency of the product. If this field is provided, the **imageUrl** must also be provided.
-   *
    * **Note**: If this field is included, the text in this field will overwrite the text in the current image description if it exists for the listing.
-   *
-   * **Maximum length**: 280 characters
+   * **Max length**: 280 characters
    */
   imageDescription?: string | null | undefined;
   /**
-   * This field is used to add or modify the URL to the Energy Efficiency Label image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
-   *
-   * **Maximum length**: 200 characters
+   * This field is used to specify the URL to the Energy Efficiency Label image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
+   * **Max length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including energy efficiency labels.
    */
   imageUrl?: unknown;
   /**
    * The URL to the Product Information Sheet image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
-   *
-   * **Maximum length**: 200 characters
+   * **Max length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including product information sheets.
    */
   productInformationSheetUrl?: unknown;
@@ -4855,25 +4509,34 @@ export type UpdateListingExtendedProducerResponsibilityInput = {
   ecoParticipationFee: unknown;
 };
 
-/** This type is used to modify details on how the item will be delivered to the buyer. The data in this object includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
+/** This type is used to modify details on how the item will be delivered to the buyer. The data in this container includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
 export type UpdateListingFulfillmentTermsInput = {
   /** This field should be included if the seller wishes to enable or disable digital delivery of an item. A digital delivery item is an item that can be downloaded via a link or delivered to the buyer via email. The  [getListingTypePolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getListingTypePolicies) method can be used to see if a leaf category supports digital delivery. */
   digitalDeliverySupported?: boolean | null | undefined;
   /** This field can be included if the seller wishes to enable or disable eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature. */
   globalShippingSupported?: boolean | null | undefined;
-  /** This object is used to add or modify information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. Package weight is required when calculated shipping is used, and shipping services generally have dimension and weight restrictions. */
+  /** This container is used to add or modify information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. Package weight is required when calculated shipping is used, and shipping services generally have dimension and weight restrictions. */
   packageSpecifications?: UpdateListingShippingPackageSpecificationsInput | null | undefined;
-  /** This object is used to modify information about where the item can be shipped, the shipping cost type, the shipping services offered, the handling time, applicable shipping discounts, and more. */
+  /** This container is used to modify information about where the item can be shipped, the shipping cost type, the shipping services offered, the handling time, applicable shipping discounts, and more. */
   shippingTerms?: UpdateListingShippingTermsInput | null | undefined;
 };
 
-/** This type is used to provide a Global Trade Item Number (GTIN) for the item. GTIN is a globally unique identifier for trade items used by companies to identify products. GTINs include UPCs, EANs, and ISBNs. Optionally, eBay will search for a catalog product against a provided GTIN if the **includeEbayProductDetails** field is included and set to `true`. If a matching eBay catalog product is found, the listing will automatically be updated with product details of that catalog product, including product title, product description, product aspects, and stock photo(s). */
+/** This type is used to provide a Global Trade Item Number (GTIN) for the item. GTIN is a globally unique identifier for trade items used by companies to identify products. GTINs include UPCs, EANs, and ISBNs. Optionally, eBay will search for a catalog product against a provided GTIN if the **includeEbayProductDetails** field is included and set to 'true'. If a matching eBay catalog product is found, the listing will automatically be updated with product details of that catalog product, including product title, product description, product aspects, and stock photo(s). */
 export type UpdateListingGlobalProductIdentifiersInput = {
-  /** This field is used to supply a European Article Number (EAN) for a product. It is a 13-digit barcode standard used internationally for retail product identification. Also known as International Article Number. Some leaf categories may require an EAN, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this EAN, include the **includeEbayProductDetails** field and set its value to true. */
+  /**
+   * This field is used to supply a European Article Number (EAN) for a product. It is a 13-digit barcode standard used internationally for retail product identification. Also known as International Article Number. Some leaf categories may require an EAN, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this EAN, include the **includeEbayProductDetails** field and set its value to true.
+   * **Max length**: 13 characters.
+   */
   ean?: string | number | null | undefined;
-  /** This field is used to supply an International Standard Book Number (ISBN) for a product. It is a unique identifier for books and book-like products. Can be 10 digits (older format) or 13 digits (current format). Some leaf categories may require an ISBN, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this ISBN, include the **includeEbayProductDetails** field and set its value to true. */
+  /**
+   * This field is used to supply an International Standard Book Number (ISBN) for a product. It is a unique identifier for books and book-like products. Can be 10 digits (older format) or 13 digits (current format). Some leaf categories may require an ISBN, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this ISBN, include the **includeEbayProductDetails** field and set its value to true.
+   * **Max length**: 13 characters.
+   */
   isbn?: string | number | null | undefined;
-  /** This field is used to supply a Universal Product Code (UPC) for a product. It is a 12-digit barcode standard used primarily in North America for retail product identification. Some leaf categories may require a UPC, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this UPC, include the **includeEbayProductDetails** field and set its value to `true`. */
+  /**
+   * This field is used to supply a Universal Product Code (UPC) for a product. It is a 12-digit barcode standard used primarily in North America for retail product identification. Some leaf categories may require a UPC, and you can use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see if a leaf category supports or requires this GTIN type. If you wish to search for an eBay catalog product based on this UPC, include the **includeEbayProductDetails** field and set its value to 'true'.
+   * **Max value**: 12 characters.
+   */
   upc?: string | number | null | undefined;
 };
 
@@ -4881,43 +4544,46 @@ export type UpdateListingGlobalProductIdentifiersInput = {
 export type UpdateListingHazardousMaterialInput = {
   /**
    * This field is used by the seller to add or modify component information for the listing. For example, component information can provide the specific material of Hazmat concern.
-   *
    * **Note**: If this field is included, the text in this field will overwrite the current additional info text if it exists for the listing.
-   *
-   * **Maximum length**: 120 characters.
+   * **Max length**: 120 characters.
    */
   additionalInformation?: string | null | undefined;
   /**
-   * This array is used to add or modify one to four pictogram codes that represent the possible hazard(s) that a product poses. The pictograms that are stated on the product's Safety Data Sheet should be used. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the codes that can be passed into this array. The pictogram(s) that the code(s) represent will be painted on the created listing.
-   *
+   * This array is used to add or modify one to four pictogram codes that represent the possible hazard(s) that a product poses. The pictograms that are stated on the product's Safety Data Sheet should be used. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the codes that can be passed into this array. The pictogram(s) that the code(s) represent will be painted on the created listing.
    * **Note**: All pictogram codes that the seller wishes to associate with the listing should be included in this array, and not just the new ones that are being added.
+   * **Max number of pictogram codes allowed**: 4 pictograms.
+   * **Max length of each pictogram code**: 15 characters.
    */
   pictogramCodes?: Array<string | number> | null | undefined;
-  /** This field is used to add or modify the hazardous material signal word for the product. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the strings that can be passed into this array. */
+  /**
+   * This field is used to add or modify the hazardous material signal word for the product. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the strings that can be passed into this array.
+   * **Max length**: 15 characters.
+   */
   signalWordCode?: string | number | null | undefined;
   /**
-   * This array is used to add or modify one to eight hazardous statement codes that are applicable to the product. These codes map to actual hazardous statement text. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the statement codes that can be passed into this array. The hazardous statements that the code(s) represent will be painted on the created listing.
-   *
+   * This array is used to add or modify one to eight hazardous statement codes that are applicable to the product. These codes map to actual hazardous statement text. Use the [getHazardousMaterialsLabels](https://developer.ebay.com/api-docs/sell/metadata-test/resources/marketplace/methods/getHazardousMaterialsLabels) method to retrieve the statement codes that can be passed into this array. The hazardous statements that the code(s) represent will be painted on the created listing.
    * **Note**: All statement codes that the seller wishes to associate with the listing should be included in this array, and not just the new ones that are being added.
+   * **Max number of statement codes allowed**: 8 statements.
+   * **Max length of each statement code**: 15 characters.
    */
   statementCodes?: Array<string | number> | null | undefined;
 };
 
-/** The base request type for the **updateListing** mutation. This type is used to add or modify listing details for an active or scheduled eBay listing. The details that can be modified include listing terms and price and quantity information for each item available for sale in the listing. For multiple-SKU listings, the **listingVariations** object will be used to add or modify variation information for a multiple-SKU listing. */
+/** The base request type for the **updateListing** mutation. This type is used to add or modify listing details for an active or scheduled eBay listing. The details that can be modified include listing terms and price and quantity information for each item available for sale in the listing. For multiple-SKU listings, the **listingVariations** container will be used to add or modify variation information for a multiple-SKU listing. */
 export type UpdateListingInput = {
-  /** This object is used to identify the listing to be updated. The listing can either be identified with the **listingId** or the SKU value if defined in the listing. */
+  /** This container is used to identify the listing to be updated. The listing can either be identified with the **listingId** or the SKU value if defined in the listing. */
   listingIdentifier: ListingIdentifierInput;
   /** Use this array in an **updateListing** mutation if you need to update one or more purchasable items. A single-SKU listing will only have one item object, while a multiple-SKU listing will have numerous item objects. Each item object will have price, quantity, and global product identifiers if applicable. Item objects within multiple-SKU listings will show unique traits that differentiate them from the rest of the variations within the listing. */
   listingItems?: UpdateListingItemsInput | null | undefined;
-  /** This object is used to add or modify any listing terms details for the active or scheduled listing, including payment terms, return policy, fulfillment terms, and more. */
+  /** This container is used to add or modify any listing terms details for the active or scheduled listing, including payment terms, return policy, fulfillment terms, and more. */
   listingTerms?: UpdateListingTermsInput | null | undefined;
-  /** This object is used to add or modify variation details for an active or scheduled multiple-SKU listing. This object includes details on the available product variations within the listing, and which traits are different for each of these variations. Products in a multiple-SKU listing tend to vary by one or more traits such as color and size, and interested buyers need to select which variation they want to purchase. For example, the `Blue, Large` t-shirt. */
+  /** This container is used to add or modify variation details for an active or scheduled multiple-SKU listing. This container includes details on the available product variations within the listing, and which traits are different for each of these variations. Products in a multiple-SKU listing tend to vary by one or more traits such as color and size, and interested buyers need to select which variation they want to purchase. For example, the 'Blue, Large' t-shirt. */
   listingVariations?: UpdateListingVariationsInput | null | undefined;
   /** This field is used to identify the eBay marketplace where the listing exists. Generally, a listing will remain on the same eBay marketplace. See [`ListingMarketplace`] for list of supported enumeration values. It determines the regional settings, currency, and other marketplace-specific configurations. */
   marketplace: ListingMarketplace;
-  /** This object allows a user to run a **updateListing** mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not update a listing. */
+  /** This container allows a user to run a **updateListing** mutation in validation mode, which means that the listing object will be validated, but a successful mutation will not update a listing.  */
   options?: ListingOptionsInput | null | undefined;
-  /** This object is used to add or modify product data for an active or scheduled listing. Product data under this object includes title, description, product aspects, item condition, images, and more. */
+  /** This container is used to add or modify product data for an active or scheduled listing. Product data under this container includes title, description, product aspects, item condition, images, and more. */
   product?: UpdateListingProductInput | null | undefined;
 };
 
@@ -4925,7 +4591,6 @@ export type UpdateListingInput = {
 export type UpdateListingItemAvailabilityInput = {
   /**
    * This field updates the quantity available for an item. For auction listings, this value must always be 1. For a multiple-SKU listing, each item variation can have its own quantity value, allowing sellers to manage inventory for each variation independently.
-   *
    * **Note**: For a multiple-SKU listing, the quantity for an item variation can be set to 0 if the SKU is temporarily out of stock, but a seller wishes to retain the variation and restock inventory for that SKU at a later time.
    */
   quantityAvailable: number;
@@ -4935,13 +4600,11 @@ export type UpdateListingItemAvailabilityInput = {
 export type UpdateListingItemCompatibilitiesInput = {
   /**
    * This array is used to add or update the list of compatible vehicles or assemblies through a set of name-value pairs such as *Year*, *Make*, and *Model*. The required/applicable names and values are specific to the primary category for the listing, and can be found using the [getCompatibilityPropertyNames](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyNames) and [getCompatibilityPropertyValues](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyValues) methods of the **Metadata API**.
-   *
    * **Max compatibilities allowed on a listing**: 3000
    */
   itemCompatibilities?: Array<UpdateListingItemCompatibilityInput> | null | undefined;
   /**
    * This field indicates if the entire compatibility list is to be deleted. If `true`, all existing compatibilities will be removed from the listing's compatibility list. If `false` or omitted, the compatibilities specified in the `itemCompatibilities` will be added or updated in the listing's compatibility list.
-   *
    * **Default value**: false
    */
   replaceAll?: boolean | null | undefined;
@@ -4951,9 +4614,7 @@ export type UpdateListingItemCompatibilitiesInput = {
 export type UpdateListingItemCompatibilityInput = {
   /**
    * This array is used to add or modify the list of compatible vehicles or assemblies that are compatible with a Parts and Accessory item. The required/applicable names and values are specific to the primary category for the listing, and can be found using the [getCompatibilityPropertyNames](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyNames) and [getCompatibilityPropertyValues](https://developer.ebay.com/api-docs/sell/metadata/resources/compatibilities/methods/getCompatibilityPropertyValues) methods of the **Metadata API**.
-   *
    * **Note**: If any changes are being made to the compatibility list, the full set of compatibility property name-value pairs that you wish to be on the listing must be included, and not just the compatibility list data that is being added or modified.
-   *
    * **Max number of allowed fitments on the listing**: 3000.
    * **Max compatibility name length**: 65
    * **Max compatibility value length**: 65
@@ -4961,15 +4622,12 @@ export type UpdateListingItemCompatibilityInput = {
   compatibilities: Array<NameValuesPairInput>;
   /**
    * The seller can use this field to add or modify compatibility notes pertaining to the parts compatibility being specified. For example, if this compatibility information applies to a vehicle, a seller may use this field to specify the placement of the part on a vehicle or the type of vehicle a part fits.
-   *
    * **Note**: If this field is used, the text provided in the field will completely overwrite the current compatibility notes text if it exists for the listing.
-   *
-   * **Maximum length**: 500 characters.
+   * **Max length**: 500 characters.
    */
   compatibilityNotes?: string | null | undefined;
   /**
    * This field indicates if the compatibility is to be deleted. If `true`, the compatibility specified by the `compatibilities` will be removed from the listing's compatibility list. If `false` or omitted, the compatibility specified by the `compatibilities` will be added or updated in the listing's compatibility list.
-   *
    * **Default value**: false
    */
   removeCompatibilityFromListing?: boolean | null | undefined;
@@ -4979,10 +4637,8 @@ export type UpdateListingItemCompatibilityInput = {
 export type UpdateListingItemConditionDescriptorInput = {
   /**
    * This field can be used to add or modify additional information about a condition descriptor. One example is using this field to specify the **Certification Number** for a graded card.
-   *
    * **Note**: If this field is used, the text provided in the field will completely overwrite the current additional information text if it exists for the listing.
-   *
-   * **Maximum length**: 30 characters
+   * **Max length**: 30 characters.
    */
   additionalInformation?: string | null | undefined;
   /** This field is used to add or change the alphanumeric identifier of the condition descriptor that maps to the condition descriptor name. The IDs for condition descriptor names can be found by using the [getItemConditionPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getItemConditionPolicies) method of the **Metadata API**, passing in the category ID as a filter query parameter. Condition descriptor names for graded cards include **Grader** and **Grade** (both required) and **Certification Number** (optional), and condition descriptor names for ungraded cards include **Card Condition**. */
@@ -4995,15 +4651,12 @@ export type UpdateListingItemConditionDescriptorInput = {
 export type UpdateListingItemConditionInput = {
   /**
    * This field is used to add or modify additional details about a non-new item's physical state, including any defects, wear, or other characteristics that affect its condition. This field can be used for all categories except those that require the **conditionDescriptors** array.
-   *
    * **Note**: If this field is used, the text provided in the field will completely overwrite the current condition description if one exists for the listing.
-   *
-   * **Maximum length**: 1000 characters.
+   * **Max length**: 1000 characters.
    */
   conditionDescription?: string | null | undefined;
   /**
    * This array is used to add or modify item condition information (through name-value pairs) for a single graded and ungraded trading card listed in the following categories: *Non-Sport Trading Card Singles (183050)*, *CCG Individual Cards (183454)*, and *Sports Trading Card Singles (261328)*. Graded cards require the **Grader** and the **Grade** descriptors, while ungraded cards require a **Card Condition** descriptor unique to trading cards, such as 'Near mint or better'.
-   *
    * **Note**: If any changes are being made to condition descriptor data, the full set of condition descriptor name-value pairs that you wish to be on the listing must be included, and not just the condition descriptor data that is being added or modified.
    */
   conditionDescriptors?: Array<UpdateListingItemConditionDescriptorInput> | null | undefined;
@@ -5013,22 +4666,19 @@ export type UpdateListingItemConditionInput = {
 
 /** This type is used to modify a specific purchasable item within a listing, allowing you to create, update, or remove them. It includes a unique combination of identifying characteristics such as global identifiers, listing terms, availability, price, and regulatory information requirements. Every listing contains at least one item, providing a unified approach that works transparently across simple single-SKU listings and complex multiple-SKU listing. */
 export type UpdateListingItemInput = {
-  /** This object is used to modify the pricing information or available quantity, and can also be used to add or modify the eco-participation fee (if applicable) for a purchasable item. */
+  /** This container is used to modify the pricing information or available quantity, and can also be used to add or modify the eco-participation fee (if applicable) for a purchasable item. */
   itemTerms?: UpdateListingItemTermsInput | null | undefined;
-  /** For either a single-SKU or a multiple-SKU listing, this object can be used to add or modify a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will overwrite conflicting product details for the active or scheduled listing. For a multiple-SKU listing, the **traits** array will be required if the seller is adding a new variation to the listing. The **traits** array identifies the unique traits of a variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are `Color` and `Size`. For example, a `Blue, Large` shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
+  /** For either a single-SKU or a multiple-SKU listing, this container can be used to add or modify a Global Trade Item Number (GTIN) for a product or an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will overwrite conflicting product details for the active or scheduled listing. For a multiple-SKU listing, the **traits** array will be required if the seller is adding a new variation to the listing. The **traits** array identifies the unique traits of a variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are 'Color' and 'Size'. For example, a 'Blue, Large' shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
   product?: UpdateListingItemProductInput | null | undefined;
   /**
    * The field indicates whether to delete this variation. If set to true, the variation is removed from the listing. Note that this is only applicable for multiple-SKU listings; for single-SKU listings, the field value is ignored if included.
-   *
    * **Default value**: false
    */
   removeItemFromListing?: boolean | null | undefined;
   /**
    * The seller-defined Stock-Keeping Unit (SKU) that uniquely identifies a purchasable item in the listing. When updating a SKU-managed listing, the behavior of this field is conditional. For single-SKU listings, this field is ignored, as the listing is already identified by its SKU. For multiple-SKU listings, you must provide a variation's existing SKU to identify it for modification (e.g. changing its price). To add a new variation, you must assign it a new SKU, and this value must be unique for each variation in the listing.
-   *
-   * **Important**: For update operations, the presence of a SKU in the item object will cause the listing to be treated as a multiple-SKU (MSKU) listing.
-   *
-   * **Maximum length**: 50 characters
+   * **Important**: For update operations, the presence of a SKU in the item container will cause the listing to be treated as a multiple-SKU (MSKU) listing.
+   * **Max length**: 50 characters.
    */
   sku?: string | null | undefined;
 };
@@ -5039,55 +4689,52 @@ export type UpdateListingItemLocationInput = {
   country?: CountryAlpha2Code | null | undefined;
   /**
    * The field indicates the geographic location (city and state/province) where the listing is physically located. If you do not provide a value in this field, you must provide a value in the **postalCode** field and the field value will be derived from the postal code.
-   *
-   * For the `CLASSIFIED_AD` format for Motor vehicles, the value provided in the field is used as item location only if the **addressLine1** and **addressLine2** fields of the **UpdateListingSellerContactInput** are not provided. If the **addressLine1** and **addressLine2** fields of the **UpdateListingSellerContactInput** are provided, the item location field value is ignored.
-   *
-   * **Maximum length**: 200 characters
+   * For the CLASSIFIED_AD format for Motor vehicles, the value provided in the field is used as item location only if the **addressLine1** and **addressLine2** fields of the **UpdateListingSellerContactInput** are not provided. If the **addressLine1** and **addressLine2** fields of the **UpdateListingSellerContactInput** are provided, the item location field value is ignored.
+   * **Max length**: 200 characters.
    */
   location?: string | null | undefined;
-  /** The postal code (zip code) where the listing is physically located. Either the **location** field or the **postalCode** field must be specified or an error will occur. Postal/zip code format varies by region. e.g. US: 5-digit numeric codes (e.g., 12345), Australia: 4-digit numeric codes (e.g., 2000), GB: Variable-length alphanumeric codes with letters and numbers (e.g., SW1A 1AA). Other regions follow local postal service standards. */
+  /**
+   * The postal code (zip code) where the listing is physically located. Either the **location** field or the **postalCode** field must be specified or an error will occur. Postal/zip code format varies by region. e.g. US: 5-digit numeric codes (e.g., 12345), Australia: 4-digit numeric codes (e.g., 2000), GB: Variable-length alphanumeric codes with letters and numbers (e.g., SW1A 1AA). Other regions follow local postal service standards.
+   * **Max length**: 32 characters.
+   */
   postalCode?: string | null | undefined;
 };
 
 /** This type is used to update price data for an item in a listing, including the price for a fixed price listing or the 'Buy it Now' price for an auction listing. Other price fields include auction reserve price, and other settings related to discount pricing features. */
 export type UpdateListingItemPricingTermsInput = {
-  /** This object is used to add or modify the starting bid price and/or reserve price for an auction listing. */
+  /** This container is used to add or modify the starting bid price and/or reserve price for an auction listing. */
   auctionPrice?: UpdateListingAuctionPriceInput | null | undefined;
   /**
    * This field updates the price of a fixed price item or the 'Buy it Now' price for an auction listing. The 'Buy it Now' option is disabled for an auction listing as soon as that listing has a qualifying bid. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format.
-   *
-   * **Note**: For update operations, the mapping behavior depends on the presence of auction price object. If only `fixedPrice` is provided (no `auctionPrice` object), it will be treated as a fixed price listing. If `fixedPrice` is provided along with `auctionPrice` object, it will be treated as an auction listing.
+   * **Note**: For update operations, the mapping behavior depends on the presence of auction price container. If only `fixedPrice` is provided (no `auctionPrice` container), it will be treated as a fixed price listing. If `fixedPrice` is provided along with `auctionPrice` container, it will be treated as an auction listing.
    */
   fixedPrice?: unknown;
-  /** This object is used to add or modify pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
+  /** This container is used to add or modify pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
   marketingPrice?: UpdateListingMarketingPriceInput | null | undefined;
 };
 
 /** This type can be used to add or modify a Global Trade Item Number (GTIN) for a product or add an eBay product ID (ePID). If the ePID is found or if a provided GTIN value is matched to an eBay catalog product, the product details of that product definition will overwrite conflicting product details of the active or scheduled listing. For a multiple-SKU listing, the **traits** array would be needed if the seller wants to add a new variation to an active or scheduled multiple-SKU listing. The **traits** array identifies the unique traits of the variation within that multiple-SKU listing. Common unique traits within a multiple-SKU listing are 'Color' and 'Size'. For example, a 'Blue, Large' shirt. Each item in a multiple-SKU listing must have a unique combination of trait values. */
 export type UpdateListingItemProductInput = {
   /**
-   * This object is used to add or modify a Global Trade Item Number (GTIN) or add an eBay product ID (ePID) for a product. If an eBay catalog product is found that maps to a GTIN or an ePID, product details of that eBay catalog product will be used to update the product details of the active or scheduled listing. The product details in a catalog product include product title, product description, aspects, eBay leaf category, and stock photo.
-   *
+   * This container is used to add or modify a Global Trade Item Number (GTIN) or add an eBay product ID (ePID) for a product. If an eBay catalog product is found that maps to a GTIN or an ePID, product details of that eBay catalog product will be used to update the product details of the active or scheduled listing. The product details in a catalog product include product title, product description, aspects, eBay leaf category, and stock photo.
    * **Note**: If an eBay catalog product is found and used to update a listing, any other product-related details defined in the listing may be dropped.
    */
   productIdentifiers?: UpdateListingProductIdentifiersInput | null | undefined;
   /**
-   * This array is needed if the seller wants to add a new variation to an active or scheduled multiple-SKU listing. This array is used to provide the traits that make each item unique in context of the multiple-SKU listing. Each item in a multiple-SKU listing must have a unique combination of trait values, and the trait names and trait values specified here must be defined as available trait names and trait values in the **variationDetails** object. An error will be thrown if the specified traits do not match the variation traits defined in the **variationDetails** object.
-   *
-   * **Notes**:
-   * - The trait names and values must match the marketplace's language and locale.
-   * - The maximum allowed traits is 5
+   * This array is needed if the seller wants to add a new variation to an active or scheduled multiple-SKU listing. This array is used to provide the traits that make each item unique in context of the multiple-SKU listing. Each item in a multiple-SKU listing must have a unique combination of trait values, and the trait names and trait values specified here must be defined as available trait names and trait values in the **variationDetails** container. An error will be thrown if the specified traits do not match the variation traits defined in the **variationDetails** container.
+   * **Note**: The trait names and values must match the marketplace's language and locale.
+   * **Max allowed traits**: 5.
    */
   traits?: Array<NameValuePairInput> | null | undefined;
 };
 
 /** This type is used to update quantity and pricing information for a purchasable item, or is also used to provide or update an eco-participation fee if applicable for the item. */
 export type UpdateListingItemTermsInput = {
-  /** This object is used to update the available quantity for a purchasable item. Quantity is required for all purchasable items. */
+  /** This container is used to update the available quantity for a purchasable item. Quantity is required for all purchasable items. */
   availability?: UpdateListingItemAvailabilityInput | null | undefined;
-  /** This object is used to add or modify an eco-participation fee for an item. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries. */
+  /** This container is used to add or modify an eco-participation fee for an item. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries.  */
   extendedProducerResponsibility?: UpdateListingExtendedProducerResponsibilityInput | null | undefined;
-  /** This object is used to update price data for a purchasable item, including the price for a fixed price item or the *Buy it Now* price for an auction item. Other price fields include auction reserve price, and other settings related to discount pricing features. */
+  /** This container is used to update price data for a purchasable item, including the price for a fixed price item or the *Buy it Now* price for an auction item. Other price fields include auction reserve price, and other settings related to discount pricing features. */
   pricingTerms?: UpdateListingItemPricingTermsInput | null | undefined;
 };
 
@@ -5095,7 +4742,6 @@ export type UpdateListingItemTermsInput = {
 export type UpdateListingItemsInput = {
   /**
    * This array is used to manage the list of items or variations in the listing, allowing you to create, update, or remove them. For a single-SKU listing, this array must contain exactly one item. For a multiple-SKU listing, it must contain one item for each product variation (e.g. one for "Red / Large", one for "Blue / Small").
-   *
    * **Maximum number of items for a multiple-SKU listing**: 250.
    */
   items: Array<UpdateListingItemInput>;
@@ -5105,7 +4751,6 @@ export type UpdateListingItemsInput = {
 export type UpdateListingLifecycleTermsInput = {
   /**
    * This field is used to change the duration of an active or scheduled listing. All fixed price listings must be set to `GTC`(Good 'til Cancelled), but the listing duration days of auction and ad listings may vary based on marketplace and category. The [getListingTypePolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getListingTypePolicies) method can be used to see supported durations for each leaf category.
-   *
    * **Note**: A change to the duration of an active auction listing must be made within two hours of the listing going live, and once an auction has one or more qualifying bids, the duration can't be changed.
    */
   listingDurationInDays?: ListingDurationInDays | null | undefined;
@@ -5123,15 +4768,14 @@ export type UpdateListingLocalDistanceInput = {
 
 /** This type is used to add a product manufacturer contact or to update any of the data currently associated with the product manufacturer that is already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
 export type UpdateListingManufacturerInput = {
-  /** This object adds or modifies the street address for the product manufacturer. */
+  /** This container adds or modifies the street address for the product manufacturer. */
   address?: UpdateListingBusinessEntityAddressInput | null | undefined;
   /**
    * This field adds or modifies the name of the company that manufactured the product. This field is required if manufacturer information is supplied.
-   *
-   * **Maximum length**: 100 characters.
+   * **Max length**: 100 characters.
    */
   companyName?: string | null | undefined;
-  /** This object is used to add or modify the phone number, email address, and/or the Contact/Support page URL for the product manufacturer. At least one of the three is required if manufacturer information is supplied. */
+  /** This container is used to add or modify the phone number, email address, and/or the Contact/Support page URL for the product manufacturer. At least one of the three is required if manufacturer information is supplied. */
   contact?: UpdateListingBusinessEntityContactInput | null | undefined;
 };
 
@@ -5151,19 +4795,17 @@ export type UpdateListingMarketingPriceInput = {
   soldOnEbay?: boolean | null | undefined;
 };
 
-/** This type is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this object include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due. */
+/** This type is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this container include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due. */
 export type UpdateListingMotorVehicleDepositInput = {
   /** This field is used to set or modify the due date (in days) for the buyer to pay off the full balance of the motor vehicle. The clock starts on the full payment due date as soon as the buyer commits to buying the vehicle by clicking the 'Buy It Now' button, by winning the auction, or by the seller accepting that buyer's Best Offer/counteroffer. The supported values here are `DAYS_3` `DAYS_7`, `DAYS_10`, and `DAYS_14`. */
   daysToMakeFullPayment?: ListingTimeDuration | null | undefined;
   /**
    * This field sets or modifies the deposit amount to secure the purchase of a motor vehicle. This field is required if the seller is requiring a deposit. This deposit must be made immediately by the buyer if **immediatePay** is set to 'true', or within 24, 48, or 72 hours (set with **hoursToDeposit** field) if **immediatePay** is set to 'false'.
-   *
-   * **Maximum value**: 2000 USD (non-immediate pay), 500 USD (immediate pay)
+   * **Max value**: 2000 USD (non-immediate pay), 500 USD (immediate pay)
    */
   depositAmount?: unknown;
   /**
    * This boolean field is included and set to 'true' if the seller requires a deposit to secure the purchase of a motor vehicle.
-   *
    * **Note**: If a motor vehicle deposit is currently required for the motor vehicle listing, but the seller wants to disable, the field can be included and set to 'false'.
    */
   depositRequired?: boolean | null | undefined;
@@ -5173,7 +4815,10 @@ export type UpdateListingMotorVehicleDepositInput = {
 
 /** This type is needed for motor vehicle listings to provide the Vehicle Identification Number (VIN) or the Vehicle Registration Mark (VRM) for the motor vehicle. */
 export type UpdateListingMotorVehicleIdentifierInput = {
-  /** This field is used to add or change the Vehicle Identifier Number (VIN) of the motor vehicle that is to be sold. The VIN or the VRM IDs are needed for motor vehicle listings. */
+  /**
+   * This field is used to add or change the Vehicle Identifier Number (VIN) of the motor vehicle that is to be sold. The VIN or the VRM IDs are needed for motor vehicle listings.
+   * **Max length**: 17 characters.
+   */
   vin?: string | number | null | undefined;
   /** This field is used to add or change the Vehicle Registration Mark (VRM) of the motor vehicle that is to be sold. The VIN or the VRM IDs are needed for motor vehicle listings. */
   vrm?: string | number | null | undefined;
@@ -5183,13 +4828,11 @@ export type UpdateListingMotorVehicleIdentifierInput = {
 export type UpdateListingOverrideShippingOptionInput = {
   /**
    * This field is used to override the additional unit shipping cost set in the fulfillment business policy for the shipping service option identified through the corresponding **rank** field. The dollar value supplied here will be used when calculating the total shipping cost when a buyer is purchasing multiple quantities of the same line item. Note that this value should never be higher than the base shipping cost.
-   *
    * **Note**: If the additional shipping cost of the corresponding shipping service was already overriding the cost set up in the fulfillment business policy, the dollar value supplied here will replace that value.
    */
   additionalUnitShippingCost?: unknown;
   /**
    * This field is used to specify if the shipping service option identified through the corresponding **rank** field is a shipping service. The value of this field should be set to 'false' if the shipping service is a domestic shipping service, and 'true' if it is an international shipping service.
-   *
    * **Default value**: false
    */
   internationalShippingOption?: boolean | null | undefined;
@@ -5197,7 +4840,6 @@ export type UpdateListingOverrideShippingOptionInput = {
   rank: number;
   /**
    * This field is used to override the shipping cost set in the fulfillment business policy for the shipping service option identified through the corresponding **rank** field. The dollar value supplied here will be used when calculating the total shipping cost for the line item.
-   *
    * **Note**: If the shipping cost of the corresponding shipping service was already overriding the cost set up in the fulfillment business policy, the dollar value supplied here will replace that value.
    */
   shippingCost?: unknown;
@@ -5207,23 +4849,20 @@ export type UpdateListingOverrideShippingOptionInput = {
 export type UpdateListingPackageDimensionsInput = {
   /**
    * The height (or depth) of the shipping package according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
-   * **Maximum value**: As allowed by the selected shipping service
+   * **Maximum value**: As allowed by the selected shipping service.
    */
   height?: number | null | undefined;
   /**
    * The length of the shipping package according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
-   * **Maximum value**: As allowed by the selected shipping service
+   * **Maximum value**: As allowed by the selected shipping service.
    */
   length?: number | null | undefined;
   /**
    * The width of the shipping package according to the unit of measurement applicable to the marketplace. For English measurement system, the supported unit of measurement is inches. For Metric measurement system, the supported unit of measurement is centimeters. The precision of the dimension values is up to two decimal places.
-   *
    * **Minimum value**: 0.1
-   * **Maximum value**: As allowed by the selected shipping service
+   * **Maximum value**: As allowed by the selected shipping service.
    */
   width?: number | null | undefined;
 };
@@ -5232,54 +4871,44 @@ export type UpdateListingPackageDimensionsInput = {
 export type UpdateListingPackageWeightInput = {
   /**
    * The major weight value of the shipping package according to the unit of measurement applicable to the marketplace. The major weight value is the whole number part of the weight. For English measurement system, the supported unit of measurement for **majorUnit** is pounds. For Metric measurement system, the supported unit of measurement for **majorUnit** is kilograms.
-   *
    * **Note**: If the package weighs less than one pound or one kilogram, *0* can be used as the value for this field.
-   *
    * **Minimum value**: 0
-   * **Maximum value**: As allowed by the selected shipping service
+   * **Maximum value**: As allowed by the selected shipping service.
    */
   majorUnit?: number | null | undefined;
   /**
    * The minor weight value of the shipping package according to the unit of measurement applicable to the marketplace. The minor weight value is the decimal part of the weight. For English measurement system, the supported unit of measurement for **minorUnit** is ounces. For Metric measurement system, the supported unit of measurement for **minorUnit** is grams.
-   *
    * **Minimum value**: 0
    * **Maximum value**: 15 for English measurement system (ounces); 999 for Metric measurement system (grams).
    */
   minorUnit?: number | null | undefined;
 };
 
-/** This type is used to modify various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
+/** This type is used to modify various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This container also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
 export type UpdateListingPaymentTermsInput = {
-  /** This field is used to add or change a payment business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to add or change a payment business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
    * This field is included to enable or disable the immediate payment requirement for fixed price listings and auction listings where the 'Buy it Now' option is used.
-   *
    * **Note**: This field is not applicable if the seller is using business policies.
    */
   immediatePay?: boolean | null | undefined;
   /**
-   * This object is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this object include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due.
-   *
-   * **Note**: This object is not applicable if the seller is using business policies.
+   * This container is used when the seller requires a deposit to secure the purchase of a motor vehicle. The settings under this container include the amount of the deposit, when the deposit is due, and when the full payment of the motor vehicle is due.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   motorVehicleDeposit?: UpdateListingMotorVehicleDepositInput | null | undefined;
   /**
    * This field is used if the seller wants to add or modify instructions related to payment.
-   *
-   * **Notes**:
-   * - If this field is included, the text provided will overwrite existing payment instructions if defined in the listing.
-   * - This field is not applicable if the seller is using business policies.
-   *
-   * **Maximum length**: 500 characters.
+   * **Note**: If this field is included, the text provided will overwrite existing payment instructions if defined in the listing.
+   * **Note**: This field is not applicable if the seller is using business policies.
+   * **Max length**: 500 characters.
    */
   paymentInstructions?: string | null | undefined;
   /**
    * This array is used to modify the list of offline payment methods for listings that support offline transactions. Use the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method to see the payment methods supported for a leaf category.
-   *
-   * **Notes**:
-   * - The full list of payment methods must be included in the array, and not just the new ones that are being added.
-   * - This array is not applicable if the seller is using business policies.
+   * **Note**: The full list of payment methods must be included in the array, and not just the new ones that are being added.
+   * **Note**: This array is not applicable if the seller is using business policies.
    */
   paymentMethods?: Array<ListingPaymentMethod> | null | undefined;
 };
@@ -5288,7 +4917,6 @@ export type UpdateListingPaymentTermsInput = {
 export type UpdateListingProductCategoriesInput = {
   /**
    * This field is used if the seller wishes to change the eBay primary category of the listing. The [getCategoryTree](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getCategoryTree) or [getCategorySubtree](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getCategorySubtree) methods of the [Taxonomy API](https://developer.ebay.com/api-docs/sell/taxonomy/resources/methods) can be used to retrieve leaf category IDs. The **leafCategoryTreeNode** boolean field indicates which categories are leaf categories.
-   *
    * **Note**: If the eBay primary category is being changed, it is recommended that the user check to see if the optional, recommended, and required aspects are different for that new category and to make adjustments as needed.
    */
   primaryCategoryId?: string | number | null | undefined;
@@ -5296,13 +4924,11 @@ export type UpdateListingProductCategoriesInput = {
   secondaryCategoryId?: string | number | null | undefined;
   /**
    * This field is used if the seller wishes to change the eBay store primary category of the listing. If this field was not specified during the original creation of the listing, the listing is placed in the default *Other* category of the seller's eBay store. The [getStoreCategories](https://developer.ebay.com/api-docs/sell/stores/resources/store/methods/getStoreCategories) method of the [Stores API Overview](https://developer.ebay.com/api-docs/sell/stores/overview.html) can be used to retrieve the unique store category IDs for the seller.
-   *
    * **Note**: eBay Stores can have up to three levels of store categories. Listings must only be placed in a store's terminal categories.
    */
   storePrimaryCategoryId?: string | number | null | undefined;
   /**
    * This field is used if the seller wishes to add or change the eBay store secondary of the listing. This field is optional, but if specified, it must be a valid eBay store category ID. The [getStoreCategories](https://developer.ebay.com/api-docs/sell/stores/resources/store/methods/getStoreCategories) method of the [Stores API Overview](https://developer.ebay.com/api-docs/sell/stores/overview.html) can be used to retrieve the unique store category IDs for the seller.
-   *
    * **Note**: eBay Stores can have up to three levels of store categories. Listings must only be placed in a store's terminal categories.
    */
   storeSecondaryCategoryId?: string | number | null | undefined;
@@ -5312,11 +4938,10 @@ export type UpdateListingProductCategoriesInput = {
 export type UpdateListingProductIdentifiersInput = {
   /** The unique identifier of an eBay catalog product. If this field is provided, the title, description, item specifics, and stock photo defined for that eBay product will be used in the resultant listing, overriding the seller provided information. The [search](https://developer.ebay.com/api-docs/commerce/catalog/resources/product_summary/methods/search) method of the **Catalog API** can be used to search for eBay catalog products and get their IDs. */
   ebayProductId?: string | number | null | undefined;
-  /** This object is used to add or modify a UPC, EAN, or ISBN value for a product, and optionally, try to match the value to an eBay catalog product so that the product details of that catalog product will be used to update an active or scheduled listing. */
+  /** This container is used to add or modify a UPC, EAN, or ISBN value for a product, and optionally, try to match the value to an eBay catalog product so that the product details of that catalog product will be used to update an active or scheduled listing. */
   globalIdentifiers?: UpdateListingGlobalProductIdentifiersInput | null | undefined;
   /**
-   * This field controls whether or not an eBay catalog product is leveraged to update a listing with that catalog product's details, including product title, product description, item specifics, and stock photo. If you want to use an eBay catalog product to update your listing, you can either set this field to true or omit it entirely, as true is the default value. If you provide a GTIN (Global Trade Item Number) or eBay Product ID but do not want to use the corresponding eBay catalog product to update your listing, you must set this field to false.
-   *
+   *    This field controls whether or not an eBay catalog product is leveraged to update a listing with that catalog product's details, including product title, product description, item specifics, and stock photo. If you want to use an eBay catalog product to update your listing, you can either set this field to true or omit it entirely, as true is the default value. If you provide a GTIN (Global Trade Item Number) or eBay Product ID but do not want to use the corresponding eBay catalog product to update your listing, you must set this field to false.
    * **Default value**: true
    */
   includeEbayProductDetails?: boolean | null | undefined;
@@ -5326,52 +4951,43 @@ export type UpdateListingProductIdentifiersInput = {
 export type UpdateListingProductInput = {
   /**
    * This array is used to update the existing set of name-value pairs that define the product aspects. The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/sell/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method can be used to see which aspects are required, recommended, or optional for a leaf category. This method also returns typical values for an aspect name and will indicate if an aspect name supports multiple values or just one value. For a multiple-SKU listing, only the common aspects will be specified in this array, and the pivoting aspects (aka traits) will be specified at the item level.
-   *
    * **Note**: If any changes are being made to product aspects, the full set of aspect name-value pairs that you wish to be on the listing must be included, and not just the aspects that are being added or modified.
-   *
-   * **Maximum value**: 65 characters for each aspect name and value
+   * **Max value**: 65 characters for each aspect name and value.
    */
   aspects?: Array<NameValuesPairInput | null | undefined> | null | undefined;
-  /** This object is used to change the primary eBay category for the listing, and optionally, add or modify a secondary eBay category and/or eBay store categories. */
+  /** This container is used to change the primary eBay category for the listing, and optionally, add or modify a secondary eBay category and/or eBay store categories. */
   categories?: UpdateListingProductCategoriesInput | null | undefined;
   /**
    * This field is used to update the listing description. HTML markup and inline CSS can be used. However, a seller can not use any active content in their listing description. Active content includes animation or video via JavaScript, Flash, plug-ins, or form actions. All active content will be blocked/removed from a listing. Sellers are only allowed to provide links to product videos, freight shipping services, or other legally required information, and when providing these links in the listing description, the secure 'https' protocol must be used instead of 'http'. In addition, any valid links to sites outside of eBay should use the target="_blank" attribute in the a href tag so a new browser window will be loaded when the link is clicked instead of buyers being redirected off of eBay.
-   *
    * **Note**: If this field is used, all text provided in this field will completely overwrite the current listing description.
-   *
-   * **Maximum length**: 500,000 characters (including all markup tags/CSS)
+   * **Max length**: 500,000 characters (including all markup tags/CSS)
    */
   description?: string | null | undefined;
   /**
    * This array is used to update the list of image URLs that will become photos in the listing's photo gallery. Most eBay categories support up to 24 photos per listing at no extra charge. The URLs used in this array must use 'https'. Either all eBay Picture Services (EPS) or all self-hosted picture URLs may be used in this array, but not a combination of both.
-   *
-   * **Notes**:
-   * - The full set of image URLs that you wish to be images in the listing must be included, and not just the images that are being added.
-   * - Most categories allow up to 24 images per listing
+   * **Note**: The full set of image URLs that you wish to be images in the listing must be included, and not just the images that are being added.
+   * **Max images allowed on a listing**: 24
    */
   imageUrls?: Array<unknown> | null | undefined;
-  /** This object is used to change the condition of the item, to add or modify the condition description for a used item, or to make any changes to the condition descriptor data for a single trading cards listing. */
+  /** This container is used to change the condition of the item, to add or modify the condition description for a used item, or to make any changes to the condition descriptor data for a single trading cards listing. */
   itemCondition?: UpdateListingItemConditionInput | null | undefined;
   /**
-   * This object is used to add or update the list of motor vehicles or assemblies that are compatible with a Parts & Accessories item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. Year, Make, and Model are typical aspects used to identify a motor vehicle.
-   *
-   * **Note**: The maximum number of compatible vehicles allowed on a listing is 3000.
+   * This container is used to add or update the list of motor vehicles or assemblies that are compatible with a Parts & Accessories item. This structured compatibility information helps buyers filter and find parts that are compatible with their specific vehicles. Year, Make, and Model are typical aspects used to identify a motor vehicle.
+   * **Max compatibilities allowed on a listing**: 3000
    */
   listingCompatibilities?: UpdateListingItemCompatibilitiesInput | null | undefined;
-  /** This object is needed for motor vehicle listings and is used to add or change the Vehicle Identification Number (VIN) or the Vehicle Registration Mark (VRM) for the motor vehicle. */
+  /** This container is needed for motor vehicle listings and is used to add or change the Vehicle Identification Number (VIN) or the Vehicle Registration Mark (VRM) for the motor vehicle. */
   motorVehicleIdentifier?: UpdateListingMotorVehicleIdentifierInput | null | undefined;
   /**
    * This field is used to update the product title displayed on the listing. If this field is used, the text in this field will overwrite the current listing title.
-   *
-   * **Maximum length**: 80 characters
+   * **Max length**: 80 characters.
    */
   title?: string | null | undefined;
   /**
-   * This array is used to add or replace a seller's video to the listing. A unique identifier for a seller's video is passed into this array to add a product video to the listing. Although a video can be added to a listing before it is in the `LIVE` state, the video won't be available for viewing in the listing until it does reach this state. To know more about the video upload process and various states for a video, see the [Media API documentation](https://developer.ebay.com/api-docs/sell/media/overview). To retrieve metadata on a video, the **videosByIds** query can be used.
-   *
-   * **Notes**:
-   * - Currently, only one video may be added to each listing.
-   * - If a video is already associated with a listing, but a new video ID is passed into this field, that video will replace the current one. To remove the current video and not add a new one, include this array as empty and the current video will be removed.
+   * This array is used to add or replace a seller's video to the listing. A unique identifier for a seller's video is passed into this array to add a product video to the listing. Although a video can be added to a listing before it is in the `LIVE` state, the video won't be available for viewing in the listing until it does reach this state. To know more about the video upload process and various states for a video, see the [Media API documentation](https://developer.ebay.com/api-docs/sell/media/overview).
+   * **Note**: Currently, only one video may be added to each listing.
+   * **Note**: If a video is already associated with a listing, but a new video ID is passed into this field, that video will replace the current one. To remove the current video and not add a new one, include this array as empty and the current video will be removed.
+   * **Max videos allowed on a listing**: 1
    */
   videoIds?: Array<string | number> | null | undefined;
 };
@@ -5380,34 +4996,33 @@ export type UpdateListingProductInput = {
 export type UpdateListingProductSafetyInput = {
   /**
    * This free-form text field is used to add or modify additional product safety information that goes beyond what is expressed through the pictogram(s) and/or safety statements.
-   *
-   * **Notes**:
-   * - This field cannot be used without the **pictogramCodes** and/or **statementCodes** arrays.
-   * - If this field is included, the text in this field will overwrite the current additional info text if it exists for the listing.
-   *
-   * **Maximum length**: 120 characters
+   * **Note**: This field cannot be used without the **pictogramCodes** and/or **statementCodes** arrays.
+   * **Note**: If this field is included, the text in this field will overwrite the current additional info text if it exists for the listing.
+   * **Max length**: 120 characters
    */
   additionalInformation?: string | null | undefined;
   /**
    * This array is used to add or modify one to four product safety pictogram codes, and if successful, the pictogram(s) associated with these codes will be displayed on the View Item page. The [getProductSafetyLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getProductSafetyLabels) method can be used to get these codes, and this method will also return the URLs to the pictograms so that these pictograms can be previewed before adding them to a listing.
-   *
    * **Note**: All pictogram codes that the seller wishes to associate with the listing should be included in this array, and not just the new ones that are being added.
+   * **Max number of pictogram codes allowed**: 4 pictograms.
+   * **Max length of each pictogram code**: 15 characters.
    */
   pictogramCodes?: Array<string | number> | null | undefined;
   /**
    * This array is used to add or modify one to eight product safety statement codes, and if successful, the safety statements associated with these codes will be displayed on the View Item page. The [getProductSafetyLabels](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getProductSafetyLabels) method can be used to get these codes and the safety statements associated with them.
-   *
    * **Note**: All statement codes that the seller wishes to associate with the listing should be included in this array, and not just the new ones that are being added.
+   * **Max number of statement codes allowed**: 8 statements.
+   * **Max length of each statement code**: 15 characters.
    */
   statementCodes?: Array<string | number> | null | undefined;
 };
 
-/** This type is used to attach one or more (up to 6) country-specific product compliance policies. */
+/** This type is used to attach one or more country-specific product compliance policies. */
 export type UpdateListingRegionalProductCompliancePoliciesInput = {
   /**
    * This array is used to add or modify one or more country-specific product compliance policies.
-   *
    * **Note**: All country-specific product compliance policies that the seller wants to be attached to the listing should be included in this array, and not just any new ones that are being added.
+   * **Max number of product compliance policies allowed per marketplace**: 6.
    */
   countryPolicies: Array<UpdateListingCountryPolicyInput>;
 };
@@ -5416,8 +5031,8 @@ export type UpdateListingRegionalProductCompliancePoliciesInput = {
 export type UpdateListingRegionalTakebackPoliciesInput = {
   /**
    * This array is used to specify a country-specific takeback policy. Each country may only have one country-specific takeback policy.
-   *
    * **Note**: All country-specific takeback policies that the seller would like to apply to the listing must be included in this array, and not just the new policies being added.
+   * **Max number of takeback policies allowed per marketplace**: 1.
    */
   countryPolicies: Array<UpdateListingCountryPolicyInput>;
 };
@@ -5425,45 +5040,44 @@ export type UpdateListingRegionalTakebackPoliciesInput = {
 /** This type is used to add or modify various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
 export type UpdateListingRegulatoryInput = {
   /**
-   * This array is used to attach one or more (up to 10) documents to the listing using their unique identifiers. The **Media API** is used to upload documents to a seller's account. See the [DocumentTypeEnum](https://developer.ebay.com/api-docs/commerce/media/types/api:DocumentTypeEnum) type of the **Media API** for the full list of supported document types.
-   *
+   * This array is used to attach one or more documents to the listing using their unique identifiers. The **Media API** is used to upload documents to a seller's account. See the [DocumentTypeEnum](https://developer.ebay.com/api-docs/commerce/media/types/api:DocumentTypeEnum) type of the **Media API** for the full list of supported document types.
    * **Note**: The document ID values for all documents that the seller would like to attach to the updated listing must be included in this array, and not just the new ones that are being added.
+   * **Max number of document IDs allowed**: 10.
+   * **Max length of each document ID**: 50 characters.
    */
   documentIds?: Array<string | number> | null | undefined;
-  /** This object is used to add or modify Energy Efficiency Label related information for such category types as appliances, smart phones, and tablets. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend Energy Efficiency Label information. */
+  /** This container is used to add or modify Energy Efficiency Label related information for such category types as appliances, smart phones, and tablets. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend Energy Efficiency Label information. */
   energyEfficiencyLabel?: UpdateListingEnergyEfficiencyLabelInput | null | undefined;
-  /** This object is used to add or modify hazardous material related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend hazardous material information. */
+  /** This container is used to add or modify hazardous material related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend hazardous material information. */
   hazardousMaterial?: UpdateListingHazardousMaterialInput | null | undefined;
-  /** This object is used to add a product manufacturer contact or to update any of the data currently associated with the product manufacturer that is already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
+  /** This container is used to add a product manufacturer contact or to update any of the data currently associated with the product manufacturer that is already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide product manufacturer information in their eBay listings. */
   manufacturer?: UpdateListingManufacturerInput | null | undefined;
-  /** This object is used to add or modify product safety related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend product safety information. */
+  /** This container is used to add or modify product safety related information about a product, including pictograms and statements. Use the [getRegulatoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getRegulatoryPolicies) method to see which leaf categories require or recommend product safety information. */
   productSafety?: UpdateListingProductSafetyInput | null | undefined;
   /**
    * This field is used to add or modify the manufacturer's repair index score for a product. This value should be between 0.1 (extremely difficult to fix) to 10 (extremely easy to fix). A maximum of one digit to the right of the decimal point may be used. 0 or 0.0 should never be used as values as this would indicate that the product is not repairable.
-   *
-   * **Minimum value**: 0.1
-   * **Maximum value**: 10.0
+   * **Min value**: 0.1
+   * **Max value**: 10.0
    */
   repairIndexScore?: number | null | undefined;
   /**
-   * This array is used to add one or more (up to 5) responsible person contacts or to update any of the data currently associated with one or more of the responsible person entities that are already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide either the product manufacturer or responsible person(s) contact information in their eBay listings. This array is only necessary if the product manufacturer contact is not based in an EU country.
-   *
+   * This array is used to add one or more responsible person contacts or to update any of the data currently associated with one or more of the responsible person entities that are already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide either the product manufacturer or responsible person(s) contact information in their eBay listings. This array is only necessary if the product manufacturer contact is not based in an EU country.
    * **Note**: If the listing already has one or more responsible persons defined, all current data must be included in the array, even the data that is not changing.
+   * **Max number of EU responsible persons allowed**: 5.
    */
   responsiblePersons?: Array<UpdateListingResponsiblePersonInput> | null | undefined;
 };
 
 /** This type is used to add one or more responsible person contacts or to update any of the data currently associated with one or more of the responsible person entities that are already defined in the listing. As a part of General Product Safety Regulation (GPSR) requirements, sellers operating in, or shipping to EU-based countries or Northern Ireland are conditionally required to provide either the product manufacturer or responsible person(s) contact information in their eBay listings. */
 export type UpdateListingResponsiblePersonInput = {
-  /** This object is used to add or modify a street address for a responsible person. */
+  /** This container is used to add or modify a street address for a responsible person. */
   address?: UpdateListingBusinessEntityAddressInput | null | undefined;
   /**
    * This field is used to add or modify the company name associated with the responsible person.
-   *
-   * **Maximum length**: 100 characters
+   * **Max length**: 100 characters.
    */
   companyName: string;
-  /** This object is used to add or modify the phone number, email address, and/or the Contact/Support page URL for the responsible person. At least one of the three is required if a responsible person is supplied. */
+  /** This container is used to add or modify the phone number, email address, and/or the Contact/Support page URL for the responsible person. At least one of the three is required if a responsible person is supplied. */
   contact?: UpdateListingBusinessEntityContactInput | null | undefined;
   /**
    * This array is required for each responsible person specified, and the only allowed value is `EU_RESPONSIBLE_PERSON`.
@@ -5472,32 +5086,26 @@ export type UpdateListingResponsiblePersonInput = {
   personTypes: Array<string>;
 };
 
-/** This object is used to add or modify a domestic return policy or an international return policy (if the seller ships internationally) that is to be used for the listing. This object also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. */
+/** This container is used to add or modify a domestic return policy or an international return policy (if the seller ships internationally) that is to be used for the listing. This container also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. */
 export type UpdateListingReturnTermsInput = {
-  /** This field is used to add or change a return business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all return policy settings are configured in the business policy instead. The [getReturnPolicies](https://developer.ebay.com/api-docs/sell/account/resources/return_policy/methods/getReturnPolicies) method can be used to retrieve all return business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to add or change a return business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all return policy settings are configured in the business policy instead. The [getReturnPolicies](https://developer.ebay.com/api-docs/sell/account/resources/return_policy/methods/getReturnPolicies) method can be used to retrieve all return business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
-   * This object is used to modify the seller's domestic return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
-   *
-   * **Notes**:
-   * - If the listing only has a domestic return policy set up, but the item is shipped internationally, the settings in this object will also apply to international returns.
-   * - This object is not applicable if the seller is using business policies.
+   * This container is used to modify the seller's domestic return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
+   * **Note**: If the listing only has a domestic return policy set up, but the item is shipped internationally, the settings in this container will also apply to international returns.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   domesticReturnTerms?: UpdateListingReturnTermsOptionsInput | null | undefined;
   /**
-   * This object is used to add or modify the seller's international return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
-   *
-   * **Note**: This object is not applicable if the seller is using business policies.
+   * This container is used to add or modify the seller's international return policy for a listing, which includes whether or not the seller accepts returns for the item and the duration of the return period.
+   * **Note**: This container is not applicable if the seller is using business policies.
    */
   internationalReturnTerms?: UpdateListingReturnTermsOptionsInput | null | undefined;
   /**
    * This free-form text field is used to add or modify details about a seller's return policy. Currently, this field is only supported on the EBAY_DE, EBAY_AT, EBAY_FR, EBAY_IT, and EBAY_ES marketplaces.
-   *
-   * **Notes**:
-   * - If this field is included, the text provided will overwrite existing return instructions if defined in the listing.
-   * - This field is not applicable if the seller is using business policies.
-   *
-   * **Maximum length**: 8000 (for EBAY_DE, EBAY_AT); 5000 (for EBAY_FR, EBAY_IT, EBAY_ES)
+   * **Note**: If this field is included, the text provided will overwrite existing return instructions if defined in the listing.
+   * **Note**: This field is not applicable if the seller is using business policies.
+   * **Max length**: 8000 (for EBAY_DE, EBAY_AT); 5000 (for EBAY_FR, EBAY_IT, EBAY_ES).
    */
   returnInstructions?: string | null | undefined;
 };
@@ -5506,7 +5114,6 @@ export type UpdateListingReturnTermsInput = {
 export type UpdateListingReturnTermsOptionsInput = {
   /**
    * This field specifies the refund method that will be used if the buyer returns the item. This field must be included if the seller accepts returns for the item. Currently, the only supported value for this field is `MONEY_BACK`.
-   *
    * **Note**: Although `MONEY_BACK_OR_REPLACEMENT` is defined in the schema, replacement items are not currently supported in Returns flow, so `MONEY_BACK` is the only option.
    */
   refundMethod?: ListingRefundMethod | null | undefined;
@@ -5518,20 +5125,18 @@ export type UpdateListingReturnTermsOptionsInput = {
   returnShipmentInvoicee?: unknown;
 };
 
-/** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This object is used by the **primarySellerContactHours** and **secondarySellerContactHours** objects and the days specified here should not overlap between the two. */
+/** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This container is used by the **primarySellerContactHours** and **secondarySellerContactHours** containers and the days specified here should not overlap between the two. */
 export type UpdateListingSellerContactHoursInput = {
   /** This field can be included and set to 'true' if the seller is available the full 24 hours on the days specified through the **supportOnDays** field. If this field is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used. */
   anyTime?: boolean | null | undefined;
   /**
    * This field is used to indicate the end time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursEndAt** value should always be later than the **supportHoursStartAt** value.
-   *
-   * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
+   * **Note**: If the **anyTime** is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
   supportHoursEndAt?: unknown;
   /**
    * This field is used to indicate the start time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursStartAt** value should always be earlier than the **supportHoursEndAt** value.
-   *
-   * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
+   * **Note**: If the **anyTime** is set to 'true', the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
   supportHoursStartAt?: unknown;
   /** This field is used to specify the block of days that the support hours will apply to. See [`ListingDaysCode`] for the list of supported enumeration values. */
@@ -5544,6 +5149,11 @@ export type UpdateListingSellerContactInput = {
   addressLine1?: string | null | undefined;
   /** The second line of the seller's street address. This field is not always used, but can be used for secondary address information such as 'Suite Number' or 'Apt Number'. */
   addressLine2?: string | null | undefined;
+  /**
+   * This field adds or modifies the company name (if any) associated with the seller.
+   * @deprecated Company name is no longer supported
+   */
+  companyName?: string | null | undefined;
   /** This field is used to indicate whether potential buyers can contact the seller via email. A value of 'true' in this field indicates that potential buyers can contact the seller of the listing via email. */
   contactByEmailEnabled?: boolean | null | undefined;
   /** Two-letter [ISO 3166 Country Codes](https://www.iso.org/iso-3166-country-codes.html) to indicate which country the seller is located. */
@@ -5552,9 +5162,9 @@ export type UpdateListingSellerContactInput = {
   county?: string | null | undefined;
   /** The seller's phone number. */
   phone?: string | null | undefined;
-  /** This object is used to add or modify the seller's primary support days and hours. This will generally be used to show support hours on weekdays. This object should always be provided to let potential buyers know when the seller may be contacted. */
+  /** This container is used to add or modify the seller's primary support days and hours. This will generally be used to show support hours on weekdays. This container should always be provided to let potential buyers know when the seller may be contacted. */
   primarySellerContactHours?: UpdateListingSellerContactHoursInput | null | undefined;
-  /** This object is used to provide the seller's secondary support days and hours. This will generally be used to show support hours on weekends if the support hours vary on weekends. */
+  /** This container is used to provide the seller's secondary support days and hours. This will generally be used to show support hours on weekends if the support hours vary on weekends. */
   secondarySellerContactHours?: UpdateListingSellerContactHoursInput | null | undefined;
 };
 
@@ -5562,29 +5172,37 @@ export type UpdateListingSellerContactInput = {
 export type UpdateListingShippingOptionsInput = {
   /**
    * This field is included to add, change or remove a specific flat or calculated shipping discount for the listing. The numeric identifier for the shipping discount is passed into this field. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the numeric IDs of the shipping discounts defined for the seller's account. The shipping cost type must match the shipping discount type being enabled or the shipping discount will not be active in the listing.
-   *
    * **Note**: To remove the existing combined shipping rule, include this field and leave value as empty.
    */
   combinedShippingRuleId?: string | number | null | undefined;
   /**
    * This field is used to change the shipping cost type for locations within marketplace and outside of marketplace shipping. Note that all of the specified shipping services should support the shipping cost type specified here.
-   *
    * **Note**: To specify local pick only option for listings, set this field to `NOT_SPECIFIED`.
    */
   costType?: ListingShippingType | null | undefined;
   /**
    * This field is included to add, modify, or remove a flat-rate handling cost for shipping. This cost is in addition to whatever the final shipping cost is based on the buyer's location and selected shipping service option.
-   *
-   * **Note**: To remove the existing package handling cost, include this field and set value to `0.0`.
+   * **Note**: To remove the existing package handling cost, include this field and set value to '0.0'.
    */
   packageHandlingCost?: unknown;
-  /** This field is used to enable or disable a seller's promotional shipping discount for the listing. A seller can only have one promotional shipping discount active on a marketplace. The [getCombinedShippingRules](https://developer.ebay.com/api-docs/sell/account/v2/resources/combined_shipping_rules/methods/getCombinedShippingRules) method can be used to retrieve the details of the promotional shipping discount, and the [createPromotionalShippingRule](https://developer.ebay.com/api-docs/sell/account/v2/resources/combined_shipping_rules/methods/createPromotionalShippingRule) or [updatePromotionalShippingRule](https://developer.ebay.com/api-docs/sell/account/v2/resources/combined_shipping_rules/methods/updatePromotionalShippingRule) methods can be used to add/modify the promotional shipping discount. */
+  /** This field is used to enable or disable a seller's promotional shipping discount for the listing. A seller can only have one promotional shipping discount active on a marketplace. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the details of the promotional shipping discount, and the [SetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/SetShippingDiscountProfiles.html) call can be used to add/modify the promotional shipping discount. */
   promotionalShipping?: boolean | null | undefined;
   /**
    * This field is included to add, change or remove a location within marketplace and outside of marketplace shipping rate table for the listing. Shipping rate tables let sellers customize flat-rate shipping costs based on buyer's location and selected shipping service level. The numeric identifier for the shipping rate table is passed into this field. The numeric IDs for a seller's shipping rate tables can be retrieved with the [getRateTables](https://developer.ebay.com/api-docs/sell/account/resources/rate_table/methods/getRateTables) method, and details on a specific shipping rate table can be retrieved with the [getRateTable](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/getRateTable) method. The [updateShippingCost](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/updateShippingCost) method can be used to modify the shipping costs for a shipping rate table.
-   *
    * **Note**: The shipping cost type must be set to flat-rate to use a shipping rate table.
-   *
+   * **Note**: To remove the existing shipping rate table, include this field and leave value as empty.
+   * @deprecated Use shippingRateTableId instead
+   */
+  rateTableId?: string | number | null | undefined;
+  /**
+   * This field is included to add, change or remove a specific flat or calculated shipping discount for the listing. The numeric identifier for the shipping discount is passed into this field. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the numeric IDs of the shipping discounts defined for the seller's account. The shipping cost type must match the shipping discount type being enabled or the shipping discount will not be active in the listing.
+   * **Note**: To remove the existing shipping discount profile, include this field and leave value as empty.
+   * @deprecated Use combinedShippingRuleId instead
+   */
+  shippingDiscountRuleId?: string | number | null | undefined;
+  /**
+   * This field is included to add, change or remove a location within marketplace and outside of marketplace shipping rate table for the listing. Shipping rate tables let sellers customize flat-rate shipping costs based on buyer's location and selected shipping service level. The numeric identifier for the shipping rate table is passed into this field. The numeric IDs for a seller's shipping rate tables can be retrieved with the [getRateTables](https://developer.ebay.com/api-docs/sell/account/resources/rate_table/methods/getRateTables) method, and details on a specific shipping rate table can be retrieved with the [getRateTable](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/getRateTable) method. The [updateShippingCost](https://developer.ebay.com/api-docs/sell/account/v2/resources/rate_table/methods/updateShippingCost) method can be used to modify the shipping costs for a shipping rate table.
+   * **Note**: The shipping cost type must be set to flat-rate to use a shipping rate table.
    * **Note**: To remove the existing shipping rate table, include this field and leave value as empty.
    */
   shippingRateTableId?: string | number | null | undefined;
@@ -5596,11 +5214,11 @@ export type UpdateListingShippingPackageSpecificationsInput = {
   irregularPackage?: boolean | null | undefined;
   /** The measurement system used by the marketplace for the package dimensions and weight. If the value is not supplied, the default measurement system for the marketplace will be used. See [`MeasurementSystem`] for the list of supported enumeration values. */
   measurementSystem?: MeasurementSystem | null | undefined;
-  /** This object is used to add or modify the dimensions of the shipping package. */
+  /** This container is used to add or modify the dimensions of the shipping package. */
   packageDimensions?: UpdateListingPackageDimensionsInput | null | undefined;
   /** This field is used to change the type of package used to ship the item. See [`ListingPackageType`] for the list of supported enumeration values. */
   packageType?: ListingPackageType | null | undefined;
-  /** This object is used to add or modify the weight of the shipping package. The weight of the shipping package is required when the listing is using the calculated shipping cost type. */
+  /** This container is used to add or modify the weight of the shipping package. The weight of the shipping package is required when the listing is using the calculated shipping cost type. */
   packageWeight?: UpdateListingPackageWeightInput | null | undefined;
 };
 
@@ -5610,7 +5228,6 @@ export type UpdateListingShippingServiceInput = {
   additionalUnitShippingCost?: unknown;
   /**
    * This array is used to add or modify the list of geographical regions or individual countries that the corresponding international shipping service operates in.
-   *
    * **Note**: The full list of shipping locations must be included with each update operation, and not just the ones that are being added.
    */
   includedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
@@ -5618,60 +5235,53 @@ export type UpdateListingShippingServiceInput = {
   rank?: number | null | undefined;
   /** This field adds or modifies the flat-rate shipping cost to ship one unit of the item using the corresponding shipping service. This field is required for each shipping service if flat-rate shipping is being used. This field must still be included and set to '0.0' if the corresponding shipping service is offered free of charge to the buyer. */
   shippingCost?: unknown;
-  /** This field identifies the domestic or international shipping service and is required for each specified shipping service. Use the [getShippingServices](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices) method to retrieve the full list of domestic and international shipping services supported on a marketplace. The enumeration values representing each shipping service option are returned in the [shippingServices.shippingService](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices#response.shippingServices.shippingService) fields of the **getShippingServices** response. */
+  /** This field identifies the domestic or international shipping service and is required for each specified shipping service. Use the [getShippingServices](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices) method to retrieve the full list of domestic and international shipping services supported on a marketplace. The enumeration values representing each shipping service option are returned in the [shippingService](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices#response.shippingServices.shippingService) fields of the **getShippingServices** response. */
   shippingServiceCode?: string | number | null | undefined;
 };
 
 /** This type is used to modify information about where the item can be shipped, the shipping cost type, the shipping services offered, the handling time, applicable shipping discounts, and more. */
 export type UpdateListingShippingTermsInput = {
-  /** This object is used to add or change the fulfillment business policy to use for the listing and/or to override the shipping costs for one or more shipping service options defined in the shipping business policy. If this object is used, none of the other fields in this object should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace. */
+  /**
+   * This field is used to provide information about the shipping business policy to be used for the listing.
+   * If this field is used, none of the other fields in UpdateListingShippingTermsInput container should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace.
+   */
   businessPolicy?: UpdateShippingBusinessPolicyInput | null | undefined;
   /**
    * This field is only applicable to motor vehicle listings and indicates if the buyer is responsible for shipping or picking up the purchased vehicle.
-   *
    * **Note**: This field is not applicable if business policies are being used by the seller.
    */
   buyerResponsibleForShipping?: boolean | null | undefined;
   /**
    * This array is used to add or modify locations where the seller will not ship the item. The values specified in this array can be continents, geographical regions, countries, or special locations within the marketplace. The **excludedShipToLocations** and **includedShipToLocations** lists should not contradict one another. If there is a contradiction between the shipping exclusions and inclusions, the exclusion usually takes precedence. This means if a location is both included and excluded, it will be treated as excluded.
-   *
-   * **Notes**:
-   * - The entire array of excluded shipping locations must be included for an update, and not just locations that are being added.
-   * - This array is not applicable if business policies are being used by the seller.
+   * **Note**: The entire array of excluded shipping locations must be included for an update, and not just locations that are being added.
+   * **Note**: This array is not applicable if business policies are being used by the seller.
    */
   excludedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
   /**
    * This field indicates how many business days that the seller needs to ship the item after payment is made by the buyer. The handling time is required by most categories. Top-rated sellers typically set the handling time to 0 or 1 day, but longer handling times are supported.
-   *
    * **Note**: This field is not applicable if business policies are being used by the seller.
    */
   handlingTimeDuration?: ListingTimeDuration | null | undefined;
   /**
    * This array is used to add or modify locations where the seller will ship the item. The values specified in this array can be continents, geographical regions or countries. The **excludedShipToLocations** and **includedShipToLocations** lists should not contradict one another. If there is a contradiction between the shipping exclusions and inclusions, the exclusion usually takes precedence. This means if a location is both included and excluded, it will be treated as excluded.
-   *
-   * **Notes**:
-   * - The entire array of shipping locations must be included for an update, and not just locations that are being added.
-   * - This array is not applicable if business policies are being used by the seller.
+   * **Note**: The entire array of shipping locations must be included for an update, and not just locations that are being added.
+   * **Note**: This array is not applicable if business policies are being used by the seller.
    */
   includedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
   /**
-   * This object is used to modify information on shipping options local to the country of the marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to add or change a shipping rate table to use against the listings and fields to add or change a shipping discount.
-   *
-   * **Note**: This object is not applicable if business policies are being used by the seller.
+   * This container is used to modify information on shipping local to the marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to add or change a shipping rate table to use against the listings and fields to add or change a shipping discount.
+   * **Note**: This container is not applicable if business policies are being used by the seller.
    */
   marketplaceShippingOptions?: UpdateListingShippingOptionsInput | null | undefined;
   /**
-   * This object is used to modify information on shipping options not local to the country of the marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to specify a shipping rate table to use against the listings and fields to add or change a shipping discount.
-   *
-   * **Note**: This object is not applicable if business policies are being used by the seller.
+   * This container is used to modify information on shipping not local to the marketplace, including the shipping cost type used (flat vs. calculated). There is also a field to specify a shipping rate table to use against the listings and fields to add or change a shipping discount.
+   * **Note**: This container is not applicable if business policies are being used by the seller.
    */
   nonMarketplaceShippingOptions?: UpdateListingShippingOptionsInput | null | undefined;
   /**
    * This field is used to provide information of shipping services that are available to the buyer for shipment of the item, and the costs associated with using each one. Each available shipping service option is identified through the **shippingServiceCode** field.
-   *
-   * **Notes**:
-   * - A total of 10 shipping service options may be specified, with up to five of them being domestic shipping services within the country of the marketlace and up to five of them being international shipping services originating outside of the country of the marketplace.
-   * - This array is not needed if business policies are being used by the seller.
+   * **Maximum number of shipping services**: 10, out of which 5 apply for locations within the marketplace and other 5 apply for locations outside of marketplace
+   * **Note**: This array is not needed if business policies are being used by the seller.
    */
   shippingServices?: Array<UpdateListingShippingServiceInput> | null | undefined;
 };
@@ -5682,17 +5292,15 @@ export type UpdateListingTaxTermsInput = {
   salesTaxApplicableToShipping?: boolean | null | undefined;
   /**
    * This field is used to specify a US territory or a Canadian province that will be charged the sales tax rate specified in the **salesTaxPercentage** field. The supported US territories are `AS` (America Samoa), `GU` (Guam), `MP` (Northern Mariana Islands), `PW` (Palau), and `VI` (US Virgin Islands). The two-letter codes for Canadian provinces can be found here on the [Government of Canada](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/completing-slips-summaries/financial-slips-summaries/return-investment-income-t5/provincial-territorial-codes.html) website.
-   *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
   salesTaxJurisdictionId?: string | null | undefined;
   /**
    * This field is used along with **salesTaxJurisdictionId** field to set or modify the sales tax rate for a specific US territory or a Canadian province. The percentage set here will be applied to sale price as the sales tax for the order line item. The value passed in is stored with a precision of 1 digits after the decimal point.
-   *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
   salesTaxPercentage?: unknown;
-  /** This field is included and set to 'true' if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to 'true', the values contained in the other sales tax fields (if set) in this object will be overridden by the values set in the sales tax table. */
+  /** This field is included and set to 'true' if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to 'true', the values contained in the other sales tax fields (if set) in this container will be overridden by the values set in the sales tax table. */
   salesTaxTableUsed?: boolean | null | undefined;
   /** This field is used to provide a special category of tax such as a recycling fee or disposal tax. */
   thirdPartyTaxCategoryCode?: string | null | undefined;
@@ -5706,64 +5314,58 @@ export type UpdateListingTaxTermsInput = {
 
 /** This type is used to add or modify listing terms details for the listing, including listing duration, item location, return policy, fulfillment terms, and more. */
 export type UpdateListingTermsInput = {
-  /** This object is used for classified ad listings, and adds or modifies contact information for the seller, including days and hours when the seller accepts inquiries from potential buyers. */
+  /** This container is used for classified ad listings, and adds or modifies contact information for the seller, including days and hours when the seller accepts inquiries from potential buyers. */
   adsSellerContact?: UpdateListingSellerContactInput | null | undefined;
-  /** This object is used if the seller wishes to make changes to **Best Offer** settings, including enabling or disabling the Best Offer feature, or to add, modify, or remove the auto-accept and auto-reject thresholds. */
+  /** This container is used if the seller wishes to make changes to **Best Offer** settings, including enabling or disabling the Best Offer feature, or to add, modify, or remove the auto-accept and auto-reject thresholds. */
   bestOfferTerms?: UpdateListingBestOfferTermsInput | null | undefined;
-  /** This object is used to disable or enable a seller's account-level buyer restrictions and/or set or modify a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
+  /** This container is used to disable or enable a seller's account-level buyer restrictions and/or set or modify a quantity limit per buyer threshold for a multiple-quantity, fixed price listing. */
   buyerRestrictions?: UpdateListingBuyerRestrictionsInput | null | undefined;
   /**
-   * This object is used if the seller wishes to make the listing a charitable listing, or if a charity is already set up, this object is used to change the charitable organization and/or the donation percentage per sale.
-   *
+   * This container is used if the seller wishes to make the listing a charitable listing, or if a charity is already set up, this container is used to change the charitable organization and/or the donation percentage per sale.
    * **Note**: eBay for Charity is only supported on the eBay US, eBay UK, eBay Germany, and eBay Canada marketplaces.
    */
   charity?: UpdateListingCharityInput | null | undefined;
-  /** This object is used to add or modify global or country-specific product compliance and/or takeback policies for a listing. */
+  /** This container is used to add or modify global or country-specific product compliance and/or takeback policies for a listing. */
   customPolicies?: UpdateListingCustomPoliciesInput | null | undefined;
-  /** This object is used to modify details on how the item will be delivered to the buyer. The data under this object includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. This object also has a **businessPolicyId** field that is used to associate a fulfillment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. */
+  /** This container is used to modify details on how the item will be delivered to the buyer. The data under this container includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. This container also has a **businessPolicyId** field that is used to associate a fulfillment business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. */
   fulfillmentTerms?: UpdateListingFulfillmentTermsInput | null | undefined;
   /** This field can be included and set to 'true' if the seller wishes to make the listing private. With private listings, the eBay user and feedback scores for bidders and buyers are obfuscated to everyone except for the seller. If the scheduled or active listing is currently marked as a private listing and the seller does not wish to keep this setting, this field should be included and set to 'false'. */
   hideParticipation?: boolean | null | undefined;
-  /** This array can be used if the seller wishes to add or modify site visibility settings. With site visibility, sellers can choose to actively display their listing on one or more other eBay marketplaces for a small fee. Currently, this feature can only be used on the EBAY_US, EBAY_CA, EBAY_GB, and EBAY_IE marketplaces. EBAY_US and EBAY_CA listings can specify `UNITED_KINGDOM` in this array to have their listing displayed on the EBAY_GB and EBAY_IE marketplaces, and EBAY_GB and EBAY_IE listings can specify `NORTH_AMERICA` in this array to have their listing display on the EBAY_US and EBAY_CA marketplaces. */
+  /** This array can be used if the seller wishes to add or modify site visibility settings. With site visibility, sellers can choose to actively display their listing on one or more other eBay marketplaces for a small fee. Currently, this feature can only be used on the EBAY_US, EBAY_CA, EBAY_GB, and EBAY_IE marketplaces. EBAY_US and EBAY_CA listings can specify `EBAY_GB` and `EBAY_IE` in this array to have their listing displayed on the EBAY_GB and EBAY_IE marketplaces, and EBAY_GB and EBAY_IE listings can specify `EBAY_US` and `EBAY_CA` in this array to have their listing display on the EBAY_US and EBAY_CA marketplaces. */
   internationalSiteVisibility?: Array<CrossBorderTradingRegion> | null | undefined;
-  /** This object is used to change the actual physical location of the item(s) in this listing. The **country** field is always required, and then either the **location** or **postalCode** must be provided, but not necessarily both. */
+  /** This container is used to change the actual physical location of the item(s) in this listing. The **country** field is always required, and then either the **location** or **postalCode** must be provided, but not necessarily both. */
   itemLocation?: UpdateListingItemLocationInput | null | undefined;
-  /** This object is used to change the duration of the listing, and can also be used to modify the future date when a scheduled listing will become active. */
+  /** This container is used to change the duration of the listing, and can also be used to modify the future date when a scheduled listing will become active. */
   lifecycleTerms?: UpdateListingLifecycleTermsInput | null | undefined;
-  /** This object is used to add or modify the radius for a Motors Local Listing. The value supplied in the **distance** field sets the radius of the area in which the vehicle will be available and exposed to interested local buyers. The seller's supplied **postalCode** or **location** field value will be used as the center point for this radius. You can use the [getMotorsListingPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getMotorsListingPolicies) method of the **Metadata API** to get the supported listing distance values for a leaf category. Seller provide the unit of measurement for the **distance** value through the **distanceUnit** field. */
+  /** This container is used to add or modify the radius for a Motors Local Listing. The value supplied in the **distance** field sets the radius of the area in which the vehicle will be available and exposed to interested local buyers. The seller's supplied **postalCode** or **location** field value will be used as the center point for this radius. You can use the [getMotorsListingPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getMotorsListingPolicies) method of the **Metadata API** to get the supported listing distance values for a leaf category. Seller provide the unit of measurement for the **distance** value through the **distanceUnit** field. */
   localListingDistance?: UpdateListingLocalDistanceInput | null | undefined;
   /**
    * This field is needed to modify the lot size for the lot-enabled listing. With lot-enabled listing, the seller is selling a set of two or more similar/related items as a part of one listing. An example of a lot listing might be a collection of children's clothes. The value specified in this field will be the number of distinct items in the lot. Not all leaf categories support lot listings, and the [getCategoryPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCategoryPolicies) method can be used to see which leaf categories do support lot listings.
-   *
-   * **Minimum value**: 2
-   * **Maximum value**: 450,000
+   * **Min value**: 2
+   * **Max value**: 450,000
    */
   lotSize?: number | null | undefined;
   /**
    * A reference identifier used to attribute the source of data across API families. This ID is returned in the response of the **listingPreviewsCreationTaskById** query of the **Inventory Mapping API**. To ensure continuity and traceability of the data flow, it is strongly recommend that you include this reference ID in any create, update, or relist mutation. Using this ID associates any mutations with the listing preview referenced to create or update the listing.
-   *
-   * **Maximum length**: 25
+   * **Max length**: 25
    */
   mappingReferenceId?: string | null | undefined;
-  /** This object is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
+  /** This container is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This container also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. This container is optional for sellers not opted into business policies. */
   paymentTerms?: UpdateListingPaymentTermsInput | null | undefined;
-  /** This object is used to add or modify various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
+  /** This container is used to add or modify various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
   regulatory?: UpdateListingRegulatoryInput | null | undefined;
-  /** This object is used to modify a domestic return policy and/or an international return policy (if the seller ships internationally) that is to be used for the listing. This object also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. With the exception of a few categories, listings generally require return policies even if the seller's *return policy* is to not accept returns. */
+  /** This container is used to modify a domestic return policy and/or an international return policy (if the seller ships internationally) that is to be used for the listing. This container also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. With the exception of a few categories, this container is generally required even if the seller's *return policy* is to not accept returns. */
   returnTerms?: UpdateListingReturnTermsInput | null | undefined;
   /**
    * This field is used by the seller to add or modify custom, application-specific data associated with the listing. The string specified here is stored by eBay with the listing but it is not used by eBay in any way other than that.
-   *
    * **Note**: If this field is included, the text provided will overwrite the custom data text that is currently associated with the listing.
-   *
-   * **Maximum length**: 32
+   * **Max length**: 32
    */
   sellerCustomData?: string | null | undefined;
-  /** This object is used to add or modify various tax information, including VAT rates, sales tax rates to US territories and Canadian provinces, and special tax category codes. */
+  /** This container is used to add or modify various tax information, including VAT rates, sales tax rates to US territories and Canadian provinces, and special tax category codes. */
   taxTerms?: UpdateListingTaxTermsInput | null | undefined;
   /**
-   * This object is used to enable or disable Bold Title or Gallery Plus listing upgrades, or to add, modify, or remove a Subtitle. Each of these listing upgrades will incur a small fee.
-   *
+   * This container is used to enable or disable Bold Title or Gallery Plus listing upgrades, or to add, modify, or remove a Subtitle. Each of these listing upgrades will incur a small fee.
    * **Note**: If any of these listing upgrades are currently active on the listing but the seller chooses to disable one or more of them, the seller will generally not receive a refund against the fee that was charged for these listing upgrades when they were first added to the listing.
    */
   visualEnhancements?: UpdateListingVisualEnhancementsInput | null | undefined;
@@ -5773,13 +5375,11 @@ export type UpdateListingTermsInput = {
 export type UpdateListingVariationImagesVaryByTraitInput = {
   /**
    * The trait name by which pictures of the item variations vary. The specified trait will be used to determine which images to display when a buyer selects a variation in the View Item page. For example, if the trait is 'Color', then a corresponding product image in the **traitValueImages** array will be displayed when that color is selected in the View Item page. The trait name specified here must be one of the variation traits specified in the **variationTraits** array.
-   *
-   * **Maximum length**: 65 characters
+   * **Max length**: 65 characters.
    */
   traitName: string;
   /**
    * This array is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is 'Color', each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the *traitImageUrls** array.
-   *
    * **Note**: The full list of trait value images must be included in this array, and not just the ones that are being added.
    */
   traitValueImages: Array<UpdateListingVariationTraitValueImageInput>;
@@ -5789,35 +5389,29 @@ export type UpdateListingVariationImagesVaryByTraitInput = {
 export type UpdateListingVariationTraitValueImageInput = {
   /**
    * An array of one or more images that demonstrate the corresponding **traitValue**. For example, if the **traitName** is 'Color' and the **traitValue** is 'Red', the image(s) would show a red variation of the product. Depending on the product, one image per variation may be enough, but multiple images may be specified for each **traitValue**. For example, it is possible that a seller would want to show the front and back of each shirt in each color.
-   *
-   * **Notes**:
-   * = The full list of image URLs must be included in this array, and not just the ones that are being added.
-   * - All images, whether they are hosted by eBay Picture Server (EPS) or self-hosted, must comply with eBay picture requirements. eBay Picture Server (EPS) and self-hosted picture URLs should not be mixed, and all URLs must use 'https' and not 'http'.
-   *
-   * **Maximum number of images per trait value**: 12.
+   * **Note**: The full list of image URLs must be included in this array, and not just the ones that are being added.
+   * **Note** All images, whether they are hosted by eBay Picture Server (EPS) or self-hosted, must comply with eBay picture requirements. eBay Picture Server (EPS) and self-hosted picture URLs should not be mixed, and all URLs must use 'https' and not 'http'.
+   * **Max number of images per trait value**: 12.
    */
   traitImageUrls: Array<unknown>;
   /**
-   * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is `Color`, values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
-   *
-   * **Maximum length**: 65 characters
+   * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is 'Color', values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
+   * **Max length**: 65 characters.
    */
   traitValue: string;
 };
 
 /** This type is used to add or modify name-value pairs for the traits where each SKU within a multiple-SKU listing differs, such as 'Color' and 'Size'. Each available color and each available size will be listed through the **variationTraits** array. If the listing featured t-shirts, each variation within that listing would have a unique color and size combination such as 'Blue, Large'. */
 export type UpdateListingVariationsInput = {
-  /** This object identifies the main trait by which variations differ, and provides image URLs demonstrating the variations of this trait for each variation. For example, the varying trait may be 'Color', and image URLs would be provided showcasing the different color of each variation. */
+  /** This container identifies the main trait by which variations differ, and provides image URLs demonstrating the variations of this trait for each variation. For example, the varying trait may be 'Color', and image URLs would be provided showcasing the different color of each variation. */
   imagesVaryByTrait?: UpdateListingVariationImagesVaryByTraitInput | null | undefined;
   /**
    * This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be 'Color', and all of the available colors would be specified in the corresponding **values** array. Another trait might be 'Size', and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as 'Color' and 'Size', each variation would have a different combination of each of these traits, such as a 'Large, Red' shirt.
-   * The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method of the **Taxonomy API** can be used to retrieve aspects that are optional, recommended or required for a specific category. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method in the **Taxonomy API** works similarly but is processed asynchronously and provides optional, recommended or required aspects every leaf category on an eBay marketplace. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method can be paired up with the **Taxonomy SDK** to help maintain an up-to-date list of aspects for each leaf category.
-   *
+   * The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method of the **Taxonomy API** can be used to retrieve aspects that are optional, recommended or required for a specific category. The  [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method in the **Taxonomy API** works similarly but is processed asynchronously and provides optional, recommended or required aspects every leaf category on an eBay marketplace. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method can be paired up with the **Taxonomy SDK** to help maintain an up-to-date list of aspects for each leaf category.
    * **Note**: The full list of all variation traits and values must be included in this array, and not just the ones that are being added.
-   *
-   * **Maximum number of traits**: 5
-   * **Maximum number of values per trait**: 50
-   * **Maximum length of each trait name and value**: 65 characters
+   * **Max number of traits**: 5.
+   * **max values per trait**: 50.
+   * **Max length of each trait name and value**: 65 characters.
    */
   variationTraits?: Array<NameValuesPairInput> | null | undefined;
 };
@@ -5826,55 +5420,47 @@ export type UpdateListingVariationsInput = {
 export type UpdateListingVisualEnhancementsInput = {
   /**
    * This field is used to enable or disable the Bold Title listing upgrade. With this upgrade, the listing title will be in boldface type in search results for greater visibility.
-   *
-   * **Notes**:
-   * - If this listing upgrade is disabled for an active listing, the seller is generally not entitled to a refund against that fee.
-   * - This feature cannot be enabled for a motor vehicle listing as motor vehicle listing titles are automatically generated by eBay based on Year, Make, Model, and other aspects of the vehicle such as engine type and trim.
+   * **Note**: If this listing upgrade is disabled for an active listing, the seller is generally not entitled to a refund against that fee.
+   * **Note**: This feature cannot be enabled for a motor vehicle listing as motor vehicle listing titles are automatically generated by eBay based on Year, Make, Model, and other aspects of the vehicle such as engine type and trim.
    */
   boldTitle?: boolean | null | undefined;
   /**
    * This field is used to enable or disable the Gallery Plus feature. With Gallery Plus, a larger gallery image of the item is displayed in search results.
-   *
-   * **Notes**:
-   * - If the this listing upgrade is disabled for an active listing, the seller is generally not entitled to a refund against that fee.
-   * - This feature cannot be enabled for a motor vehicle listing.
+   * **Note**: If the this listing upgrade is disabled for an active listing, the seller is generally not entitled to a refund against that fee.
+   * **Note**: This feature cannot be enabled for a motor vehicle listing.
    */
   galleryPlus?: boolean | null | undefined;
   /**
    * This field is used to add or modify a customized subtitle for the listing. By using a subtitle, more keywords can be provided and search results may be improved.
-   *
-   * **Notes**:
-   * - If this field is included, the text in this field will overwrite the current subtitle if one is defined for the listing.
-   * - If the this listing upgrade is disabled for an active listing, the seller is generally not entitled to a refund against that fee.
-   *
-   * **Maximum length**: 55 characters
+   * **Note**: If this field is included, the text in this field will overwrite the current subtitle if one is defined for the listing.
+   * **Note**: If the this listing upgrade is disabled for an active listing, the seller is generally not entitled to a refund against that fee.
+   * **Max length**: 55 characters.
    */
   subtitle?: string | null | undefined;
 };
 
-/** This type is used to add or modify a shipping business policy that is to be used for the listing and/or to override the shipping costs for one or more shipping service options defined in the shipping business policy. */
+/** This type is used to add or modify a domestic return policy or an international return policy (if the seller ships internationally) that is to be used for the listing. This container also has a **businessPolicyId** field that is used to associate a return business policy with the listing, and that must be used instead of the other fields in this container if the seller's account is opted into business policies. */
 export type UpdateShippingBusinessPolicyInput = {
-  /** This field is used to add or modify a shipping business policy that will be used for the listing. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all shipping business policies defined for a seller on an eBay marketplace. */
+  /** This field is used to specify a fulfillment business policy to use for the listing. If this field is used, none of the other fields in this container should be used since all shipping settings are configured in the business policy instead. The [getFulfillmentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/fulfillment_policy/methods/getFulfillmentPolicies) method can be used to retrieve all fulfillment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId: string | number;
-  /** This array is used to override the shipping costs for one or more shipping service options defined in the shipping business policy being used for the listing. */
+  /** This array is used to override the shipping costs for one or more shipping service options defined in the fulfillment terms being used for the listing. */
   overrideShippingOptions?: Array<UpdateListingOverrideShippingOptionInput> | null | undefined;
 };
 
 /**
- * This base request type for the **userSavedSearches** query is used to specify pagination parameters for retrieving a user's saved searches.
- *
- * **Note**: All parameters are optional. If not provided, defaults will be used.
+ * The base request type for the **userSavedSearches** query. This container is used to specify pagination parameters for retrieving a user's saved searches.
+ * **Note:** All parameters are optional. If not provided, defaults will be used.
  */
 export type UserSavedSearchesInput = {
-  /** This object can be used to specify optional pagination settings that can be used to control page size and navigate through multiple pages of results. If pagination settings are not provided through this object, default pagination parameters will be applied. */
+  /** This container can be used to specify optional pagination settings that can be used to control page size and navigate through multiple pages of results. If pagination settings are not provided through this container, default pagination parameters will be applied. */
   pagination?: PageInfoInput | null | undefined;
 };
 
-/** This enumerated type indicates the protocol for the video playlist. Supported protocols are `DASH` (Dynamic Adaptive Streaming over HTTP) and `HLS` (HTTP Live Streaming). */
+/** This enumerated type indicates the protocol for the video playlist. Supported protocols are 'DASH' (Dynamic Adaptive Streaming over HTTP) and 'HLS' (HTTP Live Streaming). */
 export type VideoPlaylistProtocolEnum =
-  /** This enum value indicates the protocol for the video playlist is `DASH` (Dynamic Adaptive Streaming over HTTP). */
+  /** This enum value indicates the protocol for the video playlist is 'DASH' (Dynamic Adaptive Streaming over HTTP). */
   | 'DASH'
-  /** This enum value indicates the protocol for the video playlist is `HLS` (HTTP Live Streaming). */
+  /** This enum value indicates the protocol for the video playlist is 'HLS' (HTTP Live Streaming). */
   | 'HLS';
 
 /** This enumerated type represents the categories of video processing failures. */
@@ -5884,7 +5470,7 @@ export type VideoProcessingFailureCategoryEnum =
   /** This enum value indicates that video processing failed due to invalid request parameters or data during video upload. */
   | 'REQUEST';
 
-/** This enumerated type indicates the reason for moderation failure. */
+/** This enumerated type indicates the reason for moderation failure.  */
 export type VideoRejectReasonEnum =
   /** This enum value indicates that the video is blocked because some parts are blurry and cannot be seen clearly. */
   | 'BLURRED'
@@ -5896,7 +5482,7 @@ export type VideoRejectReasonEnum =
   | 'FREEZES'
   /** This enum value indicates that the video is blocked due to an inappropriate depiction of minors. Refer to eBay's [Protecting minors policy](https://www.ebay.com/help/policies/prohibited-restricted-items/protecting-minors-policy?id=5057) for details. */
   | 'INAPPROPRIATE_DEPICTION'
-  /** This enum value indicates that the video is blocked because the Maximum length has been exceeded. */
+  /** This enum value indicates that the video is blocked because the max length has been exceeded. */
   | 'MAX_LENGTH_EXCEEDED'
   /** This enum value indicates that the video is blocked because it contains nudity. Refer to eBay's [Adult items policy](https://www.ebay.com/help/policies/prohibited-restricted-items/adult-items-policy?id=4278) for details. */
   | 'NUDITY'
@@ -5907,24 +5493,35 @@ export type VideoRejectReasonEnum =
   /** This enum value indicates that the video is blocked because some parts are pixelated and cannot be seen clearly. */
   | 'PIXELATED';
 
-/** This enumerated type indicates the video's status. Typically a video will progress through the following states: `PENDING_UPLOAD` -> `PROCESSING` -> `LIVE`. A video may also enter terminal states such as `PROCESSING_FAILED` or `BLOCKED` depending on various conditions, instead of reaching `LIVE`. New status values may be added in the future; clients should handle unknown values gracefully. */
+/** This enumerated type indicates the video's status. Typically a video will progress through the following states: 'PENDING_UPLOAD' -> 'PROCESSING' -> 'LIVE'. A video may also enter terminal states such as 'PROCESSING_FAILED' or 'BLOCKED' depending on various conditions, instead of reaching 'LIVE'. New Video status may be added in the future; clients should handle unknown values gracefully. */
 export type VideoStatusEnum =
-  /** This enum value indicates that the video is blocked. A video might be `BLOCKED` if it contains malware, or if it is blocked by the video moderation feature. */
+  /** This enum value indicates that the video is blocked. A video might be 'BLOCKED' if it contains malware, or if it is blocked by the video moderation feature. */
   | 'BLOCKED'
-  /** This enum value indicates that the video is live. When the status of the video is `LIVE`, this indicates the file has been processed and uploaded successfully. The playlist providing URLs for the video streaming protocols is generated when processing completes successfully. */
+  /** This enum value indicates that the video is live. When the status of the video is 'LIVE', this indicates the file has been processed and uploaded successfully. The playlist providing URLs for the video streaming protocols is generated when processing completes successfully. */
   | 'LIVE'
   /** This enum value indicates that the video is pending upload. The video is being associated with a video ID and has not been uploaded yet. */
   | 'PENDING_UPLOAD'
-  /** This enum value indicates that the video upload is processing. After a video upload is successfully completed, the status will show as `PROCESSING` until the video reaches one of the terminal states of `LIVE`, `BLOCKED`, or `PROCESSING_FAILED`. */
+  /** This enum value indicates that the video upload is processing. After a video upload is successfully completed, the status will show as 'PROCESSING' until the video reaches one of the terminal states of 'LIVE', 'BLOCKED', or 'PROCESSING_FAILED'. */
   | 'PROCESSING'
   /** This enum value indicates that the video failed to process. Videos can fail to process for a number of reasons such as the file being corrupted, the file being too large, or the file's size doesn't match what was provided in the metadata. Refer to the error messages to determine the cause of the video's failure to upload. */
   | 'PROCESSING_FAILED';
 
-/** This input type defines the input parameters for the **videoByIds** query. */
+/** This input defines the input parameters for the **videoByIds** query. */
 export type VideosByIdsInput = {
   /** This array specifies the unique identifiers of the video(s) for which to retrieve video metadata. */
   videoIds: Array<string | number>;
 };
+
+/** This enumerated type consists of the units of measurement that are used to specify shipping package weight. */
+export type WeightUnitType =
+  /** This enumeration value indicates that the shipping package weight is measured in grams. */
+  | 'GRAM'
+  /** This enumeration value indicates that the shipping package weight is measured in kilograms. */
+  | 'KILOGRAM'
+  /** This enumeration value indicates that the shipping package weight is measured in ounces. */
+  | 'OUNCE'
+  /** This enumeration value indicates that the shipping package weight is measured in pounds. */
+  | 'POUND';
 
 export type BulkUpdateInventoryMutationVariables = Exact<{
   input: BulkUpdateInventoryInput;
@@ -5932,28 +5529,18 @@ export type BulkUpdateInventoryMutationVariables = Exact<{
 
 
 export type BulkUpdateInventoryMutation = { bulkUpdateInventory:
-    | { __typename: 'BulkUpdateInventoryFailure', errorCode: string, errorMessage: string, failures: Array<{ listingItemIdentifier: { listingId: string | null, sku: string | null }, violations: Array<
-          | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-          | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-        >, warnings: Array<
-          | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
+    | { __typename: 'BulkUpdateInventoryFailure', errorCode: string, errorMessage: string, failures: Array<{ listingItemIdentifier: { listingId: string | null, sku: string | null }, violations: Array<{ violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }>, warnings: Array<
           | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
           | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         > | null }> }
     | { __typename: 'BulkUpdateInventoryPartialFailure', errorCode: string, errorMessage: string, successes: Array<{ listingItemIdentifier: { listingId: string | null, sku: string | null }, warnings: Array<
           | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
           | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
-          | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
-        > | null }>, failures: Array<{ listingItemIdentifier: { listingId: string | null, sku: string | null }, violations: Array<
-          | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-          | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-        >, warnings: Array<
-          | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
+        > | null }>, failures: Array<{ listingItemIdentifier: { listingId: string | null, sku: string | null }, violations: Array<{ violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }>, warnings: Array<
           | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
           | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         > | null }> }
     | { __typename: 'BulkUpdateInventorySuccess', successes: Array<{ listingItemIdentifier: { listingId: string | null, sku: string | null }, warnings: Array<
-          | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
           | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
           | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         > | null }> }
@@ -5974,13 +5561,8 @@ export type CreateListingMutation = { createListing:
            | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
-    | { __typename: 'CreateListingValidationError', errorCode: string, errorMessage: string, violations: Array<
-        | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-      >, warnings: Array<
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
+    | { __typename: 'CreateListingValidationError', errorCode: string, errorMessage: string, violations: Array<{ violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }>, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
@@ -5991,7 +5573,6 @@ export type CreateListingMutation = { createListing:
             | { __typename: 'BusinessPolicy' }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null }
            | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
@@ -6012,13 +5593,8 @@ export type CreateSecondChanceListingMutation = { createSecondChanceListing:
            | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
-    | { __typename: 'CreateSecondChanceListingValidationError', errorCode: string, errorMessage: string, violations: Array<
-        | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-      >, warnings: Array<
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
+    | { __typename: 'CreateSecondChanceListingValidationError', errorCode: string, errorMessage: string, violations: Array<{ violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }>, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
@@ -6029,7 +5605,6 @@ export type CreateSecondChanceListingMutation = { createSecondChanceListing:
             | { __typename: 'BusinessPolicy' }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null }
            | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, warnings: Array<
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
@@ -6050,13 +5625,8 @@ export type EndListingMutation = { endListing:
            | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
-    | { __typename: 'EndListingValidationError', errorCode: string, errorMessage: string, violations: Array<
-        | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-      >, warnings: Array<
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
+    | { __typename: 'EndListingValidationError', errorCode: string, errorMessage: string, violations: Array<{ violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }>, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
@@ -6084,13 +5654,8 @@ export type RelistListingMutation = { relistListing:
            | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, scheduledEndAt: string | null, listingStatus: ListingStatusEnum | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
-    | { __typename: 'RelistListingValidationError', errorCode: string, errorMessage: string, violations: Array<
-        | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }
-      >, warnings: Array<
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
+    | { __typename: 'RelistListingValidationError', errorCode: string, errorMessage: string, violations: Array<{ violationCode: string, violationDescription: string, inputPath: Array<string>, additionalInformation: Array<{ name: string, value: string }> | null }>, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
@@ -6101,7 +5666,6 @@ export type RelistListingMutation = { relistListing:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null }
            | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
@@ -6157,133 +5721,19 @@ export type SellerListingsQueryVariables = Exact<{
 }>;
 
 
-export type SellerListingsQuery = { sellerListings:
-    | { __typename: 'ListingIdsMaxLimitError', errorCode: string, errorMessage: string, maxAllowed: number }
-    | { __typename: 'ListingsSuccess', listings: Array<
-        | { __typename: 'ListingPartialSuccess', listingId: string, errors: Array<
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-            | { errorCode: string, errorMessage: string }
-          > }
-        | { __typename: 'ListingSuccess', listingId: string, listing:
-            | { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null } | null, items: Array<{ itemId: string, sku: string | null }> }
-            | { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null } | null, items: Array<{ itemId: string, sku: string | null }> }
-           | null }
-      > }
-   | null };
+export type SellerListingsQuery = { sellerListings: { listings: Array<{ __typename: 'ListingSuccess', listingId: string, listing:
+        | { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: unknown, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: unknown, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null }
+        | { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: unknown, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: unknown, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null }
+       | null }> } | null };
+
+type ListingFields_SingleSkuListing_Fragment = { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: unknown, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: unknown, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null };
+
+type ListingFields_VariationListing_Fragment = { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: unknown, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: unknown, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null };
+
+export type ListingFieldsFragment =
+  | ListingFields_SingleSkuListing_Fragment
+  | ListingFields_VariationListing_Fragment
+;
 
 export type StartListingPreviewsCreationMutationVariables = Exact<{
   input: StartListingPreviewsCreationInput;
@@ -6301,7 +5751,6 @@ export type UpdateListingMutation = { updateListing:
     | { __typename: 'UpdateListingSuccess', listingDiscount: Array<ListingFeeDiscount> | null, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, promotionalDiscount: { currency: CurrencyAlpha3Code | null, value: unknown } | null }> | null, warnings: Array<
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null, listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null, categories: { primaryCategory: { id: string }, secondaryCategory: { id: string } | null } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { fulfillmentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'FulfillmentTerms', digitalDeliverySupported: boolean | null, freeShippingAvailable: boolean | null, globalShippingSupported: boolean | null, inStorePickupSupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageWeight: { minorUnit: number | null, majorUnit: number | null } | null, packageDimensions: { height: number | null, length: number | null, width: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null, shippingService: { shippingServiceCode: string, displayName: string | null } | null }> | null } | null }
@@ -6309,16 +5758,11 @@ export type UpdateListingMutation = { updateListing:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null, listingPaymentMethods: Array<ListingPaymentMethod> | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null, motorVehicleDeposit: { daysToMakeFullPayment: ListingTimeDuration | null, depositRequired: boolean | null } | null }
            | null } | null } }
-    | { __typename: 'UpdateListingValidationError', errorCode: string, errorMessage: string, violations: Array<
-        | { inputPath: Array<string>, violationCode: string, violationDescription: string, additionalInformation: Array<{ name: string, value: string }> | null }
-        | { inputPath: Array<string>, violationCode: string, violationDescription: string, additionalInformation: Array<{ name: string, value: string }> | null }
-      >, warnings: Array<
-        | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
+    | { __typename: 'UpdateListingValidationError', errorCode: string, errorMessage: string, violations: Array<{ inputPath: Array<string>, violationCode: string, violationDescription: string, additionalInformation: Array<{ name: string, value: string }> | null }>, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
     | { __typename: 'UpdateListingValidationSuccess', listingDiscount: Array<ListingFeeDiscount> | null, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, promotionalDiscount: { currency: CurrencyAlpha3Code | null, value: unknown } | null }> | null, warnings: Array<
-        | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null, listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null, categories: { primaryCategory: { id: string }, secondaryCategory: { id: string } | null } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { fulfillmentTerms:
@@ -6360,7 +5804,136 @@ export type VideosByIdsQuery = { videosByIds:
        | null> }
    | null };
 
-
+export const ListingFieldsFragmentDoc = gql`
+    fragment ListingFields on ListingV2 {
+  sellerProduct {
+    title
+    ebayGeneratedTitle
+    description
+    images {
+      ebayImageUrl
+      externalImageUrl
+      order
+    }
+  }
+  listingId
+  marketplace
+  listingTerms {
+    listingFormat
+    lifecycleTerms {
+      listingDurationInDays
+      createdAt
+      actualEndAt
+      endListingReason
+      listingStatus
+      scheduledEndAt
+      startAt
+    }
+    listingFulfillmentTerms {
+      inStorePickupSupported
+      globalShippingSupported
+      freeShippingAvailable
+      digitalDeliverySupported
+      packageSpecifications {
+        irregularPackage
+        listingPackageType
+        listingUnitOfMeasure
+        packageDimensions {
+          height
+          length
+          unit
+          width
+        }
+        packageWeight {
+          majorUnit
+          minorUnit
+          unit
+        }
+      }
+      shippingTerms {
+        buyerResponsibleForShipping
+        handlingTimeDuration
+        includedShipToLocations {
+          country
+          continent
+          sellerShippingRegion
+        }
+        excludedShipToLocations {
+          continent
+          country
+          sellerShippingRegion
+        }
+      }
+    }
+    listingReturnTerms {
+      businessPolicy {
+        businessPolicyId
+        description
+        marketplace
+        name
+      }
+      domesticReturnTerms {
+        listingRefundMethod
+        returnAccepted
+        returnDuration
+        returnShipmentInvoicee
+      }
+      returnInstructions
+      internationalReturnTerms {
+        listingRefundMethod
+        returnAccepted
+        returnDuration
+        returnShipmentInvoicee
+      }
+    }
+    listingPaymentTerms {
+      businessPolicy {
+        businessPolicyId
+      }
+      immediatePay
+      paymentInstructions
+    }
+    internationalSiteVisibility
+    hideParticipation
+    visualEnhancements {
+      boldTitle
+      galleryPlus
+      subtitle
+    }
+    bestOfferTerms {
+      acceptBestOffer
+      autoAcceptThresholdAmount {
+        original {
+          currency
+          value
+        }
+      }
+      autoDeclineThresholdAmount {
+        original {
+          currency
+          value
+        }
+      }
+    }
+    taxTerms {
+      salesTaxApplicableToShipping
+      salesTaxJurisdictionId
+      salesTaxPercentage
+      salesTaxTableUsed
+      thirdPartyTaxCategoryCode
+      vatPercentage
+      vatRecognizedBusinessSeller
+      vatRestrictedToBusinessUser
+    }
+    itemLocation {
+      country
+      location
+      postalCode
+    }
+    totalQuantityAvailable
+  }
+}
+    `;
 export const BulkUpdateInventoryDocument = gql`
     mutation BulkUpdateInventory($input: BulkUpdateInventoryInput!) {
   bulkUpdateInventory(input: $input) {
@@ -7615,41 +7188,18 @@ export const SellerListingSearchDocument = gql`
 export const SellerListingsDocument = gql`
     query SellerListings($input: SellerListingsInput!) {
   sellerListings(input: $input) {
-    __typename
-    ... on ListingsSuccess {
-      listings {
-        __typename
-        ... on ListingSuccess {
-          listingId
-          listing {
-            listingId
-            marketplace
-            sellerProduct {
-              title
-            }
-            items {
-              itemId
-              sku
-            }
-          }
-        }
-        ... on ListingPartialSuccess {
-          listingId
-          errors {
-            errorCode
-            errorMessage
-          }
+    listings {
+      __typename
+      ... on ListingSuccess {
+        listingId
+        listing {
+          ...ListingFields
         }
       }
     }
-    ... on ListingIdsMaxLimitError {
-      errorCode
-      errorMessage
-      maxAllowed
-    }
   }
 }
-    `;
+    ${ListingFieldsFragmentDoc}`;
 export const StartListingPreviewsCreationDocument = gql`
     mutation StartListingPreviewsCreation($input: StartListingPreviewsCreationInput!) {
   startListingPreviewsCreation(input: $input) {

@@ -1,5 +1,19 @@
+// Copyright 2026 eBay Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 import { createClient, createConfig, type Client } from "@hey-api/client-fetch";
-import { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
+import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
 import { TokenContext } from "../../configuration/tokenContext.js";
@@ -24,74 +38,44 @@ function errorStatusCode(error: unknown): number | undefined {
   return undefined;
 }
 
-// Shared plumbing for the typed REST wrappers. The wrappers delegate to the
-// generated @hey-api SDK functions (which perform the HTTP); this base only
-// provides what the Java REST clients also share: a per-API client bound to the
-// right base URL, `mergedHeaders` composition, per-call `TokenContext` scoping,
-// and translation of transport errors into `ListingManagementException`.
+/**
+ * Shared plumbing for the typed REST wrappers. The wrappers delegate to the generated
+ * hey-api functions, which perform the HTTP. This base supplies the per-API client bound
+ * to the right base URL, header composition, per-call TokenContext scoping, and
+ * translation of transport errors into ListingManagementException.
+ */
 export abstract class GeneratedRestClient {
   protected readonly client: Client;
-
-  // Timeout configuration (in milliseconds) matching Java SDK defaults
-  private static readonly CONNECT_TIMEOUT = 10000; // 10 seconds
-  private static readonly READ_TIMEOUT = 30000; // 30 seconds
-  private static readonly WRITE_TIMEOUT = 30000; // 30 seconds
 
   constructor(
     baseUrl: string,
     private readonly auth: KiotaAuthProvider,
     private readonly config: ListingManagementConfiguration
   ) {
-    // Configure client with base URL. Note: @hey-api/client-fetch uses AbortSignal
-    // for timeout control per request, not a global config option. The timeout
-    // is applied at the fetch level when making requests.
-    this.client = createClient(
-      createConfig({
-        baseUrl,
-      })
-    );
+    this.client = createClient(createConfig({ baseUrl }));
   }
 
   /**
-   * Get the read timeout in milliseconds.
+   * Config defaults, then per-call overrides, then bearer auth. Authorization is applied
+   * last so request options cannot override it. Evaluated inside `run` so the per-call
+   * token is in scope.
    */
-  protected getReadTimeout(): number {
-    return GeneratedRestClient.READ_TIMEOUT;
-  }
-
-  /**
-   * Get the write timeout in milliseconds.
-   */
-  protected getWriteTimeout(): number {
-    return GeneratedRestClient.WRITE_TIMEOUT;
-  }
-
-  /**
-   * Get the connect timeout in milliseconds.
-   */
-  protected getConnectTimeout(): number {
-    return GeneratedRestClient.CONNECT_TIMEOUT;
-  }
-
-  // Config defaults + per-call overrides + bearer auth. The Authorization header
-  // is applied last so it cannot be overridden by request options. Evaluated
-  // inside `run` so the per-call token (TokenContext) is in scope.
   protected headers(requestOptions?: RequestOptions): Record<string, string> {
     const headers: Record<string, string> = {};
-    const defaultOptions = this.config.defaultRequestOptions || new RequestOptions();
-    for (const [k, v] of defaultOptions.getHeaders()) {
-      headers[k] = v;
+    const defaultOptions = this.config.defaultRequestOptions ?? new RequestOptions();
+    for (const [name, value] of defaultOptions.getHeaders()) {
+      headers[name] = value;
     }
     if (requestOptions) {
-      for (const [k, v] of requestOptions.getHeaders()) {
-        headers[k] = v;
+      for (const [name, value] of requestOptions.getHeaders()) {
+        headers[name] = value;
       }
     }
     headers["Authorization"] = `Bearer ${this.auth.getAuthorizationToken()}`;
     return headers;
   }
 
-  // Scopes the per-call token, unwraps `{ data }`, and maps errors.
+  /** Scopes the per-call token, unwraps `{ data }`, and maps transport errors. */
   protected async run<T>(
     accessToken: string | undefined,
     op: () => Promise<{ data?: T }>
@@ -107,11 +91,10 @@ export abstract class GeneratedRestClient {
             : typeof error === "string"
               ? error
               : JSON.stringify(error);
-        const statusCode = errorStatusCode(error);
         throw new ListingManagementException(
           message,
           error instanceof Error ? error : undefined,
-          statusCode
+          errorStatusCode(error)
         );
       }
     };

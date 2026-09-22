@@ -1,11 +1,27 @@
-import { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
+// Copyright 2026 eBay Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
 import { TokenContext } from "../../configuration/tokenContext.js";
 import { GraphQLException } from "../../exceptions/graphQLException.js";
 import { ListingManagementException } from "../../exceptions/listingManagementException.js";
 
-// Executes arbitrary GraphQL queries and returns raw JSON.
-// Escape hatch — no compile-time typing. Mirrors com.ebay.listingmanagement.clients.graphql.DynamicGraphQLClient
+/**
+ * Executes arbitrary GraphQL documents and returns raw JSON. Escape hatch with no
+ * compile-time typing.
+ */
 export class DynamicGraphQLClient {
   constructor(private readonly config: ListingManagementConfiguration) {}
 
@@ -21,38 +37,32 @@ export class DynamicGraphQLClient {
         "No access token. Pass accessToken or set ListingManagementConfiguration.accessToken."
       );
     }
-
     const headers: Record<string, string> = {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
       Accept: "application/json",
     };
-    const defaultOptions = this.config.defaultRequestOptions || new RequestOptions();
-    for (const [k, v] of defaultOptions.getHeaders()) {
-      headers[k] = v;
+    const defaultOptions = this.config.defaultRequestOptions ?? new RequestOptions();
+    for (const [name, value] of defaultOptions.getHeaders()) {
+      headers[name] = value;
     }
     if (requestOptions) {
-      for (const [k, v] of requestOptions.getHeaders()) {
-        headers[k] = v;
+      for (const [name, value] of requestOptions.getHeaders()) {
+        headers[name] = value;
       }
     }
-
-    const body = JSON.stringify(variables !== undefined ? { query, variables } : { query });
-
-    const graphqlUrl = this.config.graphQLBaseUrl || "https://api.ebay.com/graphql";
-    const resp = await fetch(graphqlUrl, {
-      method: "POST",
-      headers,
-      body,
-    });
-
-    if (!resp.ok) {
-      throw new GraphQLException([`HTTP ${resp.status}: ${resp.statusText}`]);
+    const body = JSON.stringify(variables === undefined ? { query } : { query, variables });
+    const graphqlUrl = this.config.graphQLBaseUrl ?? "https://api.ebay.com/graphql";
+    const response = await fetch(graphqlUrl, { method: "POST", headers, body });
+    if (!response.ok) {
+      throw new GraphQLException([`HTTP ${response.status}: ${response.statusText}`]);
     }
-
-    const json = (await resp.json()) as { data?: unknown; errors?: Array<{ message: string }> };
+    const json = (await response.json()) as {
+      data?: unknown;
+      errors?: { message: string }[];
+    };
     if (json.errors && json.errors.length > 0) {
-      throw new GraphQLException(json.errors.map((e) => e.message));
+      throw new GraphQLException(json.errors.map((error) => error.message));
     }
     return json.data;
   }

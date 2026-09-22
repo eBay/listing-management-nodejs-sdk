@@ -1,7 +1,21 @@
+// Copyright 2026 eBay Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 import { GeneratedRestClient } from "./generatedRestClient.js";
-import { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
-import { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
-import { RequestOptions } from "../../configuration/requestOptions.js";
+import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
+import type { RequestOptions } from "../../configuration/requestOptions.js";
+import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import {
   getOrderTasks,
   createOrderTask,
@@ -11,9 +25,9 @@ import {
   getInventoryTask,
   getSchedules,
   createSchedule,
-  deleteSchedule,
   getSchedule,
   updateSchedule,
+  deleteSchedule,
   getLatestResultFile,
   getScheduleTemplate,
   getScheduleTemplates,
@@ -41,23 +55,32 @@ import {
   type CreateCustomerServiceMetricTaskData,
 } from "../../generated/feed/index.js";
 
-// Typed Feed REST wrapper — one method per operationId, delegating to the
-// generated @hey-api SDK. Mirrors com.ebay.listingmanagement.clients.rest.FeedClient.
+/** Typed feed REST wrapper. One method per operationId over the generated hey-api client. */
 export class FeedClient extends GeneratedRestClient {
   constructor(config: ListingManagementConfiguration, auth: KiotaAuthProvider) {
-    const baseUrl = config.feedBaseUrl || "https://api.ebay.com/sell/feed/v1";
-    super(baseUrl, auth, config);
+    super(config.feedBaseUrl ?? "https://api.ebay.com/sell/feed/v1", auth, config);
   }
 
-  // --- order tasks -------------------------------------------------------
-
-  async getOrderTasks(query?: GetOrderTasksData["query"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getOrderTasks(
+    query?: GetOrderTasksData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getOrderTasks({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
+      getOrderTasks({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async createOrderTask(body: CreateOrderTaskData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async createOrderTask(
+    body: CreateOrderTaskData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       createOrderTask({
         client: this.client,
@@ -68,21 +91,41 @@ export class FeedClient extends GeneratedRestClient {
     );
   }
 
-  async getOrderTask(taskId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getOrderTask(
+    taskId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getOrderTask({ client: this.client, throwOnError: true, path: { task_id: taskId }, headers: this.headers(requestOptions) })
+      getOrderTask({
+        client: this.client,
+        throwOnError: true,
+        path: { task_id: taskId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  // --- inventory tasks ---------------------------------------------------
-
-  async getInventoryTasks(query?: GetInventoryTasksData["query"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getInventoryTasks(
+    query: GetInventoryTasksData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getInventoryTasks({ client: this.client, throwOnError: true, query: query!, headers: this.headers(requestOptions) })
+      getInventoryTasks({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async createInventoryTask(body: CreateInventoryTaskData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async createInventoryTask(
+    body: CreateInventoryTaskData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       createInventoryTask({
         client: this.client,
@@ -93,47 +136,13 @@ export class FeedClient extends GeneratedRestClient {
     );
   }
 
-  async getInventoryTask(taskId: string, accessToken?: string, requestOptions?: RequestOptions) {
-    return this.run(accessToken, () =>
-      getInventoryTask({ client: this.client, throwOnError: true, path: { task_id: taskId }, headers: this.headers(requestOptions) })
-    );
-  }
-
-  // --- customer service metric tasks -------------------------------------
-
-  async getCustomerServiceMetricTasks(
-    query?: GetCustomerServiceMetricTasksData["query"],
+  async getInventoryTask(
+    taskId: string,
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
     return this.run(accessToken, () =>
-      getCustomerServiceMetricTasks({ client: this.client, throwOnError: true, query: query!, headers: this.headers(requestOptions) })
-    );
-  }
-
-  async createCustomerServiceMetricTask(
-    body: CreateCustomerServiceMetricTaskData["body"],
-    acceptLanguage: string,
-    accessToken?: string,
-    requestOptions?: RequestOptions
-  ) {
-    return this.run(accessToken, () =>
-      createCustomerServiceMetricTask({
-        client: this.client,
-        throwOnError: true,
-        body,
-        headers: {
-          ...this.headers(requestOptions),
-          "Content-Type": "application/json",
-          "Accept-Language": acceptLanguage,
-        },
-      })
-    );
-  }
-
-  async getCustomerServiceMetricTask(taskId: string, accessToken?: string, requestOptions?: RequestOptions) {
-    return this.run(accessToken, () =>
-      getCustomerServiceMetricTask({
+      getInventoryTask({
         client: this.client,
         throwOnError: true,
         path: { task_id: taskId },
@@ -142,15 +151,26 @@ export class FeedClient extends GeneratedRestClient {
     );
   }
 
-  // --- schedules ---------------------------------------------------------
-
-  async getSchedules(query: GetSchedulesData["query"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getSchedules(
+    query: GetSchedulesData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getSchedules({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
+      getSchedules({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async createSchedule(body: CreateScheduleData["body"], accessToken?: string, requestOptions?: RequestOptions) {
+  async createSchedule(
+    body: CreateScheduleData["body"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       createSchedule({
         client: this.client,
@@ -161,9 +181,18 @@ export class FeedClient extends GeneratedRestClient {
     );
   }
 
-  async getSchedule(scheduleId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getSchedule(
+    scheduleId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getSchedule({ client: this.client, throwOnError: true, path: { schedule_id: scheduleId }, headers: this.headers(requestOptions) })
+      getSchedule({
+        client: this.client,
+        throwOnError: true,
+        path: { schedule_id: scheduleId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
@@ -184,31 +213,41 @@ export class FeedClient extends GeneratedRestClient {
     );
   }
 
-  async deleteSchedule(scheduleId: string, accessToken?: string, requestOptions?: RequestOptions) {
-    return this.run(accessToken, () =>
-      deleteSchedule({ client: this.client, throwOnError: true, path: { schedule_id: scheduleId }, headers: this.headers(requestOptions) })
-    );
-  }
-
-  async getLatestResultFile(scheduleId: string, accessToken?: string, requestOptions?: RequestOptions) {
-    return this.run(accessToken, () =>
-      getLatestResultFile({ client: this.client, throwOnError: true, path: { schedule_id: scheduleId }, headers: this.headers(requestOptions) })
-    );
-  }
-
-  // --- schedule templates ------------------------------------------------
-
-  async getScheduleTemplates(
-    query: GetScheduleTemplatesData["query"],
+  async deleteSchedule(
+    scheduleId: string,
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
     return this.run(accessToken, () =>
-      getScheduleTemplates({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
+      deleteSchedule({
+        client: this.client,
+        throwOnError: true,
+        path: { schedule_id: scheduleId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async getScheduleTemplate(scheduleTemplateId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getLatestResultFile(
+    scheduleId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getLatestResultFile({
+        client: this.client,
+        throwOnError: true,
+        path: { schedule_id: scheduleId },
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async getScheduleTemplate(
+    scheduleTemplateId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
       getScheduleTemplate({
         client: this.client,
@@ -219,17 +258,39 @@ export class FeedClient extends GeneratedRestClient {
     );
   }
 
-  // --- tasks -------------------------------------------------------------
-
-  async getTasks(query?: GetTasksData["query"], accessToken?: string, requestOptions?: RequestOptions) {
+  async getScheduleTemplates(
+    query: GetScheduleTemplatesData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getTasks({ client: this.client, throwOnError: true, query, headers: this.headers(requestOptions) })
+      getScheduleTemplates({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async getTasks(
+    query?: GetTasksData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getTasks({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
   async createTask(
     body: CreateTaskData["body"],
-    marketplaceId: string,
+    xEbayCMarketplaceId: string,
     acceptLanguage?: string,
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -239,37 +300,59 @@ export class FeedClient extends GeneratedRestClient {
         client: this.client,
         throwOnError: true,
         body,
-        headers: {
-          ...this.headers(requestOptions),
-          "Content-Type": "application/json",
-          "X-EBAY-C-MARKETPLACE-ID": marketplaceId,
-          ...(acceptLanguage ? { "Accept-Language": acceptLanguage } : {}),
-        },
+        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId, ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
     );
   }
 
-  async getTask(taskId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getInputFile(
+    taskId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getTask({ client: this.client, throwOnError: true, path: { task_id: taskId }, headers: this.headers(requestOptions) })
+      getInputFile({
+        client: this.client,
+        throwOnError: true,
+        path: { task_id: taskId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async getInputFile(taskId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getResultFile(
+    taskId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getInputFile({ client: this.client, throwOnError: true, path: { task_id: taskId }, headers: this.headers(requestOptions) })
+      getResultFile({
+        client: this.client,
+        throwOnError: true,
+        path: { task_id: taskId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
-  async getResultFile(taskId: string, accessToken?: string, requestOptions?: RequestOptions) {
+  async getTask(
+    taskId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
     return this.run(accessToken, () =>
-      getResultFile({ client: this.client, throwOnError: true, path: { task_id: taskId }, headers: this.headers(requestOptions) })
+      getTask({
+        client: this.client,
+        throwOnError: true,
+        path: { task_id: taskId },
+        headers: this.headers(requestOptions),
+      })
     );
   }
 
   async uploadFile(
     taskId: string,
-    body?: UploadFileData["body"],
+    body: UploadFileData["body"],
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
@@ -280,6 +363,52 @@ export class FeedClient extends GeneratedRestClient {
         path: { task_id: taskId },
         body,
         headers: { ...this.headers(requestOptions), "Content-Type": "multipart/form-data" },
+      })
+    );
+  }
+
+  async getCustomerServiceMetricTasks(
+    query: GetCustomerServiceMetricTasksData["query"],
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getCustomerServiceMetricTasks({
+        client: this.client,
+        throwOnError: true,
+        query,
+        headers: this.headers(requestOptions),
+      })
+    );
+  }
+
+  async createCustomerServiceMetricTask(
+    body: CreateCustomerServiceMetricTaskData["body"],
+    acceptLanguage: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      createCustomerServiceMetricTask({
+        client: this.client,
+        throwOnError: true,
+        body,
+        headers: { ...this.headers(requestOptions), "Content-Type": "application/json", "Accept-Language": acceptLanguage },
+      })
+    );
+  }
+
+  async getCustomerServiceMetricTask(
+    taskId: string,
+    accessToken?: string,
+    requestOptions?: RequestOptions
+  ) {
+    return this.run(accessToken, () =>
+      getCustomerServiceMetricTask({
+        client: this.client,
+        throwOnError: true,
+        path: { task_id: taskId },
+        headers: this.headers(requestOptions),
       })
     );
   }
