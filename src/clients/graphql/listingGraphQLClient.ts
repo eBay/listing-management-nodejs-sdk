@@ -14,7 +14,6 @@
 
 import { GraphQLClient, ClientError } from "graphql-request";
 import { RequestOptions } from "../../configuration/requestOptions.js";
-import { TokenContext } from "../../configuration/tokenContext.js";
 import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import { GraphQLException } from "../../exceptions/graphQLException.js";
 import { ListingManagementException } from "../../exceptions/listingManagementException.js";
@@ -84,7 +83,7 @@ export class ListingGraphQLClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ): Promise<T> {
-    const token = accessToken ?? TokenContext.get() ?? this.config.accessToken;
+    const token = accessToken !== undefined ? accessToken : this.config.accessToken;
     if (!token) {
       throw new ListingManagementException(
         "No access token. Pass accessToken or set ListingManagementConfiguration.accessToken."
@@ -248,7 +247,14 @@ export class ListingGraphQLClient {
     );
   }
 
-  /** Escape hatch for ad-hoc, untyped documents. Returns the raw `data`. */
+  /**
+   * Execute an arbitrary GraphQL query or mutation (escape hatch).
+   *
+   * WARNING — GraphQL injection risk. Never interpolate user-supplied input
+   * directly into the query string. Always pass dynamic values via `variables`
+   * so the server handles escaping. This method is intentionally unsafe and
+   * untyped; prefer the generated operations when they cover the query.
+   */
   executeRawUnsafe(
     query: string,
     variables?: Record<string, unknown>,

@@ -56,12 +56,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createImageFromFile({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "multipart/form-data" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "multipart/form-data" },
       })
     );
   }
@@ -71,12 +71,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createImageFromUrl({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -86,12 +86,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getImage({
         client: this.client,
         throwOnError: true,
         path: { image_id: imageId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -101,12 +101,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createVideo({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -116,12 +116,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getVideo({
         client: this.client,
         throwOnError: true,
         path: { video_id: videoId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -134,12 +134,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       uploadVideo({
         client: this.client,
         throwOnError: true,
         path: { video_id: videoId },
-        headers: { ...this.headers(requestOptions), "Content-Type": contentType, ...(contentLength === undefined ? {} : { "Content-Length": contentLength }), ...(contentRange === undefined ? {} : { "Content-Range": contentRange }) },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": contentType, ...(contentLength === undefined ? {} : { "Content-Length": contentLength }), ...(contentRange === undefined ? {} : { "Content-Range": contentRange }) },
       })
     );
   }
@@ -149,12 +149,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createDocument({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -164,12 +164,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createDocumentFromUrl({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -179,12 +179,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getDocument({
         client: this.client,
         throwOnError: true,
         path: { document_id: documentId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -195,13 +195,13 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       uploadDocument({
         client: this.client,
         throwOnError: true,
         path: { document_id: documentId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "multipart/form-data" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "multipart/form-data" },
       })
     );
   }
@@ -211,12 +211,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       downloadPostOrderDocument({
         client: this.client,
         throwOnError: true,
         path: { document_id: documentId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -226,12 +226,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       removePostOrderDocument({
         client: this.client,
         throwOnError: true,
         path: { document_id: documentId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -241,12 +241,12 @@ export class MediaClient extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       uploadPostOrderDocument({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "multipart/form-data" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "multipart/form-data" },
       })
     );
   }

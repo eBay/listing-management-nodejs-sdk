@@ -27,6 +27,4 @@ import { type Config, type ClientOptions as DefaultClientOptions, createClient, 
  */
 export type CreateClientConfig<T extends DefaultClientOptions = ClientOptions> = (override?: Config<DefaultClientOptions & T>) => Config<Required<DefaultClientOptions> & T>;
 
-export const client = createClient(createConfig<ClientOptions>({
-    baseUrl: 'https://apim.ebay.com/commerce/media/v1_beta'
-}));
+export const client = createClient(createConfig<ClientOptions>());

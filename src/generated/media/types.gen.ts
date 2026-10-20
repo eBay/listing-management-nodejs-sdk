@@ -894,5 +894,5 @@ export type UploadPostOrderDocumentResponses = {
 export type UploadPostOrderDocumentResponse = UploadPostOrderDocumentResponses[keyof UploadPostOrderDocumentResponses];
 
 export type ClientOptions = {
-    baseUrl: 'https://apim.ebay.com/commerce/media/v1_beta' | 'https://apim.ebay.com/commerce/media/v1_beta' | 'https://apim.ebay.com/commerce/media/v1_beta' | 'https://apim.ebay.com/commerce/media/v1_beta' | 'https://apim.ebay.com/commerce/media/v1_beta' | 'https://apim.ebay.com/commerce/media/v1_beta' | 'https://apim.ebay.com/commerce/media/v1_beta' | 'https://api.ebay.com/commerce/media/v1_beta' | 'https://api.ebay.com/commerce/media/v1_beta' | 'https://api.ebay.com/commerce/media/v1_beta' | 'https://api.ebay.com/commerce/media/v1_beta' | 'https://apiz.ebay.com/commerce/media/v1_beta' | 'https://apiz.ebay.com/commerce/media/v1_beta' | 'https://apiz.ebay.com/commerce/media/v1_beta' | (string & {});
+    baseUrl: 'https://apim.ebay.com{basePath}' | 'https://api.ebay.com{basePath}' | 'https://api.ebay.com{basePath}' | 'https://api.ebay.com{basePath}' | 'https://api.ebay.com{basePath}' | 'https://apiz.ebay.com{basePath}' | 'https://apiz.ebay.com{basePath}' | 'https://apiz.ebay.com{basePath}' | (string & {});
 };

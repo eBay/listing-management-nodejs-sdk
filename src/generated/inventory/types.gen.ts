@@ -19,7 +19,7 @@
  */
 export type Address = {
     /**
-     * The first line of a street address. This field is required for store and fulfillment center locations. A street address is not required for warehouse locations.<br><br>This field will be returned if defined for an inventory location. <br><br><b>Maximum length</b>: 128
+     * The first line of a street address. This field is required for fulfillment center locations. A street address is not required for warehouse locations.<br><br>This field will be returned if defined for an inventory location. <br><br><b>Maximum length</b>: 128
      */
     addressLine1?: string;
     /**
@@ -27,7 +27,7 @@ export type Address = {
      */
     addressLine2?: string;
     /**
-     * The city in which the inventory location resides. This field is required for store and fulfillment center locations. For warehouse locations, this field is conditionally required as part of a <strong>city</strong> and <strong>stateOrProvince</strong> pair if a <strong>postalCode</strong> is not provided. If a <strong>postalCode</strong> is provided, the city is derived from the provided postal code and this field is technically optional.<br><br>This field is returned if defined for an inventory location. <br><br><b>Maximum length</b>: 128
+     * The city in which the inventory location resides. This field is required for fulfillment center locations. For warehouse locations, this field is conditionally required as part of a <strong>city</strong> and <strong>stateOrProvince</strong> pair if a <strong>postalCode</strong> is not provided. If a <strong>postalCode</strong> is provided, the city is derived from the provided postal code and this field is technically optional.<br><br>This field is returned if defined for an inventory location. <br><br><b>Maximum length</b>: 128
      */
     city?: string;
     /**
@@ -39,11 +39,11 @@ export type Address = {
      */
     county?: string;
     /**
-     * The postal/zip code of the address. eBay uses postal codes to surface In-Store Pickup items within the vicinity of a buyer's location, and it also uses postal codes (origin and destination) to estimate shipping costs when the seller uses calculated shipping. This field is required for store and fulfillment center locations. <br><br>For warehouse locations, this field is conditionally required if a <strong>city</strong> and <strong>stateOrProvince</strong> pair is not provided.<br><br><span class="tablenote"> <strong>Note:</strong> For warehouse locations, <strong>city</strong> and <strong>stateOrProvince</strong> pair can be used instead of a <strong>postalCode</strong> value, and then the postal code is just derived from the city and state/province.</span><br>This field is returned if defined for an inventory location. <br><br><b>Maximum length</b>: 16
+     * The postal/zip code of the address. eBay also uses postal codes (origin and destination) to estimate shipping costs when the seller uses calculated shipping. This field is required for fulfillment center locations. <br><br>For warehouse locations, this field is conditionally required if a <strong>city</strong> and <strong>stateOrProvince</strong> pair is not provided.<br><br><span class="tablenote"> <strong>Note:</strong> For warehouse locations, <strong>city</strong> and <strong>stateOrProvince</strong> pair can be used instead of a <strong>postalCode</strong> value, and then the postal code is just derived from the city and state/province.</span><br>This field is returned if defined for an inventory location. <br><br><b>Maximum length</b>: 16
      */
     postalCode?: string;
     /**
-     * The state/province in which the inventory location resides. This field is required for store and fulfillment center locations. For warehouse locations, this field is conditionally required as part of a <strong>city</strong> and <strong>stateOrProvince</strong> pair if a <strong>postalCode</strong> is not provided. If a <strong>postalCode</strong> is provided, the state or province is derived from the provided zip code and this field is technically optional.<br><br><b>Maximum length</b>: 128
+     * The state/province in which the inventory location resides. This field is required for fulfillment center locations. For warehouse locations, this field is conditionally required as part of a <strong>city</strong> and <strong>stateOrProvince</strong> pair if a <strong>postalCode</strong> is not provided. If a <strong>postalCode</strong> is provided, the state or province is derived from the provided zip code and this field is technically optional.<br><br><b>Maximum length</b>: 128
      */
     stateOrProvince: string;
 };
@@ -63,11 +63,12 @@ export type Amount = {
 };
 
 /**
- * This type is used to specify the quantity of the inventory item that is available for purchase if the item will be shipped to the buyer, and the quantity of the inventory item that is available for In-Store Pickup at one or more of the merchant's physical stores. In-Store Pickup is only available to large merchants selling on the US, UK, Germany, and Australia sites.
+ * This type is used to specify the quantity of the inventory item that is available for purchase if the item will be shipped to the buyer.
  */
 export type Availability = {
     /**
-     * This container consists of an array of one or more of the merchant's physical store locations where the inventory item is available for In-Store Pickup orders. The merchant's location, the quantity available, and the fulfillment time (how soon the item will be ready for pickup after the order takes place) are all in this container. In-Store Pickup is only available to large merchants selling on the US, UK, Germany, and Australia sites.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     pickupAtLocationAvailability?: Array<PickupAtLocationAvailability>;
     /**
@@ -95,16 +96,18 @@ export type AvailabilityDistribution = {
 };
 
 /**
- * This enumeration type is used to indicate whether an inventory item has quantity available for purchase at the merchant's store indicated in the <strong>pickupAtLocationAvailability.merchantLocationKey</strong> field. This type is only applicable to inventory available for In-Store Pickup orders. | - **IN_STOCK**: This enumeration value indicates that the inventory item has quantity available for purchase at the merchant's store indicated in the <strong>pickupAtLocationAvailability.merchantLocationKey</strong> field. The quantity available for purchase is shown in the <strong>pickupAtLocationAvailability.quantity</strong> field. If the product is "In Stock", the corresponding <strong>pickupAtLocationAvailability.Quantity</strong> value should be an integer value greater than 0. - **OUT_OF_STOCK**: This enumeration value indicates that the inventory item is out of stock at the merchant's store indicated in the <strong>pickupAtLocationAvailability.merchantLocationKey</strong> field. If the product is "Out of Stock", the corresponding <strong>pickupAtLocationAvailability.Quantity</strong> value should be 0. - **SHIP_TO_STORE**: This enumeration value indicates that the merchant's store (indicated in the <strong>pickupAtLocationAvailability.merchantLocationKey</strong> field) is temporarily out of stock of the product, but some inventory of the product is being shipped from a warehouse to that store. The quantity being shipped is shown in the <strong>pickupAtLocationAvailability.quantity</strong> field, and this value should be an integer value greater than 0.
+ * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+ * @deprecated
  */
 export type AvailabilityTypeEnum = 'IN_STOCK' | 'OUT_OF_STOCK' | 'SHIP_TO_STORE';
 
 /**
- * This type is used to specify the quantity of the inventory items that are available for purchase if the items will be shipped to the buyer, and the quantity of the inventory items that are available for In-Store Pickup at one or more of the merchant's physical stores.<br><br>In-Store Pickup is only available to large merchants selling on the US, UK, Germany, and Australia sites.
+ * This type is used to specify the quantity of the inventory items that are available for purchase if the items will be shipped to the buyer.
  */
 export type AvailabilityWithAll = {
     /**
-     * This container consists of an array of one or more of the merchant's physical stores where the inventory item is available for in-store pickup.<br><br>The store ID, the quantity available, and the fulfillment time (how soon the item will be ready for pickup after the order occurs) are all returned in this container.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     pickupAtLocationAvailability?: Array<PickupAtLocationAvailability>;
     /**
@@ -359,7 +362,7 @@ export type CountryPolicy = {
 export type CurrencyCodeEnum = 'AED' | 'AFN' | 'ALL' | 'AMD' | 'ANG' | 'AOA' | 'ARS' | 'AUD' | 'AWG' | 'AZN' | 'BAM' | 'BBD' | 'BDT' | 'BGN' | 'BHD' | 'BIF' | 'BMD' | 'BND' | 'BOB' | 'BRL' | 'BSD' | 'BTN' | 'BWP' | 'BYR' | 'BZD' | 'CAD' | 'CDF' | 'CHF' | 'CLP' | 'CNY' | 'COP' | 'CRC' | 'CUP' | 'CVE' | 'CZK' | 'DJF' | 'DKK' | 'DOP' | 'DZD' | 'EGP' | 'ERN' | 'ETB' | 'EUR' | 'FJD' | 'FKP' | 'GBP' | 'GEL' | 'GHS' | 'GIP' | 'GMD' | 'GNF' | 'GTQ' | 'GYD' | 'HKD' | 'HNL' | 'HRK' | 'HTG' | 'HUF' | 'IDR' | 'ILS' | 'INR' | 'IQD' | 'IRR' | 'ISK' | 'JMD' | 'JOD' | 'JPY' | 'KES' | 'KGS' | 'KHR' | 'KMF' | 'KPW' | 'KRW' | 'KWD' | 'KYD' | 'KZT' | 'LAK' | 'LBP' | 'LKR' | 'LRD' | 'LSL' | 'LTL' | 'LYD' | 'MAD' | 'MDL' | 'MGA' | 'MKD' | 'MMK' | 'MNT' | 'MOP' | 'MRO' | 'MUR' | 'MVR' | 'MWK' | 'MXN' | 'MYR' | 'MZN' | 'NAD' | 'NGN' | 'NIO' | 'NOK' | 'NPR' | 'NZD' | 'OMR' | 'PAB' | 'PEN' | 'PGK' | 'PHP' | 'PKR' | 'PLN' | 'PYG' | 'QAR' | 'RON' | 'RSD' | 'RUB' | 'RWF' | 'SAR' | 'SBD' | 'SCR' | 'SDG' | 'SEK' | 'SGD' | 'SHP' | 'SLL' | 'SOS' | 'SRD' | 'STD' | 'SYP' | 'SZL' | 'THB' | 'TJS' | 'TMT' | 'TND' | 'TOP' | 'TRY' | 'TTD' | 'TWD' | 'TZS' | 'UAH' | 'UGX' | 'USD' | 'UYU' | 'UZS' | 'VEF' | 'VND' | 'VUV' | 'WST' | 'XAF' | 'XCD' | 'XOF' | 'XPF' | 'YER' | 'ZAR' | 'ZMW' | 'ZWL';
 
 /**
- * An enumerated type defining the days of the week. This type is used by the <strong>dayOfWeekEnum</strong> field under the <strong>operatingHours</strong> container to indicate which days a merchant's store is open to pick up In-Store Pickup or Click and Collect orders. It is also used by the <b>weeklySchedule</b> container to specify cut-off hours for a fulfillment center. | - **MONDAY**: This enumeration value indicates that the store is open on Monday for the hours specified through the operatingHours.intervals container, or that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Monday. - **TUESDAY**: This enumeration value indicates that the store is open on Tuesday for the hours specified through the operatingHours.intervals container, or that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Tuesday. - **WEDNESDAY**: This enumeration value indicates that the store is open on Wednesday for the hours specified through the operatingHours.intervals container, or that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Wednesday. - **THURSDAY**: This enumeration value indicates that the store is open on Thursday for the hours specified through the operatingHours.intervals container, or that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Thursday. - **FRIDAY**: This enumeration value indicates that the store is open on Friday for the hours specified through the operatingHours.intervals container, or that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Friday. - **SATURDAY**: This enumeration value indicates that the store is open on Saturday for the hours specified through the operatingHours.intervals container, or that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Saturday. - **SUNDAY**: This enumeration value indicates that the store is open on Sunday for the hours specified through the operatingHours.intervals container, or that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Sunday.
+ * An enumerated type defining the days of the week. This type is used by the <b>weeklySchedule</b> container to specify cut-off hours for a fulfillment center. | - **MONDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Monday. - **TUESDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Tuesday. - **WEDNESDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Wednesday. - **THURSDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Thursday. - **FRIDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Friday. - **SATURDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Saturday. - **SUNDAY**: This enumeration value indicates that a fulfillment center has a cut-off time specified through the weeklySchedule.cutOffTime field on Sunday.
  */
 export type DayOfWeekEnum = 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
 
@@ -412,7 +415,7 @@ export type EbayOfferDetailsWithAll = {
      */
     charity?: Charity;
     /**
-     * This container is used to provide the eco-participation fee for a product. Use the <a href="/develop/api/sell/metadata_api#sell-metadata_api-marketplace-getextendedproducerresponsibilitypolicies" target="_blank">getExtendedProducerResponsibilityPolicies</a>Â method of theÂ <strong>Sell Metadata API</strong> to retrieve categories that support eco-participation fee for a specified marketplace.
+     * This container is used to provide the eco-participation fee for a product. Use the <a href="/develop/api/sell/metadata_api#sell-metadata_api-marketplace-getextendedproducerresponsibilitypolicies" target="_blank">getExtendedProducerResponsibilityPolicies</a> method of the <strong>Sell Metadata API</strong> to retrieve categories that support eco-participation fee for a specified marketplace.
      */
     extendedProducerResponsibility?: ExtendedProducerResponsibility;
     /**
@@ -514,7 +517,7 @@ export type EbayOfferDetailsWithId = {
      */
     charity?: Charity;
     /**
-     * This container is used to provide the eco-participation fee for a product. Use the <a href="/develop/api/sell/metadata_api#sell-metadata_api-marketplace-getextendedproducerresponsibilitypolicies" target="_blank">getExtendedProducerResponsibilityPolicies</a>Â method of theÂ <strong>Sell Metadata API</strong> to retrieve categories that support eco-participation fee for a specified marketplace.
+     * This container is used to provide the eco-participation fee for a product. Use the <a href="/develop/api/sell/metadata_api#sell-metadata_api-marketplace-getextendedproducerresponsibilitypolicies" target="_blank">getExtendedProducerResponsibilityPolicies</a> method of the <strong>Sell Metadata API</strong> to retrieve categories that support eco-participation fee for a specified marketplace.
      */
     extendedProducerResponsibility?: ExtendedProducerResponsibility;
     /**
@@ -592,7 +595,7 @@ export type EbayOfferDetailsWithKeys = {
      */
     charity?: Charity;
     /**
-     * This container is used to provide the eco-participation fee for a product.<br><br>Use the <a href="develop/api/sell/metadata_api#sell-metadata_api-marketplace-getextendedproducerresponsibilitypolicies" >getExtendedProducerResponsibilityPolicies</a>Â method of theÂ <strong>Sell Metadata API</strong> to retrieve categories that support eco-participation fee for a specified marketplace.
+     * This container is used to provide the eco-participation fee for a product.<br><br>Use the <a href="develop/api/sell/metadata_api#sell-metadata_api-marketplace-getextendedproducerresponsibilitypolicies" >getExtendedProducerResponsibilityPolicies</a> method of the <strong>Sell Metadata API</strong> to retrieve categories that support eco-participation fee for a specified marketplace.
      */
     extendedProducerResponsibility?: ExtendedProducerResponsibility;
     /**
@@ -966,7 +969,8 @@ export type Hazmat = {
 };
 
 /**
- * This type is used by the <strong>intervals</strong> container to define the opening and closing times of a store location's working day. Local time (in Military format) is used, with the following format: <code>hh:mm:ss</code>.
+ * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+ * @deprecated
  */
 export type Interval = {
     /**
@@ -1134,7 +1138,7 @@ export type InventoryItemWithSkuLocale = {
  */
 export type InventoryItemWithSkuLocaleGroupKeys = {
     /**
-     * This container shows the quantity of the inventory item that is available for purchase if the item will be shipped to the buyer, and/or the quantity of the inventory item that is available for In-Store Pickup at one or more of the merchant's physical stores.
+     * This container shows the quantity of the inventory item that is available for purchase if the item will be shipped to the buyer.
      */
     availability?: AvailabilityWithAll;
     /**
@@ -1176,7 +1180,7 @@ export type InventoryItemWithSkuLocaleGroupKeys = {
  */
 export type InventoryItemWithSkuLocaleGroupid = {
     /**
-     * This container is used to specify the quantity of the inventory item that are available for purchase if the item will be shipped to the buyer, and the quantity of the inventory item that are available for In-Store Pickup at one or more of the merchant's physical stores.
+     * This container is used to specify the quantity of the inventory item that is available for purchase if the item will be shipped to the buyer.
      */
     availability?: AvailabilityWithAll;
     /**
@@ -1256,7 +1260,7 @@ export type InventoryItems = {
  */
 export type InventoryLocation = {
     /**
-     * This container is used to add any addition physical address and geographical coordinate information for a warehouse, store, or fulfillment center inventory location.<br><br><span class="tablenote"><b>Note:</b> For warehouse and store inventory locations, address fields can be updated any number of times. For fulfilment center locations, address fields cannot be updated. However, if any address fields were omitted during the <b>createInventoryLocation</b> call, they can be added through this method.</span><br><span class="tablenote"><b>Note:</b> When updating a warehouse location to a fulfillment center, sellers can update any of the address fields a single time during the same call used to make this update. After this, they can no longer be updated.</span>
+     * This container is used to add any additional physical address and geographical coordinate information for a warehouse or fulfillment center inventory location.<br><br><span class="tablenote"><b>Note:</b> For warehouse inventory locations, address fields can be updated any number of times. For fulfillment center locations, address fields cannot be updated. However, if any address fields were omitted during the <b>createInventoryLocation</b> call, they can be added through this method.</span><br><span class="tablenote"><b>Note:</b> When updating a warehouse location to a fulfillment center, sellers can update any of the address fields a single time during the same call used to make this update. After this, they can no longer be updated.</span>
      */
     location?: LocationDetails;
     /**
@@ -1264,7 +1268,8 @@ export type InventoryLocation = {
      */
     locationAdditionalInformation?: string;
     /**
-     * This text field is generally used by the merchant to provide/update special pickup instructions for a store inventory location. Although this field is optional, it is recommended that merchants provide this field to create a pleasant and easy pickup experience for In-Store Pickup and Click and Collect orders. If this field is not included in the call request payload, eBay will use the default pickup instructions contained in the merchant's profile (if available). Whatever text is passed in this field will replace the current text string defined for this field. If the text will not change, the same text should be passed in once again. <br><br><b>Maximum length</b>: 1000
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     locationInstructions?: string;
     /**
@@ -1276,11 +1281,12 @@ export type InventoryLocation = {
      */
     locationWebUrl?: string;
     /**
-     * This text field is used by the merchant to update the name of the inventory location. This name should be a human-friendly name as it will be in In-Store Pickup and Click and Collect listings. A name is not required for warehouse locations. For store locations, this field is not immediately required, but will be required before an offer enabled with the In-Store Pickup or Click and Collect capability can be published. So, if the seller omitted this field in the <strong>createInventoryLocation</strong> call, it is required for an <strong>updateInventoryLocation</strong> call. The name that is passed in this field will replace any other name that may be defined for this field.
+     * This text field is used by the merchant to update the name of the inventory location. This name should be a human-friendly name. A name is not required for warehouse locations. The name that is passed in this field will replace any other name that may be defined for this field.
      */
     name?: string;
     /**
-     * This container is used to provide/update the regular operating hours for a store location during the days of the week. A <strong>dayOfWeekEnum</strong> field and an <strong>intervals</strong> container will be needed for each day of the week that the location is open. Note that if operating hours are already set for a location for a specific day of the week, whatever is set through an <strong>updateInventoryLocation</strong> call will override those existing hours.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     operatingHours?: Array<OperatingHours>;
     /**
@@ -1288,7 +1294,8 @@ export type InventoryLocation = {
      */
     phone?: string;
     /**
-     * This container is used to provide/update the special operating hours for a store location on a specific date, such as a holiday. The special hours specified for the specific date will override the normal operating hours for that particular day of the week. If special hours have already been set up for an inventory location, specifying special hours through an <strong>updateInventoryLocation</strong> call will only add to the list, unless the date(s) used are the same special date(s) already set up, in which case, the special hours set up through the <strong>updateInventoryLocation</strong> call will override the existing special hours.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     specialHours?: Array<SpecialHours>;
     /**
@@ -1306,7 +1313,7 @@ export type InventoryLocation = {
  */
 export type InventoryLocationFull = {
     /**
-     * This required container is used to set the physical address and geographical coordinates of a warehouse, store, or fulfillment center inventory location. A warehouse location only requires the postal code and country OR city, province/state, and country, and does not require a full street address. However, the seller may still supply a full street address for a warehouse location. A complete address (<b>addressLine1</b>, <b>city</b>, <b>stateOrProvince</b>, <b>postalCode</b>, and <b>country</b>) is required for store and fulfillment center locations.<br><br><span class="tablenote"><b>Note:</b> For fulfillment center locations, the <b>addressLine1</b>, <b>stateOrProvince</b>, <b>country</b> and <b>postalCode</b> fields cannot be changed once they have been set, though they can be added through the <strong>updateInventoryLocation</strong> method if they were omitted during location creation.</span>
+     * This required container is used to set the physical address and geographical coordinates of a warehouse or fulfillment center inventory location. A warehouse location only requires the postal code and country OR city, province/state, and country, and does not require a full street address. However, the seller may still supply a full street address for a warehouse location. A complete address (<b>addressLine1</b>, <b>city</b>, <b>stateOrProvince</b>, <b>postalCode</b>, and <b>country</b>) is required for fulfillment center locations.<br><br><span class="tablenote"><b>Note:</b> For fulfillment center locations, the <b>addressLine1</b>, <b>stateOrProvince</b>, <b>country</b> and <b>postalCode</b> fields cannot be changed once they have been set, though they can be added through the <strong>updateInventoryLocation</strong> method if they were omitted during location creation.</span>
      */
     location: LocationDetails;
     /**
@@ -1314,11 +1321,12 @@ export type InventoryLocationFull = {
      */
     locationAdditionalInformation?: string;
     /**
-     * This text field is generally used by the merchant to provide special pickup instructions for a store inventory location. Although this field is optional, it is recommended that merchants provide this field to create a pleasant and easy pickup experience for In-Store Pickup and Click and Collect orders. If this field is not included in the call request payload, eBay will use the default pickup instructions contained in the merchant's profile (if available).
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     locationInstructions?: string;
     /**
-     * This container is used to define the function of the inventory location. Typically, an inventory location will serve as a store, warehouse, or fulfillment center, but in some cases, an inventory location may be more than one type.<br><br>For In-Store Pickup inventory, set <b>StoreTypeEnum</b> to <code>STORE</code>.<br><br>To utilize the Multi-warehouse program, set <b>StoreTypeEnum</b> to <code>FULFILLMENT_CENTER</code>.<br><br>If this container is omitted, the location type of the inventory location will default to <code>WAREHOUSE</code>. See <a href="/develop/api/sell/inventory_api#sell-inventory_api-location-getinventorylocation.storetypeenum">StoreTypeEnum</a> for the supported values.<br><br><b>Default</b>: <code>WAREHOUSE</code>
+     * This array is used to define the function of the inventory location as either a <code>WAREHOUSE</code> or a <code>FULFILLMENT_CENTER</code>.<br><br>To utilize the Multi-warehouse program, use <code>FULFILLMENT_CENTER</code>.<br><br><b>Default</b>: <code>WAREHOUSE</code>
      */
     locationTypes?: Array<StoreTypeEnum>;
     /**
@@ -1330,11 +1338,12 @@ export type InventoryLocationFull = {
      */
     merchantLocationStatus?: StatusEnum;
     /**
-     * The seller-defined name of the inventory location. This name should be a human-friendly name as it will be displayed in In-Store Pickup and Click and Collect listings. A name is not required for warehouse locations. For store locations, this field is not immediately required, but will be required before an offer enabled with the In-Store Pickup or Click and Collect capability can be published. So, if the seller omits this field in a <strong>createInventoryLocation</strong> call, it becomes required for an <strong>updateInventoryLocation</strong> call.<br><br><b>Maximum length</b>: 1000
+     * The seller-defined name of the inventory location. This name should be a human-friendly name.<br><br><b>Maximum length</b>: 1000
      */
     name?: string;
     /**
-     * This container is used to express the regular operating hours for a store location during each day of the week. A <strong>dayOfWeekEnum</strong> field and an <strong>intervals</strong> container will be needed for each day of the week that the store location is open.<br><br>Although not technically required, this container is highly recommended to be used to specify operating hours for a store location.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     operatingHours?: Array<OperatingHours>;
     /**
@@ -1342,7 +1351,8 @@ export type InventoryLocationFull = {
      */
     phone: string;
     /**
-     * This container is used to express the special operating hours for a store inventory location on a specific date, such as a holiday. The special hours specified for the specific date will override the normal operating hours for that particular day of the week.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     specialHours?: Array<SpecialHours>;
     /**
@@ -1360,7 +1370,7 @@ export type InventoryLocationFull = {
  */
 export type InventoryLocationResponse = {
     /**
-     * This container provides location details of an inventory location. The <strong>address</strong> container will always be returned, but it will not always have a complete street address. Except in the case of a store or fulfillment center location, a full address is not a requirement when setting up an inventory location. The <strong>geoCoordinates</strong> container will only be returned if the merchant provided geographical coordinates. The <strong>locationId</strong> field is always returned, but this value is only used internally by eBay.
+     * This container provides details of an inventory location. The <strong>address</strong> container will always be returned, but it will not always have a complete street address, as a WAREHOUSE location does not require a full street address. The <strong>geoCoordinates</strong> container will only be returned if the seller provided geographical coordinates. The <strong>locationId</strong> field is always returned, but this value is only used internally by eBay.
      */
     location: Location;
     /**
@@ -1368,11 +1378,12 @@ export type InventoryLocationResponse = {
      */
     locationAdditionalInformation?: string;
     /**
-     * This text field is used by the merchant to provide special pickup instructions for the store location. This field can help create a pleasant and easy pickup experience for In-Store Pickup and Click and Collect orders. If this field was not set up through a <strong>createInventoryLocation</strong> or a <strong>updateInventoryLocation</strong> call, eBay will use the default pickup instructions contained in the merchant's profile.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     locationInstructions?: string;
     /**
-     * This container defines the function of the inventory location. Typically, a location will serve as a store, warehouse, or fulfillment center, but in some cases, an inventory location may be more than one type.
+     * This array indicates if the inventory location is a warehouse or a fulfillment center.
      */
     locationTypes: Array<StoreTypeEnum>;
     /**
@@ -1388,19 +1399,22 @@ export type InventoryLocationResponse = {
      */
     merchantLocationStatus: StatusEnum;
     /**
-     * The name of the inventory location. This name should be a human-friendly name as it will be displayed in In-Store Pickup and Click and Collect listings. For store inventory locations, this field is not required for the <strong>createInventoryLocation</strong> call, but a store inventory location must have a defined <strong>name</strong> value before an In-Store Pickup and Click and Collect enabled offer is published. So, if the seller omits this field in the <strong>createInventoryLocation</strong> call, it will have to be added later through a <strong>updateInventoryLocation</strong> call.
+     * The name of the inventory location. This name should be a human-friendly name.
      */
     name?: string;
     /**
-     * This container shows the regular operating hours for a store location during the days of the week. A <strong>dayOfWeekEnum</strong> field and an <strong>intervals</strong> container is shown for each day of the week that the location is open.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     operatingHours?: Array<OperatingHours>;
     /**
-     * The phone number for an inventory location. This field will typically only be returned for store locations.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     phone: string;
     /**
-     * This container shows the special operating hours for a store or fulfillment center location on a specific date or dates.
+     * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+     * @deprecated
      */
     specialHours?: Array<SpecialHours>;
     /**
@@ -1506,7 +1520,7 @@ export type LocaleEnum = 'en_US' | 'en_CA' | 'fr_CA' | 'en_GB' | 'en_AU' | 'en_I
  */
 export type Location = {
     /**
-     * The <strong>address</strong> container is always returned in <strong>getInventoryLocation</strong>/<strong>getInventoryLocations</strong> calls. Except in the case of a store or fulfillment center location, a full address is not a requirement when setting up an inventory location.
+     * The <strong>address</strong> container is always returned in <strong>getInventoryLocation</strong>/<strong>getInventoryLocations</strong> calls. Except in the case of a fulfillment center location, a full address is not a requirement when setting up an inventory location.
      */
     address: Address;
     /**
@@ -1534,11 +1548,11 @@ export type LocationAvailabilityDetails = {
  */
 export type LocationDetails = {
     /**
-     * This required container sets the physical address of an inventory location. Except in the case store or fulfillment center location, a full address is not a requirement when setting up a location. For warehouse locations, the fields required in this container are either of the following sets:<ul><li><b>city</b>, <b>stateOrProvince</b>, and <b>country</b></li><li><b>postalCode</b> and <b>country</b></li></ul>
+     * This required container sets the physical address of an inventory location. Except in the case of a fulfillment center location, a full address is not a requirement when setting up a location. For warehouse locations, the fields required in this container are either of the following sets:<ul><li><b>city</b>, <b>stateOrProvince</b>, and <b>country</b></li><li><b>postalCode</b> and <b>country</b></li></ul>
      */
     address: Address;
     /**
-     * This container is used to set the Global Positioning System (GPS) latitude and longitude coordinates for the inventory location.<br><br>Geographical coordinates are required for the location of In-Store Pickup inventory.
+     * This container is used to set the Global Positioning System (GPS) latitude and longitude coordinates for the inventory location. Geo-coordinates are used for FULFILLMENT_CENTER locations for delivery route-planning purposes (shorter distance to buyer generally means faster delivery). They are optional for WAREHOUSE locations.
      */
     geoCoordinates?: GeoCoordinates;
 };
@@ -1853,7 +1867,8 @@ export type Offers = {
 };
 
 /**
- * This type is used to express the regular operating hours of a merchant's store or fulfillment center during the days of the week.
+ * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+ * @deprecated
  */
 export type OperatingHours = {
     /**
@@ -1912,7 +1927,8 @@ export type PackageWeightAndSize = {
 };
 
 /**
- * This type is used to specify/indicate the quantity of the inventory item that is available for an In-Store Pickup order at the merchant's physical store (specified by the <strong>merchantLocationKey</strong> field).
+ * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+ * @deprecated
  */
 export type PickupAtLocationAvailability = {
     /**
@@ -2347,7 +2363,8 @@ export type ShippingServiceTypeEnum = 'DOMESTIC' | 'INTERNATIONAL';
 export type SoldOnEnum = 'ON_EBAY' | 'OFF_EBAY' | 'ON_AND_OFF_EBAY';
 
 /**
- * This type is used to express the special operating hours of a store location on a specific date. A <strong>specialHours</strong> container is needed when the store's opening hours on a specific date are different than the normal operating hours on that particular day of the week.
+ * <b>Deprecated.</b> Do not use as STORE location types are no longer supported.
+ * @deprecated
  */
 export type SpecialHours = {
     /**
@@ -2380,7 +2397,7 @@ export type Specification = {
 export type StatusEnum = 'DISABLED' | 'ENABLED';
 
 /**
- * An enumerated type defining the inventory location types. | - **STORE**: This enumeration value indicates the inventory location is a merchant's store. - **WAREHOUSE**: This enumeration value indicates the inventory location is a merchant's warehouse. - **FULFILLMENT_CENTER**: This enumeration value indicates the inventory location is a merchant's fulfillment center. <br /><br /><strong>Note</strong>: This location type must be used to take advantage of the Multi-warehouse program to get improved EDD on listing.
+ * An enumerated type defining the inventory location types. | - **STORE**: <b>Deprecated.</b> Do not use as STORE location types are no longer supported. - **WAREHOUSE**: This enumeration value indicates the inventory location is a merchant's warehouse. - **FULFILLMENT_CENTER**: This enumeration value indicates the inventory location is a merchant's fulfillment center. <br /><br /><strong>Note</strong>: This location type must be used to take advantage of the Multi-warehouse program to get improved EDD on listing.
  */
 export type StoreTypeEnum = 'STORE' | 'WAREHOUSE' | 'FULFILLMENT_CENTER';
 
@@ -2403,7 +2420,7 @@ export type Tax = {
 };
 
 /**
- * This type is used to indicate the fulfillment time for an In-Store Pickup order, or for an order than will be shipped to the buyer.
+ * This type is used to indicate the fulfillment time for an order that will be shipped to the buyer.
  */
 export type TimeDuration = {
     /**
@@ -2417,7 +2434,7 @@ export type TimeDuration = {
 };
 
 /**
- * This enumeration type is used by the <strong>fulfillmentTime</strong> field of the <strong>PickupAtLocationAvailability</strong> type to specify the time unit that is used to indicate the fulfillment time, which is how soon an In-Store Pickup order will be ready for pickup at the store identified in the corresponding <strong>merchantLocationKey</strong> field. Typically, the unit value will be <code>HOUR</code>. | - **YEAR**: Time duration is based on a number of years. - **MONTH**: Time duration is based on a number of months - **DAY**: Time duration is based on a number of days. - **HOUR**: Time duration is based on a number of hours. - **CALENDAR_DAY**: Time duration is based on a number of calendar days, including Saturday and Sunday. This time duration does not exclude holidays. - **BUSINESS_DAY**: Time duration is based on a number of business days, or 'working days' (normally Monday through Friday). This excludes Sunday and all holidays in the time duration and, depending on the location, can include or exclude Saturday. - **MINUTE**: Time duration is based on a number of minutes. - **SECOND**: Time duration is based on a number of seconds. - **MILLISECOND**: Time duration is based on a number of milliseconds.
+ * This enumeration type is used by the <strong>unit</strong> field of the <strong>TimeDuration</strong> type to specify the time unit that is used to indicate the fulfillment time for an order that will be shipped to the buyer. Typically, the unit value will be <code>BUSINESS_DAY</code>. | - **YEAR**: Time duration is based on a number of years. - **MONTH**: Time duration is based on a number of months - **DAY**: Time duration is based on a number of days. - **HOUR**: Time duration is based on a number of hours. - **CALENDAR_DAY**: Time duration is based on a number of calendar days, including Saturday and Sunday. This time duration does not exclude holidays. - **BUSINESS_DAY**: Time duration is based on a number of business days, or 'working days' (normally Monday through Friday). This excludes Sunday and all holidays in the time duration and, depending on the location, can include or exclude Saturday. - **MINUTE**: Time duration is based on a number of minutes. - **SECOND**: Time duration is based on a number of seconds. - **MILLISECOND**: Time duration is based on a number of milliseconds.
  */
 export type TimeDurationUnitEnum = 'YEAR' | 'MONTH' | 'DAY' | 'HOUR' | 'CALENDAR_DAY' | 'BUSINESS_DAY' | 'MINUTE' | 'SECOND' | 'MILLISECOND';
 
