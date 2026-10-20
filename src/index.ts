@@ -14,7 +14,7 @@
 
 export { ListingManagementClient } from "./listingManagementClient.js";
 export type { ListingManagementConfiguration } from "./configuration/index.js";
-export { TokenContext, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
+export { DEFAULT_ALLOWED_HOSTS, RequestOptions, KiotaAuthProvider } from "./configuration/index.js";
 export {
   GeneratedRestClient,
   FeedClient,
