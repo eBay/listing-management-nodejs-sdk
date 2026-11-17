@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/inventory/client/index.js";
+import {
   bulkCreateOrReplaceInventoryItem,
   bulkGetInventoryItem,
   bulkUpdatePriceQuantity,
@@ -92,9 +97,10 @@ import {
 } from "../../generated/inventory/index.js";
 
 /** Typed inventory REST wrapper. One method per operationId over the generated hey-api client. */
-export class InventoryClient extends GeneratedRestClient {
+export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: ListingManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.inventoryBaseUrl ?? "https://api.ebay.com/sell/inventory/v1", auth, config);
+    const baseUrl = config.inventoryBaseUrl ?? "https://api.ebay.com/sell/inventory/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async bulkCreateOrReplaceInventoryItem(

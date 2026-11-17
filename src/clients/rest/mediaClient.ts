@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/media/client/index.js";
+import {
   createImageFromFile,
   createImageFromUrl,
   getImage,
@@ -46,9 +51,10 @@ import {
 } from "../../generated/media/index.js";
 
 /** Typed media REST wrapper. One method per operationId over the generated hey-api client. */
-export class MediaClient extends GeneratedRestClient {
+export class MediaClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: ListingManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.mediaBaseUrl ?? "https://apim.ebay.com/commerce/media/v1_beta", auth, config);
+    const baseUrl = config.mediaBaseUrl ?? "https://apim.ebay.com/commerce/media/v1_beta";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async createImageFromFile(

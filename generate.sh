@@ -85,26 +85,26 @@ for (const fileName of readdirSync(sourceDir)) {
 
 echo "Generating feed API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/feed.json -o src/generated/feed -c @hey-api/client-fetch
 
 echo "Generating inventory API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/inventory.json -o src/generated/inventory -c @hey-api/client-fetch
 
 echo "Generating media API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/media.json -o src/generated/media -c @hey-api/client-fetch
 
 echo "Generating stores API client..."
 npx --yes \
-  -p @hey-api/openapi-ts@0.70.0 \
-  -p @hey-api/client-fetch@0.13.1 \
+  -p @hey-api/openapi-ts@0.99.0 \
+  -p typescript@6.0.3 \
   openapi-ts -i .openapi-ts-work/stores.json -o src/generated/stores -c @hey-api/client-fetch
 
 echo "Generating typed GraphQL SDK..."
@@ -116,9 +116,10 @@ npx --yes \
 
 echo "Adding .js extensions to generated relative imports..."
 # hey-api and graphql-codegen emit extensionless relative specifiers, which NodeNext rejects.
+# A specifier naming a directory, such as hey-api's bundled ./client, resolves to its index.
 node --input-type=module -e '
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
@@ -127,7 +128,11 @@ const walk = (dir) =>
 const pattern = /(from\s+["\x27])(\.{1,2}\/[^"\x27]*?)(?<!\.js)(["\x27])/g;
 for (const file of walk("src/generated").filter((name) => name.endsWith(".ts"))) {
   const before = readFileSync(file, "utf8");
-  const after = before.replace(pattern, "$1$2.js$3");
+  const after = before.replace(pattern, (_, open, specifier, close) => {
+    const target = join(dirname(file), specifier);
+    const isDirectory = existsSync(target) && statSync(target).isDirectory();
+    return open + specifier + (isDirectory ? "/index.js" : ".js") + close;
+  });
   if (after !== before) writeFileSync(file, after);
 }
 '

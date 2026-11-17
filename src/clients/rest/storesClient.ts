@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/stores/client/index.js";
+import {
   getStoreCategories,
   addStoreCategory,
   renameStoreCategory,
@@ -33,9 +38,10 @@ import {
 } from "../../generated/stores/index.js";
 
 /** Typed stores REST wrapper. One method per operationId over the generated hey-api client. */
-export class StoresClient extends GeneratedRestClient {
+export class StoresClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: ListingManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.storesBaseUrl ?? "https://api.ebay.com/sell/stores/v1", auth, config);
+    const baseUrl = config.storesBaseUrl ?? "https://api.ebay.com/sell/stores/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getStoreCategories(

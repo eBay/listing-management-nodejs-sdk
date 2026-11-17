@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/feed/client/index.js";
+import {
   getOrderTasks,
   createOrderTask,
   getOrderTask,
@@ -66,9 +71,10 @@ import {
 } from "../../generated/feed/index.js";
 
 /** Typed feed REST wrapper. One method per operationId over the generated hey-api client. */
-export class FeedClient extends GeneratedRestClient {
+export class FeedClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: ListingManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.feedBaseUrl ?? "https://api.ebay.com/sell/feed/v1", auth, config);
+    const baseUrl = config.feedBaseUrl ?? "https://api.ebay.com/sell/feed/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getOrderTasks(
