@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GeneratedRestClient } from "./generatedRestClient.js";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js";
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
@@ -22,7 +23,6 @@ import {
   type Client as HeyApiClient,
 } from "../../generated/media/client/index.js";
 import {
-  createImageFromFile,
   createImageFromUrl,
   getImage,
   createVideo,
@@ -35,7 +35,6 @@ import {
   downloadPostOrderDocument,
   removePostOrderDocument,
   uploadPostOrderDocument,
-  type CreateImageFromFileData,
   type CreateImageFromUrlData,
   type GetImageData,
   type CreateVideoData,
@@ -54,22 +53,8 @@ import {
 export class MediaClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: ListingManagementConfiguration, auth: KiotaAuthProvider) {
     const baseUrl = config.mediaBaseUrl ?? "https://apim.ebay.com/commerce/media/v1_beta";
-    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
-  }
-
-  async createImageFromFile(
-    body: CreateImageFromFileData["body"],
-    accessToken?: string,
-    requestOptions?: RequestOptions
-  ) {
-    return this.run(() =>
-      createImageFromFile({
-        client: this.client,
-        throwOnError: true,
-        body,
-        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "multipart/form-data" },
-      })
-    );
+    assertTrustedUrl(baseUrl, config.allowedHosts);
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config, baseUrl);
   }
 
   async createImageFromUrl(
@@ -134,7 +119,7 @@ export class MediaClient extends GeneratedRestClient<HeyApiClient> {
 
   async uploadVideo(
     videoId: NonNullable<UploadVideoData["path"]>["video_id"],
-    contentType: NonNullable<UploadVideoData["headers"]>["Content-Type"],
+    body: UploadVideoData["body"],
     contentLength?: NonNullable<UploadVideoData["headers"]>["Content-Length"],
     contentRange?: NonNullable<UploadVideoData["headers"]>["Content-Range"],
     accessToken?: string,
@@ -145,7 +130,8 @@ export class MediaClient extends GeneratedRestClient<HeyApiClient> {
         client: this.client,
         throwOnError: true,
         path: { video_id: videoId },
-        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": contentType, ...(contentLength === undefined ? {} : { "Content-Length": contentLength }), ...(contentRange === undefined ? {} : { "Content-Range": contentRange }) },
+        body,
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/octet-stream", ...(contentLength === undefined ? {} : { "Content-Length": contentLength }), ...(contentRange === undefined ? {} : { "Content-Range": contentRange }) },
       })
     );
   }

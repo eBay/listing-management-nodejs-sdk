@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { GraphQLClient, ClientError } from "graphql-request";
+import { assertTrustedUrl } from "../../configuration/allowedHosts.js";
 import { RequestOptions } from "../../configuration/requestOptions.js";
 import type { ListingManagementConfiguration } from "../../configuration/listingManagementConfiguration.js";
 import { GraphQLException } from "../../exceptions/graphQLException.js";
@@ -55,14 +56,14 @@ type Sdk = ReturnType<typeof getSdk>;
  */
 export class ListingGraphQLClient {
   private readonly sdk: Sdk;
+  private readonly url: string;
 
   constructor(
     private readonly dynamic: DynamicGraphQLClient,
     private readonly config: ListingManagementConfiguration
   ) {
-    const client = new GraphQLClient(
-      this.config.graphQLBaseUrl ?? "https://api.ebay.com/graphql"
-    );
+    this.url = this.config.graphQLBaseUrl ?? "https://api.ebay.com/graphql";
+    const client = new GraphQLClient(this.url);
     const wrapper: SdkFunctionWrapper = async (action) => {
       try {
         return await action();
@@ -89,6 +90,7 @@ export class ListingGraphQLClient {
         "No access token. Pass accessToken or set ListingManagementConfiguration.accessToken."
       );
     }
+    assertTrustedUrl(this.url, this.config.allowedHosts);
     const headers: Record<string, string> = {};
     const defaultOptions = this.config.defaultRequestOptions ?? new RequestOptions();
     for (const [name, value] of defaultOptions.getHeaders()) {

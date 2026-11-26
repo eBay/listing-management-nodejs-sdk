@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { DEFAULT_ALLOWED_HOSTS } from "./configuration/allowedHosts.js";
+import { assertTrustedUrl } from "./configuration/allowedHosts.js";
 import { FeedClient, InventoryClient, MediaClient, StoresClient } from "./clients/rest/index.js";
 import { KiotaAuthProvider } from "./configuration/kiotaAuthProvider.js";
 import { RequestOptions } from "./configuration/requestOptions.js";
@@ -30,22 +30,6 @@ const DEFAULT_CONFIG: Required<ListingManagementConfiguration> = {
   storesBaseUrl: "https://api.ebay.com/sell/stores/v1",
   graphQLBaseUrl: "https://api.ebay.com/graphql",
 };
-
-function validateUrl(url: string, allowedHosts: readonly string[]): void {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch (error) {
-    throw new Error(`Invalid URL format: ${url}`, { cause: error });
-  }
-  if (parsed.protocol !== "https:") {
-    throw new Error(`URL must use https: ${url}`);
-  }
-  const host = parsed.hostname;
-  if (!allowedHosts.includes(host)) {
-    throw new Error(`Invalid host: ${host}. Must be one of: ${allowedHosts.join(", ")}`);
-  }
-}
 
 /** Main facade for the Listing Management SDK. */
 export class ListingManagementClient {
@@ -79,12 +63,11 @@ export class ListingManagementClient {
         return safe;
       },
     });
-    const allowedHosts = [...DEFAULT_ALLOWED_HOSTS, ...merged.allowedHosts];
-    validateUrl(merged.feedBaseUrl, allowedHosts);
-    validateUrl(merged.inventoryBaseUrl, allowedHosts);
-    validateUrl(merged.mediaBaseUrl, allowedHosts);
-    validateUrl(merged.storesBaseUrl, allowedHosts);
-    validateUrl(merged.graphQLBaseUrl, allowedHosts);
+    assertTrustedUrl(merged.feedBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.inventoryBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.mediaBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.storesBaseUrl, merged.allowedHosts);
+    assertTrustedUrl(merged.graphQLBaseUrl, merged.allowedHosts);
     const auth = new KiotaAuthProvider(merged);
     this.feed = new FeedClient(merged, auth);
     this.inventory = new InventoryClient(merged, auth);

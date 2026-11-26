@@ -351,8 +351,15 @@ export type Video = {
  */
 export type VideoStatusEnum = 'PENDING_UPLOAD' | 'PROCESSING' | 'PROCESSING_FAILED' | 'BLOCKED' | 'LIVE';
 
+export type InputStream = {
+    [key: string]: unknown;
+};
+
 export type CreateImageFromFileData = {
-    body?: never;
+    /**
+     * The form data content disposition of the image file
+     */
+    body: FormDataContentDisposition;
     headers: {
         /**
          * This header indicates the format of the request body provided by the client. Its value should be set to <strong>multipart/form-data</strong>. <br><br> For more information, refer to <a href="/api-docs/static/rest-request-components.html#HTTP" target="_blank ">HTTP request headers</a>.
@@ -505,8 +512,12 @@ export type CreateVideoResponses = {
     /**
      * Created
      */
-    201: unknown;
+    201: {
+        [key: string]: unknown;
+    };
 };
+
+export type CreateVideoResponse = CreateVideoResponses[keyof CreateVideoResponses];
 
 export type GetVideoData = {
     body?: never;
@@ -551,7 +562,7 @@ export type GetVideoResponses = {
 export type GetVideoResponse = GetVideoResponses[keyof GetVideoResponses];
 
 export type UploadVideoData = {
-    body?: never;
+    body?: InputStream;
     headers: {
         /**
          * Use this header to specify the content length for the upload. Use Content-Range: bytes {1}-{2}/{3} and Content-Length:{4} headers.<br /><br /><span class="tablenote"><span style="color:#004680"><strong>Note:</strong></span> This header is optional and is only required for <i>resumable</i> uploads (when an upload is interrupted and must be resumed from a certain point).</span>
@@ -613,8 +624,12 @@ export type UploadVideoResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: {
+        [key: string]: unknown;
+    };
 };
+
+export type UploadVideoResponse = UploadVideoResponses[keyof UploadVideoResponses];
 
 export type CreateDocumentData = {
     body?: CreateDocumentRequest;
