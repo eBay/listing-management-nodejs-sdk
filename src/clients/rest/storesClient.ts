@@ -53,7 +53,6 @@ export class StoresClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getStoreCategories({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -67,7 +66,6 @@ export class StoresClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       addStoreCategory({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -83,7 +81,6 @@ export class StoresClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       renameStoreCategory({
         client: this.client,
-        throwOnError: true,
         path: { category_id: categoryId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -100,7 +97,6 @@ export class StoresClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteStoreCategory({
         client: this.client,
-        throwOnError: true,
         path: { category_id: categoryId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -115,7 +111,6 @@ export class StoresClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getStore({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -129,7 +124,6 @@ export class StoresClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getStoreTask({
         client: this.client,
-        throwOnError: true,
         path: { task_id: taskId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -143,7 +137,6 @@ export class StoresClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getStoreTasks({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -157,7 +150,6 @@ export class StoresClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       moveStoreCategory({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })

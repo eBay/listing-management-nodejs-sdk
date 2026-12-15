@@ -87,7 +87,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getOrderTasks({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -102,7 +101,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createOrderTask({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -117,7 +115,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getOrderTask({
         client: this.client,
-        throwOnError: true,
         path: { task_id: taskId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -132,7 +129,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getInventoryTasks({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -147,7 +143,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createInventoryTask({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -162,7 +157,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getInventoryTask({
         client: this.client,
-        throwOnError: true,
         path: { task_id: taskId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -177,7 +171,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getSchedules({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -192,7 +185,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createSchedule({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -207,7 +199,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getSchedule({
         client: this.client,
-        throwOnError: true,
         path: { schedule_id: scheduleId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -223,7 +214,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateSchedule({
         client: this.client,
-        throwOnError: true,
         path: { schedule_id: scheduleId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -239,7 +229,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteSchedule({
         client: this.client,
-        throwOnError: true,
         path: { schedule_id: scheduleId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -254,7 +243,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getLatestResultFile({
         client: this.client,
-        throwOnError: true,
         path: { schedule_id: scheduleId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -269,7 +257,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getScheduleTemplate({
         client: this.client,
-        throwOnError: true,
         path: { schedule_template_id: scheduleTemplateId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -284,7 +271,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getScheduleTemplates({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -299,7 +285,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTasks({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -316,7 +301,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createTask({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId, ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })
@@ -331,7 +315,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getInputFile({
         client: this.client,
-        throwOnError: true,
         path: { task_id: taskId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -346,7 +329,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getResultFile({
         client: this.client,
-        throwOnError: true,
         path: { task_id: taskId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -361,7 +343,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTask({
         client: this.client,
-        throwOnError: true,
         path: { task_id: taskId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -377,10 +358,9 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       uploadFile({
         client: this.client,
-        throwOnError: true,
         path: { task_id: taskId },
         body,
-        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "multipart/form-data" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": null as unknown as string },
       })
     );
   }
@@ -393,7 +373,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getCustomerServiceMetricTasks({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -409,7 +388,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createCustomerServiceMetricTask({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "Accept-Language": acceptLanguage },
       })
@@ -424,7 +402,6 @@ export class FeedClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getCustomerServiceMetricTask({
         client: this.client,
-        throwOnError: true,
         path: { task_id: taskId },
         headers: this.headers(accessToken, requestOptions),
       })
