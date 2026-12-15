@@ -114,7 +114,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       bulkCreateOrReplaceInventoryItem({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "Content-Language": contentLanguage },
       })
@@ -129,7 +128,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       bulkGetInventoryItem({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -144,7 +142,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       bulkUpdatePriceQuantity({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -159,7 +156,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getInventoryItem({
         client: this.client,
-        throwOnError: true,
         path: { sku },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -176,7 +172,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createOrReplaceInventoryItem({
         client: this.client,
-        throwOnError: true,
         path: { sku },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "Content-Language": contentLanguage },
@@ -192,7 +187,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteInventoryItem({
         client: this.client,
-        throwOnError: true,
         path: { sku },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -207,7 +201,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getInventoryItems({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -222,7 +215,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getProductCompatibility({
         client: this.client,
-        throwOnError: true,
         path: { sku },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -239,7 +231,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createOrReplaceProductCompatibility({
         client: this.client,
-        throwOnError: true,
         path: { sku },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "Content-Language": contentLanguage },
@@ -255,7 +246,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteProductCompatibility({
         client: this.client,
-        throwOnError: true,
         path: { sku },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -270,7 +260,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getInventoryItemGroup({
         client: this.client,
-        throwOnError: true,
         path: { inventoryItemGroupKey },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -287,7 +276,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createOrReplaceInventoryItemGroup({
         client: this.client,
-        throwOnError: true,
         path: { inventoryItemGroupKey },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "Content-Language": contentLanguage },
@@ -303,7 +291,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteInventoryItemGroup({
         client: this.client,
-        throwOnError: true,
         path: { inventoryItemGroupKey },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -318,7 +305,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       bulkMigrateListing({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -334,7 +320,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getSkuLocationMapping({
         client: this.client,
-        throwOnError: true,
         path: { listingId, sku },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -351,7 +336,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createOrReplaceSkuLocationMapping({
         client: this.client,
-        throwOnError: true,
         path: { listingId, sku },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -368,7 +352,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteSkuLocationMapping({
         client: this.client,
-        throwOnError: true,
         path: { listingId, sku },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -384,7 +367,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       bulkCreateOffer({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "Content-Language": contentLanguage },
       })
@@ -399,7 +381,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       bulkPublishOffer({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -414,7 +395,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getOffers({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -430,7 +410,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createOffer({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "Content-Language": contentLanguage },
       })
@@ -445,7 +424,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getOffer({
         client: this.client,
-        throwOnError: true,
         path: { offerId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -462,7 +440,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateOffer({
         client: this.client,
-        throwOnError: true,
         path: { offerId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "Content-Language": contentLanguage },
@@ -478,7 +455,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteOffer({
         client: this.client,
-        throwOnError: true,
         path: { offerId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -493,7 +469,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getListingFees({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -508,7 +483,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       publishOffer({
         client: this.client,
-        throwOnError: true,
         path: { offerId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -523,7 +497,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       publishOfferByInventoryItemGroup({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -538,7 +511,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       withdrawOffer({
         client: this.client,
-        throwOnError: true,
         path: { offerId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -553,7 +525,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       withdrawOfferByInventoryItemGroup({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -568,7 +539,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getInventoryLocation({
         client: this.client,
-        throwOnError: true,
         path: { merchantLocationKey },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -584,7 +554,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createInventoryLocation({
         client: this.client,
-        throwOnError: true,
         path: { merchantLocationKey },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -600,7 +569,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       deleteInventoryLocation({
         client: this.client,
-        throwOnError: true,
         path: { merchantLocationKey },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -615,7 +583,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       disableInventoryLocation({
         client: this.client,
-        throwOnError: true,
         path: { merchantLocationKey },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -630,7 +597,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       enableInventoryLocation({
         client: this.client,
-        throwOnError: true,
         path: { merchantLocationKey },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -645,7 +611,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getInventoryLocations({
         client: this.client,
-        throwOnError: true,
         query,
         headers: this.headers(accessToken, requestOptions),
       })
@@ -661,7 +626,6 @@ export class InventoryClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateInventoryLocation({
         client: this.client,
-        throwOnError: true,
         path: { merchantLocationKey },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
