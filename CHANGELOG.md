@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.5.0 (12/16/2026)
+
+### Breaking changes
+
+- GraphQL types no longer use `unknown` for custom scalars. `Decimal` fields, such as prices, costs and tax percentages, are now `string`, and so are `Duration`, `Epid`, `HttpOrHttpsUrl`, `HttpsUrl`, `IdempotencyKey`, `Invoicee` and `Time` fields. Code that passed a number where the API expects a `Decimal` no longer type-checks: pass a string such as `"25.00"`.
+
 ## 0.4.1 (12/14/2026)
 
 ### Fixed
