@@ -579,17 +579,17 @@ export type CountryAlpha2Code =
 /** This type is used to provide auction-specific price settings for auction listings. Not applicable for multiple-SKU listings. */
 export type CreateListingAuctionPriceInput = {
   /** This field is used to set the lowest price at which the seller is willing to sell an auction listing. A small fee is charged to use this feature. If the **reservePrice** field value is not met or surpassed during bidding, the auction will end without a winning bidder. This price must be higher than the **startingBidPrice**. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  reservePrice?: unknown;
+  reservePrice?: string | null | undefined;
   /** This field is required for auction listings and sets the starting bid amount. The first bid must meet or exceed this value or it will be rejected. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  startingBidPrice: unknown;
+  startingBidPrice: string;
 };
 
 /** This type is used if the seller wishes to make the Best Offer feature available for a fixed price or auction listing. Optionally, 'auto accept' and/or 'auto decline' price thresholds can be set up so a Best Offer can be automatically accepted or declined based on the value of the Best Offer. */
 export type CreateListingBestOfferTermsInput = {
   /** Include this field and set its value to a price at which Best Offers will be automatically accepted by the seller if they meet or exceed the price. For this field to have an effect, the listing category must support the Best Offer auto-accept feature and the corresponding **bestOfferEnabled** field must be included and set to `true`. */
-  autoAcceptThreshold?: unknown;
+  autoAcceptThreshold?: string | null | undefined;
   /** Include this field and set its value to a price at which Best Offers will be automatically declined by the seller if the price is at or below this value. For this field to have an effect, the listing category must support the Best Offer auto-decline feature and the corresponding **bestOfferEnabled** field must be included and set to true. */
-  autoDeclineThreshold?: unknown;
+  autoDeclineThreshold?: string | null | undefined;
   /**
    * This field enables or disables the Best Offer feature for a fixed-price or auction listing. If set to `true`, the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to `false`, or omitted, the Best Offer feature is disabled.
    *
@@ -645,7 +645,7 @@ export type CreateListingBusinessEntityContactInput = {
    *
    * **Maximum length**: 250 characters
    */
-  contactUrl?: unknown;
+  contactUrl?: string | null | undefined;
   /**
    * This field is used to specify the entity's email address.
    *
@@ -744,20 +744,20 @@ export type CreateListingEnergyEfficiencyLabelInput = {
    * **Maximum length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including energy efficiency labels.
    */
-  imageUrl?: unknown;
+  imageUrl?: string | null | undefined;
   /**
    * The URL to the Product Information Sheet image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
    *
    * **Maximum length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including product information sheets.
    */
-  productInformationSheetUrl?: unknown;
+  productInformationSheetUrl?: string | null | undefined;
 };
 
 /** This type is used to specify an eco-participation fee for item(s) in a listing. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries. */
 export type CreateListingExtendedProducerResponsibilityInput = {
   /** This is the fee paid for new items to the eco-organization (for example, *eco-organisme* in France). It is a contribution to the financing of the disposal of the item responsibly. In a multiple-SKU listing, this fee should be specified at the variation level and not in this field. The [getExtendedProducerResponsibilityPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getExtendedProducerResponsibilityPolicies) method can be used to see if a leaf category supports, requires, or recommends eco-participation fees at the listing or variation level. */
-  ecoParticipationFee: unknown;
+  ecoParticipationFee: string;
 };
 
 /** This type is used to provide details on how the item will be delivered to the buyer. The data in this type includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
@@ -833,7 +833,7 @@ export type CreateListingHazardousMaterialInput = {
 /** The base request type for the **createListing** mutation. This type is used to provide product details, eBay marketplace, listing terms, and price and quantity information for each item available for sale in the listing. For multiple-SKU listings, the **listingVariations** type must also be included to define the common aspects of the multiple-SKU listing and unique variations that are available through that multiple-variation listing. */
 export type CreateListingInput = {
   /** This field allows the user to provide a client-side idempotency key to help avoid duplicate listings when a **createListing** mutation is retried after a system failure. It must be 32 characters long, contain only hexadecimal characters (0–9 and A–F), and be unique for the seller across all eBay marketplaces. */
-  idempotencyKey: unknown;
+  idempotencyKey: string;
   /**
    * An array of one or more purchasable items. A single-SKU listing will only have one item object, while a multiple-SKU listing will have numerous item objects. Each item object will have price, quantity, and global product identifiers if applicable. Item objects within multiple-SKU listings will show unique traits that differentiate them from the rest of the variations within the listing.
    *
@@ -974,7 +974,7 @@ export type CreateListingItemPricingTermsInput = {
   /** This object is used to provide auction-specific price settings including starting bid price and reserve price. */
   auctionPrice?: CreateListingAuctionPriceInput | null | undefined;
   /** This field sets the price of a fixed price item or the 'Buy it Now' price for an auction listing. This field is required for fixed price listings. The 'Buy it Now' option is disabled for an auction listing as soon as that listing has a qualifying bid. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  fixedPrice?: unknown;
+  fixedPrice?: string | null | undefined;
   /** This object is used to provide pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
   marketingPrice?: CreateListingMarketingPriceInput | null | undefined;
 };
@@ -1056,9 +1056,9 @@ export type CreateListingManufacturerInput = {
 /** This type provides pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
 export type CreateListingMarketingPriceInput = {
   /** This field is used to set and display the **Made for Outlet** comparison price for a listing, and can only be used if the listing will be displayed on an eBay Outlet page. This is a restricted feature that sellers must qualify to use. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  madeForOutletComparisonPrice?: unknown;
+  madeForOutletComparisonPrice?: string | null | undefined;
   /** This field is used to set the Minimum Advertised Price (MAP) for a listing. MAP is an agreement between suppliers (or manufacturers (OEM)) and the retailers (sellers) stipulating the lowest price a listing is allowed to be advertised at. Sellers can offer prices below MAP by means of other discounts. This only applies to fixed price listings and auction listings with the 'Buy It Now' option. This is a restricted feature that sellers must qualify to use. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  minimumAdvertisedPrice?: unknown;
+  minimumAdvertisedPrice?: string | null | undefined;
   /**
    * This field is only applicable for the Minimum Advertised Price feature, and controls whether the discounted price is shown to buyers prior to checkout by the buyer clicking on a link on the View Item page, or the discounted price is shown just prior to checkout when the buyer has clicked the Buy button. See the [ListingMinimumAdvertisedPriceExposure] enum type for the list of possible values.
    *
@@ -1066,7 +1066,7 @@ export type CreateListingMarketingPriceInput = {
    */
   minimumAdvertisedPriceExposure?: ListingMinimumAdvertisedPriceExposure | null | undefined;
   /** This field must be provided if a qualified seller is using the Strikethrough Price feature. The 'originalRetailPrice' price is the actual retail price set by the manufacturer (OEM). The price specified in this field should always be more than the price specified in the **fixedPrice** field. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  originalRetailPrice?: unknown;
+  originalRetailPrice?: string | null | undefined;
   /**
    * This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOnEbay** field must be included and set to `true`, and it is acceptable for them both to be included and set to `true`. Set this field to `true` if the item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price.
    *
@@ -1094,7 +1094,7 @@ export type CreateListingMotorVehicleDepositInput = {
    *
    * **Maximum value**: 2000 USD (non-immediate pay), 500 USD (immediate pay)
    */
-  depositAmount?: unknown;
+  depositAmount?: string | null | undefined;
   /**
    * This field is included and set to `true` if the seller requires a deposit to secure the purchase of a motor vehicle.
    *
@@ -1124,7 +1124,7 @@ export type CreateListingMotorVehicleIdentifierInput = {
 /** This type is used to override the shipping costs for one or more domestic or international shipping service options defined in the fulfillment business policy being used for the listing. The shipping costs provided will only affect the listing and will not update the fulfillment business policy. */
 export type CreateListingOverrideShippingOptionInput = {
   /** This field is used to override the additional unit shipping cost set in the fulfillment business policy for the shipping service option identified through the corresponding **rank** field. The dollar value supplied here will be used when calculating the total shipping cost when a buyer is purchasing multiple quantities of the same line item. Note that this value should never be higher than the base shipping cost. */
-  additionalUnitShippingCost?: unknown;
+  additionalUnitShippingCost?: string | null | undefined;
   /**
    * This field is used to specify if the shipping service option identified through the corresponding **rank** field is a shipping service. The value of this field should be set to `false` if the shipping service is a domestic shipping service, and `true` if it is an international shipping service.
    *
@@ -1134,7 +1134,7 @@ export type CreateListingOverrideShippingOptionInput = {
   /** The integer value specified here identifies the shipping service in the fulfillment business policy whose cost value(s) will be overridden. This should be a positive integer from 1 to 4 if overriding a domestic shipping service option or from 1 to 5 if overriding an international shipping service option. A rank value of `1` means it is the first shipping option displayed in the View Item page. */
   rank: number;
   /** This field is used to override the shipping cost set in the fulfillment business policy for the shipping service option identified through the corresponding **rank** field. The dollar value supplied here will be used when calculating the total shipping cost for the line item. */
-  shippingCost?: unknown;
+  shippingCost?: string | null | undefined;
 };
 
 /** This type is used to specify the dimensions of the shipping package according to the unit of measurement applicable to the marketplace. When specifying the dimensions of the shipping package, all three values (length, width, and height) are required. The precision of the dimension values is up to two decimal places. */
@@ -1288,7 +1288,7 @@ export type CreateListingProductInput = {
    *
    * **Maximum images allowed on a listing**: 24
    */
-  imageUrls?: Array<unknown> | null | undefined;
+  imageUrls?: Array<string> | null | undefined;
   /** This object is used to express the condition of the item(s) in this listing. A large majority of eBay categories require a condition, and this condition is specified through a numeric identifier in the **conditionId** field. For non-new items, it is highly recommended that the **conditionDescription** field be used to provide specific details about the item's condition or 'wear and tear'. The **conditionDescriptor** array is used to provide condition details of graded and ungraded trading cards in a structured manner. */
   itemCondition?: CreateListingItemConditionInput | null | undefined;
   /**
@@ -1453,7 +1453,7 @@ export type CreateListingReturnTermsOptionsInput = {
   /** This field specifies the amount of time the buyer has to return an item. The return duration begins when the item is marked 'delivered' at the buyer's specified ship-to location. This field must be included if the seller accepts returns for the item, and sets the number of days that a buyer has to return the item for a full refund. Supported values are `DAYS_14`, `DAYS_30`, and `DAYS_60`. The supported return periods can vary by category (with `DAYS_14` limited to just a few categories), and the [getReturnPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getReturnPolicies) method of the **Metadata API** can be used to see the supported return periods for a category. */
   returnDuration?: ListingTimeDuration | null | undefined;
   /** This field specifies either the buyer or the seller as the party who pays for return shipping charges. This field must be included if the seller accepts returns for the item, and specifies the person responsible for return shipping costs if the item is returned due to a buyer remorse. See the [`Invoicee`] for the list of supported enumeration values. The seller is always responsible for return shipping costs when an item is being returned due to a Significantly not as described (SNAD) issue. */
-  returnShipmentInvoicee?: unknown;
+  returnShipmentInvoicee?: string | null | undefined;
 };
 
 /** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This type is used by the **primarySellerContactHours** and **secondarySellerContactHours** objects and the days specified here should not overlap between the two. */
@@ -1469,13 +1469,13 @@ export type CreateListingSellerContactHoursInput = {
    *
    * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
-  supportHoursEndAt?: unknown;
+  supportHoursEndAt?: string | null | undefined;
   /**
    * This field is used to indicate the start time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursStartAt** value should always be earlier than the **supportHoursEndAt** value.
    *
    * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
-  supportHoursStartAt?: unknown;
+  supportHoursStartAt?: string | null | undefined;
   /**
    * This field is used to specify the block of days that the support hours will apply to.
    * See the [`ListingDaysCode`] for the list of supported enumeration values.
@@ -1520,7 +1520,7 @@ export type CreateListingShippingOptionsInput = {
    */
   costType?: ListingShippingType | null | undefined;
   /** This field can be included if the seller applies a flat-rate handling cost for shipping. This cost is in addition to whatever the final shipping cost is based on the buyer's location and selected shipping service option. */
-  packageHandlingCost?: unknown;
+  packageHandlingCost?: string | null | undefined;
   /**
    * This field is included and set to `true` to enable a seller's promotional shipping discount for the listing. A seller can only have one promotional shipping discount active on a marketplace. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the details of the promotional shipping discount, and the [SetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/SetShippingDiscountProfiles.html) call can be used to add/modify the promotional shipping discount.
    *
@@ -1562,13 +1562,13 @@ export type CreateListingShippingPackageSpecificationsInput = {
  */
 export type CreateListingShippingServiceInput = {
   /** This field sets the flat-rate shipping cost to ship each additional unit of the item using the corresponding shipping service. This field is required for multiple-quantity, fixed price listings using flat-rate shipping. The cost specified in this field must be the same or lower than the cost specified in the **shippingCost** field, with the idea being that multiple quantities of the line item might be shipped in the same shipping package, decreasing the per-unit cost for shipping. */
-  additionalUnitShippingCost?: unknown;
+  additionalUnitShippingCost?: string | null | undefined;
   /** This array can be used to set the geographical regions or individual countries that the corresponding international shipping service operates in. */
   includedShipToLocations?: Array<ListingShippingLocationInput> | null | undefined;
   /** The integer value specified here controls the order in which the corresponding shipping service will be displayed in the View Item page. This should be a positive integer from 1 to 4 for a shipping service that ships within the marketplace or from 5 to 9 for a shipping service that ships outside of marketplace. A rank value of `1` means it is the first shipping option displayed in the View Item page. If this field is not used, the rank and hence order of the shipping services will depend on the order they are specified under the **shippingServices** array. */
   rank?: number | null | undefined;
   /** This field sets the flat-rate shipping cost to ship one unit of the item using the corresponding shipping service. This field is required for each shipping service if flat-rate shipping is being used. This field must still be included and set to `0.0` if the corresponding shipping service is offered free of charge to the buyer. */
-  shippingCost?: unknown;
+  shippingCost?: string | null | undefined;
   /** This field identifies the domestic or international shipping service and is required for each specified shipping service. Use the [getShippingServices](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices) method to retrieve the full list of domestic and international shipping services supported on a marketplace. The enumeration values representing each shipping service option are returned in the [shippingService](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices#response.shippingServices.shippingService) fields of the **getShippingServices** response. */
   shippingServiceCode?: string | number | null | undefined;
 };
@@ -1647,7 +1647,7 @@ export type CreateListingTaxTermsInput = {
    *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
-  salesTaxPercentage?: unknown;
+  salesTaxPercentage?: string | null | undefined;
   /**
    * This field is included and set to `true` if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to `true`, the values contained in the other sales tax fields (if set) in this object will be overridden by the values set in the sales tax table.
    *
@@ -1657,7 +1657,7 @@ export type CreateListingTaxTermsInput = {
   /** This field is used to provide a special category of tax such as a recycling fee or disposal tax. */
   thirdPartyTaxCategoryCode?: string | null | undefined;
   /** This field is used to set the VAT (Value-added Tax) percentage rate that will be charged to buyers when an item is purchased from the listing. VAT is not applicable to all countries, including the US. Allowed VAT percentage rates can vary by region/country, so sellers should be aware of the rates they are legally required/allowed to charge, and they are responsible for charging the correct VAT rate. Only one digit is allowed to the right of the decimal point. */
-  vatPercentage?: unknown;
+  vatPercentage?: string | null | undefined;
   /**
    * This field should be included and set to `true` if the seller is registered on the listing site as a Business Seller and intends to use listing features that are offered to business users only. This field must be included and set to `true` if the **vatRestrictedToBusinessUser** field is also included and set to `true`.
    *
@@ -1759,7 +1759,7 @@ export type CreateListingVariationTraitValueImageInput = {
    *
    * **Maximum number of images per trait value**: 12
    */
-  traitImageUrls: Array<unknown>;
+  traitImageUrls: Array<string>;
   /**
    * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is `Color`, values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
    *
@@ -2231,7 +2231,7 @@ export type ExternalProductDetailsInput = {
    *
    * **Maximum images**: 24
    */
-  images?: Array<unknown> | null | undefined;
+  images?: Array<string> | null | undefined;
   /** The SKU (Stock Keeping Unit) of the external product. This value is a seller-defined identifier for the product. This is an optional field, but it is highly recommended as it acts as a key to track/identify different external products. */
   sku?: string | null | undefined;
   /**
@@ -2714,13 +2714,13 @@ export type RelistListingAuctionPriceInput = {
    *
    * **Note**: The **reservePrice** value for an ended auction listing may retain that value. Regardless if the **reservePrice** value is retained or not, it is a good idea for the seller to evaluate the price and make an update if desired.
    */
-  reservePrice?: unknown;
+  reservePrice?: string | null | undefined;
   /**
    * This field is mandatory for auction listings and sets the starting bid amount. The first bid must meet or exceed this value or it will be rejected. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format.
    *
    * **Note**: The **startingBidPrice** value for an ended auction listing should retain that value. Regardless if the **startingBidPrice** value is retained or not, it is a good idea for the seller to evaluate the price and make an update if desired.
    */
-  startingBidPrice?: unknown;
+  startingBidPrice?: string | null | undefined;
 };
 
 /** This type is used to make changes to **Best Offer** settings, including enabling or disabling the Best Offer feature, or to add, modify, or remove the auto-accept and auto-reject thresholds. */
@@ -2730,13 +2730,13 @@ export type RelistListingBestOfferTermsInput = {
    *
    * **Note**: To remove the auto-accept threshold price if one is set up for the listing, included this field and use an empty or null value.
    */
-  autoAcceptThreshold?: unknown;
+  autoAcceptThreshold?: string | null | undefined;
   /**
    * Include this field to set, modify, or remove the auto-decline threshold price. Best Offers will be automatically declined by the seller if the price is at or below this value. For this field to have an effect, the listing category must support the Best Offer auto-decline feature and the corresponding **bestOfferEnabled** field must be included and set to `true`.
    *
    * **Note**: To remove the auto-decline threshold price if one is set up for the listing, included this field and use an empty or null value.
    */
-  autoDeclineThreshold?: unknown;
+  autoDeclineThreshold?: string | null | undefined;
   /**
    * This field is used to enable or disable the Best Offer feature for a fixed-price or auction listing. If set to `true`, the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to `false` the Best Offer feature is disabled.
    *
@@ -2790,7 +2790,7 @@ export type RelistListingBusinessEntityContactInput = {
    *
    * **Maximum length**: 250 characters
    */
-  contactUrl?: unknown;
+  contactUrl?: string | null | undefined;
   /**
    * This field is used to add or modify the entity's email address.
    *
@@ -2885,20 +2885,20 @@ export type RelistListingEnergyEfficiencyLabelInput = {
    * **Maximum length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including energy efficiency labels.
    */
-  imageUrl?: unknown;
+  imageUrl?: string | null | undefined;
   /**
    * The URL to the Product Information Sheet image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
    *
    * **Maximum length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including product information sheets.
    */
-  productInformationSheetUrl?: unknown;
+  productInformationSheetUrl?: string | null | undefined;
 };
 
 /** This type is used to add or modify an eco-participation fee for item(s) in a listing. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries. */
 export type RelistListingExtendedProducerResponsibilityInput = {
   /** This is the fee paid for new items to the eco-organization (for example, *eco-organisme* in France). It is a contribution to the financing of the disposal of the item responsibly. In a multiple-SKU listing, this fee should be specified at the variation level and not in this field. The [getExtendedProducerResponsibilityPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getExtendedProducerResponsibilityPolicies) method can be used to see if a leaf category supports, requires, or recommends eco-participation fees at the listing or variation level. */
-  ecoParticipationFee: unknown;
+  ecoParticipationFee: string;
 };
 
 /** This type is used to modify details on how the item will be delivered to the buyer. The data in this type includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
@@ -2972,7 +2972,7 @@ export type RelistListingInput = {
    *
    * **Note**: The **idempotencyKey** value, if set for the ended listing, does not carry over to the relisted listing. To use this field for the relist request, provide a new value.
    */
-  idempotencyKey?: unknown;
+  idempotencyKey?: string | null | undefined;
   /** This object is used to identify the listing to be relisted. The listing can either be identified with the **listingId** or the SKU value if defined in the ended listing. */
   listingIdentifier: ListingIdentifierInput;
   /**
@@ -3160,7 +3160,7 @@ export type RelistListingItemPricingTermsInput = {
    *
    * **Note**: For relist operations when listing format is not provided, the mapping behavior depends on the presence of auction price object. If only `fixedPrice` is provided (no `auctionPrice` object), it will be treated as a fixed price listing. If `fixedPrice` is provided along with `auctionPrice` object, it will be treated as an auction listing.
    */
-  fixedPrice?: unknown;
+  fixedPrice?: string | null | undefined;
   /** This object is used to add or modify pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
   marketingPrice?: RelistListingMarketingPriceInput | null | undefined;
 };
@@ -3247,13 +3247,13 @@ export type RelistListingManufacturerInput = {
 /** This type adds or modifies pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
 export type RelistListingMarketingPriceInput = {
   /** This field is used to add or modify the price that will be displayed as the **Made for Outlet** comparison price for a listing, and can only be used if the listing will be displayed on an eBay Outlet page. This is a restricted feature that sellers must qualify to use. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  madeForOutletComparisonPrice?: unknown;
+  madeForOutletComparisonPrice?: string | null | undefined;
   /** This field is used to add or modify the Minimum Advertised Price (MAP) for a listing. MAP is an agreement between suppliers (or manufacturers (OEM)) and the retailers (sellers) stipulating the lowest price a listing is allowed to be advertised at. Sellers can offer prices below MAP by means of other discounts. This only applies to fixed price listings and auction listings with the 'Buy It Now' option. This is a restricted feature that sellers must qualify to use. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  minimumAdvertisedPrice?: unknown;
+  minimumAdvertisedPrice?: string | null | undefined;
   /** This field is only applicable for the Minimum Advertised Price feature, and controls whether the discounted price is shown to buyers prior to checkout by the buyer clicking on a link on the View Item page, or the discounted price is shown just prior to checkout when the buyer has clicked the Buy button. See **ListingMinimumAdvertisedPriceExposure** for the list of supported enumeration values. */
   minimumAdvertisedPriceExposure?: ListingMinimumAdvertisedPriceExposure | null | undefined;
   /** This **originalRetailPrice** price must be provided if a qualified seller is using the Strikethrough Price feature. The **originalRetailPrice** price is the actual retail price set by the manufacturer (OEM). The price specified in this field should always be more than the price specified in the **fixedPrice** field. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  originalRetailPrice?: unknown;
+  originalRetailPrice?: string | null | undefined;
   /** This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOnEbay** field must be included and set to `true`, and it is acceptable for them both to be included and set to `true`. Set this field to `true` if the item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. */
   soldOffEbay?: boolean | null | undefined;
   /** This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOffEbay** field must be included and set to `true`, and it is acceptable for them both to be included and set to `true`. Set this field to `true` if the item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. */
@@ -3269,7 +3269,7 @@ export type RelistListingMotorVehicleDepositInput = {
    *
    * **Max value**: 2000 USD (non-immediate pay), 500 USD (immediate pay)
    */
-  depositAmount?: unknown;
+  depositAmount?: string | null | undefined;
   /**
    * This boolean field is included and set to `true` if the seller requires a deposit to secure the purchase of a motor vehicle.
    *
@@ -3295,7 +3295,7 @@ export type RelistListingOverrideShippingOptionInput = {
    *
    * **Note**: If the additional shipping cost of the corresponding shipping service was already overriding the cost set up in the fulfillment business policy, the dollar value supplied here will replace that value.
    */
-  additionalUnitShippingCost?: unknown;
+  additionalUnitShippingCost?: string | null | undefined;
   /**
    * This field is used to specify if the shipping service option identified through the corresponding **rank** field is a shipping service. The value of this field should be set to `false` if the shipping service is a domestic shipping service, and `true` if it is an international shipping service.
    *
@@ -3309,7 +3309,7 @@ export type RelistListingOverrideShippingOptionInput = {
    *
    * **Note**: If the shipping cost of the corresponding shipping service was already overriding the cost set up in the fulfillment business policy, the dollar value supplied here will replace that value.
    */
-  shippingCost?: unknown;
+  shippingCost?: string | null | undefined;
 };
 
 /** This type is used to add or modify the dimensions of the shipping package according to the unit of measurement applicable to the marketplace. When specifying the dimensions of the shipping package, all three values (length, width, and height) are required. The precision of the dimension values is up to two decimal places. */
@@ -3467,7 +3467,7 @@ export type RelistListingProductInput = {
    *
    * **Max images allowed on a listing**: 24
    */
-  imageUrls?: Array<unknown> | null | undefined;
+  imageUrls?: Array<string> | null | undefined;
   /**
    * This object is used to change the condition of the item, to add or modify the condition description for a used item, or to make any changes to the condition descriptor data for a single trading cards listing.
    *
@@ -3652,7 +3652,7 @@ export type RelistListingReturnTermsOptionsInput = {
   /** This field specifies the amount of time the buyer has to return an item. The return duration begins when the item is marked 'delivered' at the buyer's specified ship-to location. This field must be included if the seller accepts returns for the item, and sets the number of days that a buyer has to return the item for a full refund. Supported values are `DAYS_14`, `DAYS_30`, and `DAYS_60`. The supported return periods can vary by category (with `DAYS_14` limited to just a few categories), and the [getReturnPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getReturnPolicies) method of the **Metadata API** can be used to see the supported return periods for a category. */
   returnDuration?: ListingTimeDuration | null | undefined;
   /** This option specifies either the buyer or the seller as the party who pays for return shipping charges. This field must be included if the seller accepts returns for the item, and specifies the person responsible for return shipping costs if the item is returned due to a buyer remorse. See [`Invoicee`] for the list of supported enumeration values. The seller is always responsible for return shipping costs when an item is being returned due to a Significantly not as described (SNAD) issue. */
-  returnShipmentInvoicee?: unknown;
+  returnShipmentInvoicee?: string | null | undefined;
 };
 
 /** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This object is used by the **primarySellerContactHours** and **secondarySellerContactHours** objects and the days specified here should not overlap between the two. */
@@ -3664,13 +3664,13 @@ export type RelistListingSellerContactHoursInput = {
    *
    * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
-  supportHoursEndAt?: unknown;
+  supportHoursEndAt?: string | null | undefined;
   /**
    * This field is used to indicate the start time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursStartAt** value should always be earlier than the **supportHoursEndAt** value.
    *
    * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
-  supportHoursStartAt?: unknown;
+  supportHoursStartAt?: string | null | undefined;
   /** This field is used to specify the block of days that the support hours will apply to. See [`ListingDaysCode`] for the list of supported enumeration values. */
   supportOnDays?: ListingDaysCode | null | undefined;
 };
@@ -3714,7 +3714,7 @@ export type RelistListingShippingOptionsInput = {
    *
    * **Note**: To remove the existing package handling cost, include this field and set value to `0.0`.
    */
-  packageHandlingCost?: unknown;
+  packageHandlingCost?: string | null | undefined;
   /** This field is used to enable or disable a seller's promotional shipping discount for the listing. A seller can only have one promotional shipping discount active on a marketplace. The [GetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/GetShippingDiscountProfiles.html) call can be used to retrieve the details of the promotional shipping discount, and the [SetShippingDiscountProfiles](https://developer.ebay.com/devzone/xml/docs/Reference/eBay/SetShippingDiscountProfiles.html) call can be used to add/modify the promotional shipping discount. */
   promotionalShipping?: boolean | null | undefined;
   /**
@@ -3744,7 +3744,7 @@ export type RelistListingShippingPackageSpecificationsInput = {
 /** This type is used to modify the list of domestic or international shipping service options that are available to the buyer for shipment of the item, and the costs associated with using each one. Each available shipping service option is identified through the **shippingServiceCode** field. */
 export type RelistListingShippingServiceInput = {
   /** This field adds or modifies the flat-rate shipping cost to ship each additional unit of the item using the corresponding shipping service. This field is required for multiple-quantity, fixed price listings using flat-rate shipping. The cost specified in this field must be the same or lower than the cost specified in the **shippingCost** field, with the idea being that multiple quantities of the line item might be shipped in the same shipping package, decreasing the per-unit cost for shipping. */
-  additionalUnitShippingCost?: unknown;
+  additionalUnitShippingCost?: string | null | undefined;
   /**
    * This array is used to add or modify the list of geographical regions or individual countries that the corresponding international shipping service operates in.
    *
@@ -3754,7 +3754,7 @@ export type RelistListingShippingServiceInput = {
   /** The integer value specified here controls the order in which the corresponding shipping service will be displayed in the View Item page. This should be a positive integer from 1 to 4 for a shipping service that ships within the marketplace or from 5 to 9 for a shipping service that ships outside of the marketplace. A rank value of `1` means it is the first shipping option displayed in the View Item page. If this field is not used, the rank and hence order of the shipping services will depend on the order they are specified under the **shippingServices** array. */
   rank?: number | null | undefined;
   /** This field adds or modifies the flat-rate shipping cost to ship one unit of the item using the corresponding shipping service. This field is required for each shipping service if flat-rate shipping is being used. This field must still be included and set to `0.0` if the corresponding shipping service is offered free of charge to the buyer. */
-  shippingCost?: unknown;
+  shippingCost?: string | null | undefined;
   /** This field identifies the domestic or international shipping service and is required for each specified shipping service. Use the [getShippingServices](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices) method to retrieve the full list of domestic and international shipping services supported on a marketplace. The enumeration values representing each shipping service option are returned in the [shippingService](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices#response.shippingServices.shippingService) fields of the **getShippingServices** response. */
   shippingServiceCode?: string | number | null | undefined;
 };
@@ -3828,13 +3828,13 @@ export type RelistListingTaxTermsInput = {
    *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
-  salesTaxPercentage?: unknown;
+  salesTaxPercentage?: string | null | undefined;
   /** This field is included and set to `true` if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to `true`, the values contained in the other sales tax fields (if set) in this object will be overridden by the values set in the sales tax table. */
   salesTaxTableUsed?: boolean | null | undefined;
   /** This field is used to provide a special category of tax such as a recycling fee or disposal tax. */
   thirdPartyTaxCategoryCode?: string | null | undefined;
   /** This field is used to set or modify the VAT (Value-added Tax) percentage rate that will be charged to buyers when an item is purchased from the listing. VAT is not applicable to all countries, including the US. Allowed VAT percentage rates can vary by region/country, so sellers should be aware of the rates they are legally required/allowed to charge, and they are responsible for charging the correct VAT rate. Only one digit is allowed to the right of the decimal point. */
-  vatPercentage?: unknown;
+  vatPercentage?: string | null | undefined;
   /** This field should be included and set to `true` if the seller is registered on the listing site as a Business Seller and intends to use listing features that are offered to business users only. This field must be included and set to `true` if the **vatRestrictedToBusinessUser** field is also included and set to `true`. */
   vatRecognizedBusinessSeller?: boolean | null | undefined;
   /** This field is included and set to `true` if a business seller wishes to make the listing exclusively available to potential buyers registered on eBay as business users. This feature is only applicable to business sellers residing in Germany, Austria, or Switzerland who are listing in a B2B VAT-enabled category on the eBay Germany (EBAY_DE), Austria (EBAY_AT), or Switzerland (EBAY_CH) marketplaces. To set this field as `true`, the **vatRecognizedBusinessSeller** field must also be included and set to `true`. */
@@ -3939,7 +3939,7 @@ export type RelistListingVariationTraitValueImageInput = {
    *
    * **Maximum number of images per trait value**: 12.
    */
-  traitImageUrls: Array<unknown>;
+  traitImageUrls: Array<string>;
   /**
    * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is `Color`, values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
    *
@@ -4012,7 +4012,7 @@ export type SecondChanceListingDurationInDays =
 /** This type is used to set the price and duration of the Second Chance Offer. */
 export type SecondChanceListingTermsInput = {
   /** This field is only applicable for auctions involving motor vehicles or other high-priced items where the Reserve Price was never met and there was no winning bidder. Otherwise, the Second Chance listing price automatically defaults to the recipient user's highest bid during the ending auction and this field should not be included. */
-  fixedPrice?: unknown;
+  fixedPrice?: string | null | undefined;
   /** This field sets the length of time (in days) that the Second Chance listing will be available to the recipient. The supported values are `DAYS_1`, `DAYS_3`, `DAYS_5`, and `DAYS_7` */
   listingDuration: SecondChanceListingDurationInDays;
 };
@@ -4259,9 +4259,9 @@ export type SellerListingItemsSelectionInput = {
 /** Price range filter criteria for a seller's listing search. */
 export type SellerListingPriceRangeInput = {
   /** Maximum listing price (inclusive). If not specified, no upper price bound is applied. */
-  maxPrice?: unknown;
+  maxPrice?: string | null | undefined;
   /** Minimum listing price (inclusive). If not specified, no lower price bound is applied. */
-  minPrice?: unknown;
+  minPrice?: string | null | undefined;
 };
 
 /** This type is used to specify sort criteria and sort order for the requested listings. */
@@ -4683,7 +4683,7 @@ export type UpdateInventoryInput = {
    * - Up to two digits can be included to the right of the decimal point to indicate the new price, and the price will be in the currency of the listing marketplace.
    * - If you are not changing the price, you can include this field with no value, but providing a null value will result in an execution error.
    */
-  fixedPrice?: unknown;
+  fixedPrice?: string | null | undefined;
   /**
    * This object is used to identify a specific item to update. An item within a single-SKU listing can be identified with a **listingId** or a **sku** value (if a sku value is defined in the listing). A **sku** value must be used for an item within a multiple-SKU listing.
    *
@@ -4701,13 +4701,13 @@ export type UpdateListingAuctionPriceInput = {
    * - A Reserve Price can only be lowered in value and not increased, and if there are qualifying bids on the listing or the end time is less than 12 hours away, it can not be changed at all. See the [Setting a reserve price](https://www.ebay.com/help/selling/listings/selling-auctions/reserve-prices?id=4143) help topic for more information on how Reserve Prices work.
    * - If there are no bids in the listing and the end time is more than 12 hours away, you can remove the Reserve Price be including this field and setting its value to `0.0`.
    */
-  reservePrice?: unknown;
+  reservePrice?: string | null | undefined;
   /**
    * This field is used to change the starting bid price for an auction listing. The first bid must meet or exceed this value or it will be rejected. The price will be in the default currency for the marketplace for this listing. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format.
    *
    * **Note**: The starting bid price cannot be changed once a listing has at least one qualifying bid.
    */
-  startingBidPrice?: unknown;
+  startingBidPrice?: string | null | undefined;
 };
 
 /** This type is used to make changes to **Best Offer** settings, including enabling or disabling the Best Offer feature, or to add, modify, or remove the auto-accept and auto-reject thresholds. */
@@ -4717,13 +4717,13 @@ export type UpdateListingBestOfferTermsInput = {
    *
    * **Note**: To remove the auto-accept threshold price if one is set up for the listing, included this field and use an empty or null value.
    */
-  autoAcceptThreshold?: unknown;
+  autoAcceptThreshold?: string | null | undefined;
   /**
    * Include this field to set, modify, or remove the auto-decline threshold price. Best Offers will be automatically declined by the seller if the price is at or below this value. For this field to have an effect, the listing category must support the Best Offer auto-decline feature and the corresponding **bestOfferEnabled** field must be included and set to `true`.
    *
    * **Note**: To remove the auto-decline threshold price if one is set up for the listing, included this field and use an empty or null value.
    */
-  autoDeclineThreshold?: unknown;
+  autoDeclineThreshold?: string | null | undefined;
   /**
    * This boolean field is used to enable or disable the Best Offer feature for a fixed-price or auction listing. If set to `true`, the Best Offer feature is enabled, allowing potential buyers to make offers on the item. If set to `false` the Best Offer feature is disabled.
    *
@@ -4773,7 +4773,7 @@ export type UpdateListingBusinessEntityContactInput = {
    *
    * **Maximum length**: 250 characters
    */
-  contactUrl?: unknown;
+  contactUrl?: string | null | undefined;
   /**
    * This field is used to add or modify the entity's email address.
    *
@@ -4867,20 +4867,20 @@ export type UpdateListingEnergyEfficiencyLabelInput = {
    * **Maximum length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including energy efficiency labels.
    */
-  imageUrl?: unknown;
+  imageUrl?: string | null | undefined;
   /**
    * The URL to the Product Information Sheet image that is applicable to a product. This field is required if an Energy Efficiency Label is provided, and the URL provided must be an eBay Picture Services (EPS) URL using 'https'. The image resource of the **Media API** can be used to upload images to eBay.
    *
    * **Maximum length**: 200 characters
    * @deprecated Use listingTerms.regulatory.documentsIds field instead to attach documents to a listing, including product information sheets.
    */
-  productInformationSheetUrl?: unknown;
+  productInformationSheetUrl?: string | null | undefined;
 };
 
 /** This type is used to add or modify an eco-participation fee for item(s) in a listing. An eco-participation fee is a mandatory charge designed to fund the recycling and proper disposal of certain products at the end of their lifecycle. Eco-participation fees are one part of the Extended Producer Responsibility regulation enforced in EU countries. */
 export type UpdateListingExtendedProducerResponsibilityInput = {
   /** This is the fee paid for new items to the eco-organization (for example, *eco-organisme* in France). It is a contribution to the financing of the disposal of the item responsibly. In a multiple-SKU listing, this fee should be specified at the variation level and not in this field. The [getExtendedProducerResponsibilityPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getExtendedProducerResponsibilityPolicies) method can be used to see if a leaf category supports, requires, or recommends eco-participation fees at the listing or variation level. */
-  ecoParticipationFee: unknown;
+  ecoParticipationFee: string;
 };
 
 /** This type is used to modify details on how the item will be delivered to the buyer. The data in this object includes available shipping services, ship-to and excluded shipping locations, shipping costs, package details, and more. */
@@ -5086,7 +5086,7 @@ export type UpdateListingItemPricingTermsInput = {
    *
    * **Note**: For update operations, the mapping behavior depends on the presence of auction price object. If only `fixedPrice` is provided (no `auctionPrice` object), it will be treated as a fixed price listing. If `fixedPrice` is provided along with `auctionPrice` object, it will be treated as an auction listing.
    */
-  fixedPrice?: unknown;
+  fixedPrice?: string | null | undefined;
   /** This object is used to add or modify pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
   marketingPrice?: UpdateListingMarketingPriceInput | null | undefined;
 };
@@ -5166,13 +5166,13 @@ export type UpdateListingManufacturerInput = {
 /** This type adds or modifies pricing and other settings related to the Minimum Advertised Price, Strikethrough Pricing, or eBay Outlet features. All three of these features are restricted and sellers must qualify to use them. */
 export type UpdateListingMarketingPriceInput = {
   /** This field is used to set/modify and display the **Made for Outlet** comparison price for a listing, and can only be used if the listing will be displayed on an eBay Outlet page. This is a restricted feature that sellers must qualify to use. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  madeForOutletComparisonPrice?: unknown;
+  madeForOutletComparisonPrice?: string | null | undefined;
   /** This field is used to set/modify the Minimum Advertised Price (MAP) for a listing. MAP is an agreement between suppliers (or manufacturers (OEM)) and the retailers (sellers) stipulating the lowest price a listing is allowed to be advertised at. Sellers can offer prices below MAP by means of other discounts. This only applies to fixed price listings and auction listings with the 'Buy It Now' option. This is a restricted feature that sellers must qualify to use. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  minimumAdvertisedPrice?: unknown;
+  minimumAdvertisedPrice?: string | null | undefined;
   /** This field is only applicable for the Minimum Advertised Price feature, and controls whether the discounted price is shown to buyers prior to checkout by the buyer clicking on a link on the View Item page, or the discounted price is shown just prior to checkout when the buyer has clicked the Buy button. See [`ListingMinimumAdvertisedPriceExposure`] for the list of supported enumeration values. */
   minimumAdvertisedPriceExposure?: ListingMinimumAdvertisedPriceExposure | null | undefined;
   /** This field sets the 'originalRetailPrice' for a listing. This price must be provided if a qualified seller is using the Strikethrough Price feature. The 'originalRetailPrice' price is the actual retail price set by the manufacturer (OEM). The price specified in this field should always be more than the price specified in the **fixedPrice** field. The price format must be according to the marketplace's currency format. See the [Get Currencies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getCurrencies) call for more information on the currency format. */
-  originalRetailPrice?: unknown;
+  originalRetailPrice?: string | null | undefined;
   /** This field is used to change the boolean value of the **soldOffEbay** field, whose default value is 'false' when creating a listing. This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOnEbay** field must be included and set to 'true', and it is acceptable for them both to be included and set to 'true'. Set this field to 'true' if the item was being sold on another e-commerce site at the manufacturer suggested (OEM) retail price. */
   soldOffEbay?: boolean | null | undefined;
   /** This field is used to change the boolean value of the **soldOnEbay** field, whose default value is 'false' when creating a listing. This field is only applicable for the Strikethrough Price feature, and is used to indicate whether or not the same item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. If the Strikethrough Price feature is being used, either this field or the **soldOffEbay** field must be included and set to 'true', and it is acceptable for them both to be included and set to 'true'. Set this field to 'true' if the item was being sold on an eBay marketplace at the manufacturer suggested (OEM) retail price. */
@@ -5188,7 +5188,7 @@ export type UpdateListingMotorVehicleDepositInput = {
    *
    * **Maximum value**: 2000 USD (non-immediate pay), 500 USD (immediate pay)
    */
-  depositAmount?: unknown;
+  depositAmount?: string | null | undefined;
   /**
    * This boolean field is included and set to 'true' if the seller requires a deposit to secure the purchase of a motor vehicle.
    *
@@ -5214,7 +5214,7 @@ export type UpdateListingOverrideShippingOptionInput = {
    *
    * **Note**: If the additional shipping cost of the corresponding shipping service was already overriding the cost set up in the fulfillment business policy, the dollar value supplied here will replace that value.
    */
-  additionalUnitShippingCost?: unknown;
+  additionalUnitShippingCost?: string | null | undefined;
   /**
    * This field is used to specify if the shipping service option identified through the corresponding **rank** field is a shipping service. The value of this field should be set to 'false' if the shipping service is a domestic shipping service, and 'true' if it is an international shipping service.
    *
@@ -5228,7 +5228,7 @@ export type UpdateListingOverrideShippingOptionInput = {
    *
    * **Note**: If the shipping cost of the corresponding shipping service was already overriding the cost set up in the fulfillment business policy, the dollar value supplied here will replace that value.
    */
-  shippingCost?: unknown;
+  shippingCost?: string | null | undefined;
 };
 
 /** This type is used to add or modify the dimensions of the shipping package according to the unit of measurement applicable to the marketplace. When specifying the dimensions of the shipping package, all three values (length, width, and height) are required. The precision of the dimension values is up to two decimal places. */
@@ -5377,7 +5377,7 @@ export type UpdateListingProductInput = {
    * - The full set of image URLs that you wish to be images in the listing must be included, and not just the images that are being added.
    * - Most categories allow up to 24 images per listing
    */
-  imageUrls?: Array<unknown> | null | undefined;
+  imageUrls?: Array<string> | null | undefined;
   /** This object is used to change the condition of the item, to add or modify the condition description for a used item, or to make any changes to the condition descriptor data for a single trading cards listing. */
   itemCondition?: UpdateListingItemConditionInput | null | undefined;
   /**
@@ -5543,7 +5543,7 @@ export type UpdateListingReturnTermsOptionsInput = {
   /** This field specifies the amount of time the buyer has to return an item. The return duration begins when the item is marked 'delivered' at the buyer's specified ship-to location. This field must be included if the seller accepts returns for the item, and sets the number of days that a buyer has to return the item for a full refund. Supported values are `DAYS_14`, `DAYS_30`, and `DAYS_60`. The supported return periods can vary by category (with `DAYS_14` limited to just a few categories), and the [getReturnPolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getReturnPolicies) method of the **Metadata API** can be used to see the supported return periods for a category. */
   returnDuration?: ListingTimeDuration | null | undefined;
   /** This field specifies either the buyer or the seller as the party who pays for return shipping charges. This field must be included if the seller accepts returns for the item, and specifies the person responsible for return shipping costs if the item is returned due to a buyer remorse. See [`Invoicee`] for the list of supported enumeration values. The seller is always responsible for return shipping costs when an item is being returned due to a Significantly not as described (SNAD) issue. */
-  returnShipmentInvoicee?: unknown;
+  returnShipmentInvoicee?: string | null | undefined;
 };
 
 /** This type is used to specify the days and times when a seller may be contacted regarding a classified ad listing. This object is used by the **primarySellerContactHours** and **secondarySellerContactHours** objects and the days specified here should not overlap between the two. */
@@ -5555,13 +5555,13 @@ export type UpdateListingSellerContactHoursInput = {
    *
    * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
-  supportHoursEndAt?: unknown;
+  supportHoursEndAt?: string | null | undefined;
   /**
    * This field is used to indicate the start time of support hours for the days specified through the **supportOnDays** field. Military time should be used here and times should be on the hour or half hour (e.g. 9:00, 9:30, etc.). The **supportHoursStartAt** and **supportHoursEndAt** fields are always used together and the **supportHoursStartAt** value should always be earlier than the **supportHoursEndAt** value.
    *
    * **Note**: If the **anyTime** is set to `true`, the **supportHoursStartAt** and **supportHoursEndAt** fields should not be used.
    */
-  supportHoursStartAt?: unknown;
+  supportHoursStartAt?: string | null | undefined;
   /** This field is used to specify the block of days that the support hours will apply to. See [`ListingDaysCode`] for the list of supported enumeration values. */
   supportOnDays?: ListingDaysCode | null | undefined;
 };
@@ -5605,7 +5605,7 @@ export type UpdateListingShippingOptionsInput = {
    *
    * **Note**: To remove the existing package handling cost, include this field and set value to `0.0`.
    */
-  packageHandlingCost?: unknown;
+  packageHandlingCost?: string | null | undefined;
   /** This field is used to enable or disable a seller's promotional shipping discount for the listing. A seller can only have one promotional shipping discount active on a marketplace. The [getCombinedShippingRules](https://developer.ebay.com/api-docs/sell/account/v2/resources/combined_shipping_rules/methods/getCombinedShippingRules) method can be used to retrieve the details of the promotional shipping discount, and the [createPromotionalShippingRule](https://developer.ebay.com/api-docs/sell/account/v2/resources/combined_shipping_rules/methods/createPromotionalShippingRule) or [updatePromotionalShippingRule](https://developer.ebay.com/api-docs/sell/account/v2/resources/combined_shipping_rules/methods/updatePromotionalShippingRule) methods can be used to add/modify the promotional shipping discount. */
   promotionalShipping?: boolean | null | undefined;
   /**
@@ -5635,7 +5635,7 @@ export type UpdateListingShippingPackageSpecificationsInput = {
 /** This type is used to modify the list of domestic or international shipping service options that are available to the buyer for shipment of the item, and the costs associated with using each one. Each available shipping service option is identified through the **shippingServiceCode** field. */
 export type UpdateListingShippingServiceInput = {
   /** This field adds or modifies the flat-rate shipping cost to ship each additional unit of the item using the corresponding shipping service. This field is required for multiple-quantity, fixed price listings using flat-rate shipping. The cost specified in this field must be the same or lower than the cost specified in the **shippingCost** field, with the idea being that multiple quantities of the line item might be shipped in the same shipping package, decreasing the per-unit cost for shipping. */
-  additionalUnitShippingCost?: unknown;
+  additionalUnitShippingCost?: string | null | undefined;
   /**
    * This array is used to add or modify the list of geographical regions or individual countries that the corresponding international shipping service operates in.
    *
@@ -5645,7 +5645,7 @@ export type UpdateListingShippingServiceInput = {
   /** The integer value specified here controls the order in which the corresponding shipping service will be displayed in the View Item page. This should be a positive integer from 1 to 4 for a shipping service that ships within the marketplace or from 5 to 9 for a shipping service that ships outside of marketplace. A rank value of '1' means it is the first shipping option displayed in the View Item page. If this field is not used, the rank and hence order of the shipping services will depend on the order they are specified under the **shippingServices** array. */
   rank?: number | null | undefined;
   /** This field adds or modifies the flat-rate shipping cost to ship one unit of the item using the corresponding shipping service. This field is required for each shipping service if flat-rate shipping is being used. This field must still be included and set to '0.0' if the corresponding shipping service is offered free of charge to the buyer. */
-  shippingCost?: unknown;
+  shippingCost?: string | null | undefined;
   /** This field identifies the domestic or international shipping service and is required for each specified shipping service. Use the [getShippingServices](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices) method to retrieve the full list of domestic and international shipping services supported on a marketplace. The enumeration values representing each shipping service option are returned in the [shippingServices.shippingService](https://developer.ebay.com/api-docs/sell/metadata/resources/shipping:marketplace/methods/getShippingServices#response.shippingServices.shippingService) fields of the **getShippingServices** response. */
   shippingServiceCode?: string | number | null | undefined;
 };
@@ -5719,13 +5719,13 @@ export type UpdateListingTaxTermsInput = {
    *
    * **Note**: Sales tax rates are only applicable on the EBAY_US, EBAY_CA and EBAY_CAFR marketplaces.
    */
-  salesTaxPercentage?: unknown;
+  salesTaxPercentage?: string | null | undefined;
   /** This field is included and set to 'true' if the seller has an account level sales tax table set up and wishes to use the sales tax rates set up in that table. If this field is set to 'true', the values contained in the other sales tax fields (if set) in this object will be overridden by the values set in the sales tax table. */
   salesTaxTableUsed?: boolean | null | undefined;
   /** This field is used to provide a special category of tax such as a recycling fee or disposal tax. */
   thirdPartyTaxCategoryCode?: string | null | undefined;
   /** This field is used to set or modify the VAT (Value-added Tax) percentage rate that will be charged to buyers when an item is purchased from the listing. VAT is not applicable to all countries, including the US. Allowed VAT percentage rates can vary by region/country, so sellers should be aware of the rates they are legally required/allowed to charge, and they are responsible for charging the correct VAT rate. Only one digit is allowed to the right of the decimal point. */
-  vatPercentage?: unknown;
+  vatPercentage?: string | null | undefined;
   /** This field should be included and set to 'true' if the seller is registered on the listing site as a Business Seller and intends to use listing features that are offered to business users only. This field must be included and set to 'true' if the **vatRestrictedToBusinessUser** field is also included and set to 'true'. */
   vatRecognizedBusinessSeller?: boolean | null | undefined;
   /** This field is included and set to 'true' if a business seller wishes to make the listing exclusively available to potential buyers registered on eBay as business users. This feature is only applicable to business sellers residing in Germany, Austria, or Switzerland who are listing in a B2B VAT-enabled category on the eBay Germany (EBAY_DE), Austria (EBAY_AT), or Switzerland (EBAY_CH) marketplaces. To set this field as 'true', the **vatRecognizedBusinessSeller** field must also be included and set to 'true'. */
@@ -5824,7 +5824,7 @@ export type UpdateListingVariationTraitValueImageInput = {
    *
    * **Maximum number of images per trait value**: 12.
    */
-  traitImageUrls: Array<unknown>;
+  traitImageUrls: Array<string>;
   /**
    * The trait value of the corresponding image(s) in the **traitImageUrls** array. If the **traitName** is `Color`, values in this field may include *Red*, *Blue*, *Green*, etc. At least one of the variations within the multiple-SKU listing must have this value.
    *
@@ -6004,13 +6004,13 @@ export type CreateListingMutationVariables = Exact<{
 
 
 export type CreateListingMutation = { createListing:
-    | { __typename: 'CreateListingSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
+    | { __typename: 'CreateListingSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null }
             | { __typename: 'FulfillmentTerms', digitalDeliverySupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, inStorePickupSupported: boolean | null, packageSpecifications: { listingUnitOfMeasure: MeasurementSystem | null, irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, packageDimensions: { length: number | null, width: number | null, height: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null }> | null } | null }
            | null, paymentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null }
-           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
+           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: string, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: string, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
@@ -6023,13 +6023,13 @@ export type CreateListingMutation = { createListing:
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
-    | { __typename: 'CreateListingValidationSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
+    | { __typename: 'CreateListingValidationSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
             | { __typename: 'BusinessPolicy' }
             | { __typename: 'FulfillmentTerms', packageSpecifications: { listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { length: number | null, width: number | null, height: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null }> | null } | null }
            | null, paymentTerms:
             | { __typename: 'BusinessPolicy' }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null }
-           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
+           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: string, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: string, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
@@ -6042,7 +6042,7 @@ export type CreateSecondChanceListingMutationVariables = Exact<{
 
 
 export type CreateSecondChanceListingMutation = { createSecondChanceListing:
-    | { __typename: 'CreateSecondChanceListingSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, auctionPrice: { startingBidPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, reservePrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null, extendedProducerResponsibility: { listingEcoParticipationFee: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
+    | { __typename: 'CreateSecondChanceListingSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, auctionPrice: { startingBidPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, reservePrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null, extendedProducerResponsibility: { listingEcoParticipationFee: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
             | { __typename: 'BusinessPolicy' }
             | { __typename: 'FulfillmentTerms', packageSpecifications: { listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { length: number | null, width: number | null, height: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null }> | null } | null }
            | null, paymentTerms:
@@ -6061,7 +6061,7 @@ export type CreateSecondChanceListingMutation = { createSecondChanceListing:
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
-    | { __typename: 'CreateSecondChanceListingValidationSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, auctionPrice: { startingBidPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, reservePrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
+    | { __typename: 'CreateSecondChanceListingValidationSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, auctionPrice: { startingBidPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, reservePrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
             | { __typename: 'BusinessPolicy' }
             | { __typename: 'FulfillmentTerms', packageSpecifications: { listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { length: number | null, width: number | null, height: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null }> | null } | null }
            | null, paymentTerms:
@@ -6080,13 +6080,13 @@ export type EndListingMutationVariables = Exact<{
 
 
 export type EndListingMutation = { endListing:
-    | { __typename: 'EndListingSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
+    | { __typename: 'EndListingSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'FulfillmentTerms', digitalDeliverySupported: boolean | null, freeShippingAvailable: boolean | null, globalShippingSupported: boolean | null, inStorePickupSupported: boolean | null, packageSpecifications: { listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { length: number | null, width: number | null, height: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null }> | null } | null }
            | null, paymentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null }
-           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, warnings: Array<
+           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
@@ -6106,7 +6106,7 @@ export type ListingPreviewsCreationTaskByIdQueryVariables = Exact<{
 }>;
 
 
-export type ListingPreviewsCreationTaskByIdQuery = { listingPreviewsCreationTaskById: { requestedId: string, listingPreviewsCreationTask: { id: string, result: { completionStatus: ListingPreviewsCreationTaskCompletionStatus, invalidProducts: Array<{ description: string, clientProvidedProductDetails: { category: string | null, images: Array<unknown> | null, sku: string | null, title: string | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null, aspects: Array<{ name: string, values: Array<string> }> | null } }>, listingPreviews: Array<{ description: string | null, images: Array<unknown> | null, mappingReferenceId: string, sku: string | null, title: string | null, aspects: Array<{ aspectValues: Array<string>, name: string, values: Array<{ confidence: ListingPreviewProductAspectValueConfidenceEnum | null, value: string | null }> }> | null, category: { categoryId: string } | null, clientProvidedProductDetails: { category: string | null, images: Array<unknown> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }, product: { id: string, imageUrls: Array<string> | null, productId: string, title: string, epid: unknown, category: { id: string }, aspects: Array<{ aspectValues: Array<string>, displayName: string }> } | null }>, unmappedProducts: Array<{ category: string | null, images: Array<unknown> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }>, unprocessedProducts: Array<{ category: string | null, images: Array<unknown> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }> } | null } | null } | null };
+export type ListingPreviewsCreationTaskByIdQuery = { listingPreviewsCreationTaskById: { requestedId: string, listingPreviewsCreationTask: { id: string, result: { completionStatus: ListingPreviewsCreationTaskCompletionStatus, invalidProducts: Array<{ description: string, clientProvidedProductDetails: { category: string | null, images: Array<string> | null, sku: string | null, title: string | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null, aspects: Array<{ name: string, values: Array<string> }> | null } }>, listingPreviews: Array<{ description: string | null, images: Array<string> | null, mappingReferenceId: string, sku: string | null, title: string | null, aspects: Array<{ aspectValues: Array<string>, name: string, values: Array<{ confidence: ListingPreviewProductAspectValueConfidenceEnum | null, value: string | null }> }> | null, category: { categoryId: string } | null, clientProvidedProductDetails: { category: string | null, images: Array<string> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }, product: { id: string, imageUrls: Array<string> | null, productId: string, title: string, epid: string | null, category: { id: string }, aspects: Array<{ aspectValues: Array<string>, displayName: string }> } | null }>, unmappedProducts: Array<{ category: string | null, images: Array<string> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }>, unprocessedProducts: Array<{ category: string | null, images: Array<string> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }> } | null } | null } | null };
 
 export type RelistListingMutationVariables = Exact<{
   input: RelistListingInput;
@@ -6114,13 +6114,13 @@ export type RelistListingMutationVariables = Exact<{
 
 
 export type RelistListingMutation = { relistListing:
-    | { __typename: 'RelistListingSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
+    | { __typename: 'RelistListingSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
-            | { __typename: 'FulfillmentTerms', digitalDeliverySupported: boolean | null, freeShippingAvailable: boolean | null, globalShippingSupported: boolean | null, inStorePickupSupported: boolean | null, packageSpecifications: { listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { length: number | null, width: number | null, height: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, buyerResponsibleForShipping: boolean | null, shippingServices: Array<{ rank: number | null, additionalUnitShippingCostAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, includedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, shippingCostAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, shippingService: { shippingServiceCode: string, displayName: string | null, expeditedService: boolean | null, maxEstimatedDeliveryTimeHours: number | null, minEstimatedDeliveryTimeHours: number | null } | null }> | null } | null }
+            | { __typename: 'FulfillmentTerms', digitalDeliverySupported: boolean | null, freeShippingAvailable: boolean | null, globalShippingSupported: boolean | null, inStorePickupSupported: boolean | null, packageSpecifications: { listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { length: number | null, width: number | null, height: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, buyerResponsibleForShipping: boolean | null, shippingServices: Array<{ rank: number | null, additionalUnitShippingCostAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null, includedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, shippingCostAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null, shippingService: { shippingServiceCode: string, displayName: string | null, expeditedService: boolean | null, maxEstimatedDeliveryTimeHours: number | null, minEstimatedDeliveryTimeHours: number | null } | null }> | null } | null }
            | null, paymentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null }
-           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, scheduledEndAt: string | null, listingStatus: ListingStatusEnum | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
+           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, scheduledEndAt: string | null, listingStatus: ListingStatusEnum | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: string, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: string, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
@@ -6133,13 +6133,13 @@ export type RelistListingMutation = { relistListing:
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
-    | { __typename: 'RelistListingValidationSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
+    | { __typename: 'RelistListingValidationSuccess', listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null }> | null, categories: { primaryCategory: { id: string } } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { listingFormat: ListingFormatType | null, fulfillmentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'FulfillmentTerms', digitalDeliverySupported: boolean | null, freeShippingAvailable: boolean | null, globalShippingSupported: boolean | null, inStorePickupSupported: boolean | null, packageSpecifications: { listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { length: number | null, width: number | null, height: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null }> | null } | null }
            | null, paymentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'PaymentTerms', immediatePay: boolean | null }
-           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: unknown, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: unknown, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
+           | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, startAt: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null, autoDeclineThresholdAmount: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null, itemLocation: { country: CountryAlpha2Code | null, postalCode: string | null, location: string | null } | null } | null }, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { value: string, currency: CurrencyAlpha3Code | null } | null, promotionalDiscount: { value: string, currency: CurrencyAlpha3Code | null } | null }> | null, warnings: Array<
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
@@ -6207,15 +6207,15 @@ export type SellerListingsQuery = { sellerListings:
     | { __typename: 'ListingsSuccess', listings: Array<
         | { __typename: 'ListingPartialSuccess' }
         | { __typename: 'ListingSuccess', listingId: string, listing:
-            | { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: unknown, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: unknown, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null }
-            | { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: unknown, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: unknown, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null }
+            | { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: string | null, externalImageUrl: string | null, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: string | null } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: string | null } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: string | null, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: string | null, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null }
+            | { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: string | null, externalImageUrl: string | null, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: string | null } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: string | null } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: string | null, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: string | null, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null }
            | null }
       > }
    | null };
 
-type ListingFields_SingleSkuListing_Fragment = { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: unknown, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: unknown, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null };
+type ListingFields_SingleSkuListing_Fragment = { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: string | null, externalImageUrl: string | null, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: string | null } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: string | null } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: string | null, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: string | null, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null };
 
-type ListingFields_VariationListing_Fragment = { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: unknown } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: unknown } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: unknown, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: unknown, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null };
+type ListingFields_VariationListing_Fragment = { listingId: string, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, ebayGeneratedTitle: string | null, description: string | null, images: Array<{ ebayImageUrl: string | null, externalImageUrl: string | null, order: number | null }> | null } | null, listingTerms: { listingFormat: ListingFormatType | null, internationalSiteVisibility: Array<CrossBorderTradingRegion> | null, hideParticipation: boolean | null, totalQuantityAvailable: number | null, lifecycleTerms: { listingDurationInDays: ListingDurationInDays | null, createdAt: string | null, actualEndAt: string | null, endListingReason: EndListingReason | null, listingStatus: ListingStatusEnum | null, scheduledEndAt: string | null, startAt: string | null } | null, listingFulfillmentTerms: { inStorePickupSupported: boolean | null, globalShippingSupported: boolean | null, freeShippingAvailable: boolean | null, digitalDeliverySupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageDimensions: { height: number | null, length: number | null, unit: DimensionUnitType | null, width: number | null } | null, packageWeight: { majorUnit: number | null, minorUnit: number | null, unit: WeightUnitType | null } | null } | null, shippingTerms: { buyerResponsibleForShipping: boolean | null, handlingTimeDuration: ListingTimeDuration | null, includedShipToLocations: Array<{ country: CountryAlpha2Code | null, continent: ContinentCode | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null, excludedShipToLocations: Array<{ continent: ContinentCode | null, country: CountryAlpha2Code | null, sellerShippingRegion: SellerShippingRegionCode | null }> | null } | null } | null, listingReturnTerms: { returnInstructions: string | null, businessPolicy: { businessPolicyId: string, description: string | null, marketplace: BusinessPolicyMarketplace | null, name: string | null } | null, domesticReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: string | null } | null, internationalReturnTerms: { listingRefundMethod: ListingRefundMethod | null, returnAccepted: boolean | null, returnDuration: ListingTimeDuration | null, returnShipmentInvoicee: string | null } | null } | null, listingPaymentTerms: { immediatePay: boolean | null, paymentInstructions: string | null, businessPolicy: { businessPolicyId: string } | null } | null, visualEnhancements: { boldTitle: boolean | null, galleryPlus: boolean | null, subtitle: string | null } | null, bestOfferTerms: { acceptBestOffer: boolean | null, autoAcceptThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null, autoDeclineThresholdAmount: { original: { currency: CurrencyAlpha3Code | null, value: string } | null } | null } | null, taxTerms: { salesTaxApplicableToShipping: boolean | null, salesTaxJurisdictionId: string | null, salesTaxPercentage: string | null, salesTaxTableUsed: boolean | null, thirdPartyTaxCategoryCode: string | null, vatPercentage: string | null, vatRecognizedBusinessSeller: boolean | null, vatRestrictedToBusinessUser: boolean | null } | null, itemLocation: { country: CountryAlpha2Code | null, location: string | null, postalCode: string | null } | null } | null };
 
 export type ListingFieldsFragment =
   | ListingFields_SingleSkuListing_Fragment
@@ -6227,7 +6227,7 @@ export type StartListingPreviewsCreationMutationVariables = Exact<{
 }>;
 
 
-export type StartListingPreviewsCreationMutation = { startListingPreviewsCreation: { errors: Array<{ errorDescription: string }> | null, listingPreviewsCreationTask: { id: string, result: { completionStatus: ListingPreviewsCreationTaskCompletionStatus, invalidProducts: Array<{ description: string, clientProvidedProductDetails: { category: string | null, images: Array<unknown> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productType: ExternalProductIdentifierEnum, productId: string } | null } }>, listingPreviews: Array<{ description: string | null, images: Array<unknown> | null, mappingReferenceId: string, sku: string | null, title: string | null, aspects: Array<{ aspectValues: Array<string>, name: string, values: Array<{ confidence: ListingPreviewProductAspectValueConfidenceEnum | null, value: string | null }> }> | null, category: { categoryId: string } | null, clientProvidedProductDetails: { category: string | null, images: Array<unknown> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }, product: { id: string, epid: unknown, imageUrls: Array<string> | null, productId: string, title: string, aspects: Array<{ aspectValues: Array<string>, displayName: string }>, category: { categoryId: string } } | null }>, unmappedProducts: Array<{ category: string | null, images: Array<unknown> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }>, unprocessedProducts: Array<{ category: string | null, images: Array<unknown> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }> } | null } | null } | null };
+export type StartListingPreviewsCreationMutation = { startListingPreviewsCreation: { errors: Array<{ errorDescription: string }> | null, listingPreviewsCreationTask: { id: string, result: { completionStatus: ListingPreviewsCreationTaskCompletionStatus, invalidProducts: Array<{ description: string, clientProvidedProductDetails: { category: string | null, images: Array<string> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productType: ExternalProductIdentifierEnum, productId: string } | null } }>, listingPreviews: Array<{ description: string | null, images: Array<string> | null, mappingReferenceId: string, sku: string | null, title: string | null, aspects: Array<{ aspectValues: Array<string>, name: string, values: Array<{ confidence: ListingPreviewProductAspectValueConfidenceEnum | null, value: string | null }> }> | null, category: { categoryId: string } | null, clientProvidedProductDetails: { category: string | null, images: Array<string> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }, product: { id: string, epid: string | null, imageUrls: Array<string> | null, productId: string, title: string, aspects: Array<{ aspectValues: Array<string>, displayName: string }>, category: { categoryId: string } } | null }>, unmappedProducts: Array<{ category: string | null, images: Array<string> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }>, unprocessedProducts: Array<{ category: string | null, images: Array<string> | null, sku: string | null, title: string | null, aspects: Array<{ name: string, values: Array<string> }> | null, externalProductIdentifier: { productId: string, productType: ExternalProductIdentifierEnum } | null }> } | null } | null } | null };
 
 export type UpdateListingMutationVariables = Exact<{
   input: UpdateListingInput;
@@ -6235,11 +6235,11 @@ export type UpdateListingMutationVariables = Exact<{
 
 
 export type UpdateListingMutation = { updateListing:
-    | { __typename: 'UpdateListingSuccess', listingDiscount: Array<ListingFeeDiscount> | null, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, promotionalDiscount: { currency: CurrencyAlpha3Code | null, value: unknown } | null }> | null, warnings: Array<
+    | { __typename: 'UpdateListingSuccess', listingDiscount: Array<ListingFeeDiscount> | null, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, promotionalDiscount: { currency: CurrencyAlpha3Code | null, value: string } | null }> | null, warnings: Array<
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
-      > | null, listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null, categories: { primaryCategory: { id: string }, secondaryCategory: { id: string } | null } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { fulfillmentTerms:
+      > | null, listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null, externalImageUrl: string | null, order: number | null }> | null, categories: { primaryCategory: { id: string }, secondaryCategory: { id: string } | null } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { fulfillmentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'FulfillmentTerms', digitalDeliverySupported: boolean | null, freeShippingAvailable: boolean | null, globalShippingSupported: boolean | null, inStorePickupSupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageWeight: { minorUnit: number | null, majorUnit: number | null } | null, packageDimensions: { height: number | null, length: number | null, width: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null, shippingService: { shippingServiceCode: string, displayName: string | null } | null }> | null } | null }
            | null, paymentTerms:
@@ -6254,11 +6254,11 @@ export type UpdateListingMutation = { updateListing:
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningCode: string, warningMessage: string, additionalInformation: Array<{ name: string, value: string }> | null }
       > | null }
-    | { __typename: 'UpdateListingValidationSuccess', listingDiscount: Array<ListingFeeDiscount> | null, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { currency: CurrencyAlpha3Code | null, value: unknown } | null, promotionalDiscount: { currency: CurrencyAlpha3Code | null, value: unknown } | null }> | null, warnings: Array<
+    | { __typename: 'UpdateListingValidationSuccess', listingDiscount: Array<ListingFeeDiscount> | null, listingFees: Array<{ listingFeeType: ListingFeeType | null, feeAmount: { currency: CurrencyAlpha3Code | null, value: string } | null, promotionalDiscount: { currency: CurrencyAlpha3Code | null, value: string } | null }> | null, warnings: Array<
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
         | { warningMessage: string, warningCode: string, additionalInformation: Array<{ name: string, value: string }> | null }
-      > | null, listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: unknown, externalImageUrl: unknown, order: number | null }> | null, categories: { primaryCategory: { id: string }, secondaryCategory: { id: string } | null } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: unknown, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { fulfillmentTerms:
+      > | null, listing: { listingId: string, sku: string | null, marketplace: ListingMarketplace | null, sellerProduct: { title: string | null, description: string | null, aspects: Array<{ name: string | null, values: Array<string> | null }> | null, images: Array<{ ebayImageUrl: string | null, externalImageUrl: string | null, order: number | null }> | null, categories: { primaryCategory: { id: string }, secondaryCategory: { id: string } | null } | null, itemCondition: { itemConditionId: string } | null } | null, items: Array<{ sku: string | null, itemId: string | null, itemTerms: { availability: { quantityAvailable: number | null } | null, pricingTerms: { fixedPrice: { original: { value: string, currency: CurrencyAlpha3Code | null } | null } | null } | null } | null }> | null, listingTerms: { fulfillmentTerms:
             | { __typename: 'BusinessPolicy', businessPolicyId: string }
             | { __typename: 'FulfillmentTerms', digitalDeliverySupported: boolean | null, freeShippingAvailable: boolean | null, globalShippingSupported: boolean | null, inStorePickupSupported: boolean | null, packageSpecifications: { irregularPackage: boolean | null, listingPackageType: ListingPackageType | null, listingUnitOfMeasure: MeasurementSystem | null, packageWeight: { minorUnit: number | null, majorUnit: number | null } | null, packageDimensions: { height: number | null, length: number | null, width: number | null } | null } | null, shippingTerms: { handlingTimeDuration: ListingTimeDuration | null, shippingServices: Array<{ rank: number | null, shippingService: { shippingServiceCode: string, displayName: string | null } | null }> | null } | null }
            | null, paymentTerms:
@@ -6283,7 +6283,7 @@ export type VideosByIdsQuery = { videosByIds:
     | { __typename: 'MaxVideoIdsAllowedExceeded', maxAllowed: number }
     | { __typename: 'VideoList', videoList: Array<
         | { __typename: 'ReferenceArgumentsNotFound', argumentNames: Array<string>, errorCode: string, errorMessage: string }
-        | { __typename: 'VideoByIdSuccess', video: { videoId: string, description: string | null, expiresAt: string, height: number | null, size: number, status: VideoStatusEnum, title: string | null, videoDuration: unknown, width: number | null, moderation: { rejectReasons: Array<VideoRejectReasonEnum> } | null, playlists: Array<{ playUrl: unknown, protocol: VideoPlaylistProtocolEnum }> | null, processingFailure:
+        | { __typename: 'VideoByIdSuccess', video: { videoId: string, description: string | null, expiresAt: string, height: number | null, size: number, status: VideoStatusEnum, title: string | null, videoDuration: string | null, width: number | null, moderation: { rejectReasons: Array<VideoRejectReasonEnum> } | null, playlists: Array<{ playUrl: string, protocol: VideoPlaylistProtocolEnum }> | null, processingFailure:
               | { __typename: 'VideoCorruptedError', category: VideoProcessingFailureCategoryEnum, message: string }
               | { __typename: 'VideoInternalProcessingError', category: VideoProcessingFailureCategoryEnum, message: string }
               | { __typename: 'VideoInvalidInputValidationError', message: string, category: VideoProcessingFailureCategoryEnum }
@@ -6293,7 +6293,7 @@ export type VideosByIdsQuery = { videosByIds:
               | { __typename: 'VideoProcessingTimeoutError', message: string, category: VideoProcessingFailureCategoryEnum }
               | { __typename: 'VideoSystemResourceError', category: VideoProcessingFailureCategoryEnum, message: string }
               | { __typename: 'VideoThumbnailGenerationError', category: VideoProcessingFailureCategoryEnum, message: string }
-             | null, thumbnail: { imageUrl: unknown } | null } }
+             | null, thumbnail: { imageUrl: string } | null } }
        | null> }
    | null };
 
