@@ -769,7 +769,7 @@ export type CreateListingFulfillmentTermsInput = {
    */
   digitalDeliverySupported?: boolean | null | undefined;
   /**
-   * This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+   * This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
    *
    * **Default**: false
    */
@@ -834,6 +834,13 @@ export type CreateListingHazardousMaterialInput = {
 export type CreateListingInput = {
   /** This field allows the user to provide a client-side idempotency key to help avoid duplicate listings when a **createListing** mutation is retried after a system failure. It must be 32 characters long, contain only hexadecimal characters (0–9 and A–F), and be unique for the seller across all eBay marketplaces. */
   idempotencyKey: string;
+  /**
+   * This boolean indicates whether the listing is tracked by SKU.
+   * - If `true`, the SKU is used for inventory tracking and can be used in place of the eBay Item ID in other API calls that support SKU as an input field. The SKU must be unique across active listings and cannot be reused until the existing listing has ended.
+   * - If `false`, the listing is tracked by eBay Item ID, even when a SKU is provided. This allows the same SKU to be used for multiple listings.
+   * **Default**: true
+   */
+  inventoryTrackingBySku?: boolean | null | undefined;
   /**
    * An array of one or more purchasable items. A single-SKU listing will only have one item object, while a multiple-SKU listing will have numerous item objects. Each item object will have price, quantity, and global product identifiers if applicable. Item objects within multiple-SKU listings will show unique traits that differentiate them from the rest of the variations within the listing.
    *
@@ -1191,12 +1198,14 @@ export type CreateListingPackageWeightInput = {
   minorUnit?: number | null | undefined;
 };
 
-/** This type is used to provide various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This type also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
+/** This type is used to provide various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This type also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
 export type CreateListingPaymentTermsInput = {
   /** This field is used to specify a payment business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
-   * This field should be included and set to `true` if the seller wishes to require immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
+   * **Deprecated**: Immediate payment is no longer a seller setting, and this field no longer controls payment routing. eBay now determines whether immediate payment is required for each transaction type. For example, standard fixed-price listings and Motors listings with a deposit route buyers directly to checkout, while valid Commit to Buy cases (such as Freight, or Motors listings without a deposit request) continue to route to Commit to Buy. Any value submitted in this field is ignored.
+   *
+   * If this field is submitted, the call still succeeds, and a warning is returned in the **warnings** array with the warning code `LSTNG_IMMEDIATE_PAY_DEPRECATED` and the message "Immediate pay is deprecated. eBay automatically determines whether immediate payment is required, and any provided value is ignored." This field will be retired in a future release and applications should stop sending this field.
    *
    * **Note**: This field is not applicable if the seller is using business policies.
    *
@@ -1724,7 +1733,7 @@ export type CreateListingTermsInput = {
    * **Maximum length**: 25
    */
   mappingReferenceId?: string | null | undefined;
-  /** This object is used to provide various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
+  /** This object is used to provide various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
   paymentTerms?: CreateListingPaymentTermsInput | null | undefined;
   /** This object is used to provide various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
   regulatory?: CreateListingRegulatoryInput | null | undefined;
@@ -2905,7 +2914,7 @@ export type RelistListingExtendedProducerResponsibilityInput = {
 export type RelistListingFulfillmentTermsInput = {
   /** This field should be included if the seller wishes to enable or disable digital delivery of an item. A digital delivery item is an item that can be downloaded via a link or delivered to the buyer via email. The  [getListingTypePolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getListingTypePolicies) method can be used to see if a leaf category supports digital delivery. */
   digitalDeliverySupported?: boolean | null | undefined;
-  /** This field can be included if the seller wishes to enable or disable eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature. */
+  /** This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally. */
   globalShippingSupported?: boolean | null | undefined;
   /** This object is used to add or modify information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. Package weight is required when calculated shipping is used, and shipping services generally have dimension and weight restrictions. */
   packageSpecifications?: RelistListingShippingPackageSpecificationsInput | null | undefined;
@@ -2973,6 +2982,13 @@ export type RelistListingInput = {
    * **Note**: The **idempotencyKey** value, if set for the ended listing, does not carry over to the relisted listing. To use this field for the relist request, provide a new value.
    */
   idempotencyKey?: string | null | undefined;
+  /**
+   * This boolean indicates whether the listing is tracked by SKU.
+   * - If `true`, the SKU is used for inventory tracking and can be used in place of the eBay Item ID in other API calls that support SKU as an input field. The SKU must be unique across active listings and cannot be reused until the existing listing has ended.
+   * - If `false`, the listing is tracked by eBay Item ID, even when a SKU is provided. This allows the same SKU to be used for multiple listings.
+   * - If omitted, the inventory tracking setting from the ended listing is preserved.
+   */
+  inventoryTrackingBySku?: boolean | null | undefined;
   /** This object is used to identify the listing to be relisted. The listing can either be identified with the **listingId** or the SKU value if defined in the ended listing. */
   listingIdentifier: ListingIdentifierInput;
   /**
@@ -3354,12 +3370,14 @@ export type RelistListingPackageWeightInput = {
   minorUnit?: number | null | undefined;
 };
 
-/** This type is used to modify various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
+/** This type is used to modify various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
 export type RelistListingPaymentTermsInput = {
   /** This field is used to add or change a payment business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
-   * This field is included to enable or disable the immediate payment requirement for fixed price listings and auction listings where the 'Buy it Now' option is used.
+   * **Deprecated**: Immediate payment is no longer a seller setting, and this field no longer controls payment routing. eBay now determines whether immediate payment is required for each transaction type. For example, standard fixed-price listings and Motors listings with a deposit route buyers directly to checkout, while valid Commit to Buy cases (such as Freight, or Motors listings without a deposit request) continue to route to Commit to Buy. Any value submitted in this field is ignored.
+   *
+   * If this field is submitted, the call still succeeds, and a warning is returned in the **warnings** array with the warning code `LSTNG_IMMEDIATE_PAY_DEPRECATED` and the message "Immediate pay is deprecated. eBay automatically determines whether immediate payment is required, and any provided value is ignored." This field will be retired in a future release and applications should stop sending this field.
    *
    * **Note**: This field is not applicable if the seller is using business policies.
    */
@@ -3888,7 +3906,7 @@ export type RelistListingTermsInput = {
    * **Maximum length**: 25
    */
   mappingReferenceId?: string | null | undefined;
-  /** This object is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
+  /** This object is used to modify payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
   paymentTerms?: RelistListingPaymentTermsInput | null | undefined;
   /** This object is used to add or modify various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
   regulatory?: RelistListingRegulatoryInput | null | undefined;
@@ -3928,6 +3946,24 @@ export type RelistListingVariationImagesVaryByTraitInput = {
   traitValueImages: Array<RelistListingVariationTraitValueImageInput>;
 };
 
+/** This type is used to identify an existing variation trait by its name and rename it through the **newName** field. */
+export type RelistListingVariationTraitRenameInput = {
+  /**
+   * Existing variation trait name to match on the listing.
+   *
+   * **Maximum length**: 65 characters
+   */
+  name: string;
+  /**
+   * The new name for the trait. For example, if the existing trait **name** is `Size`, this value could be `EU Size`.
+   *
+   * **Note**: Specify this field to rename the trait. If it is omitted, the trait name is not changed.
+   *
+   * **Maximum length**: 65 characters
+   */
+  newName?: string | null | undefined;
+};
+
 /** This type is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is `Color`, each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the **traitImageUrls** array. */
 export type RelistListingVariationTraitValueImageInput = {
   /**
@@ -3952,6 +3988,14 @@ export type RelistListingVariationTraitValueImageInput = {
 export type RelistListingVariationsInput = {
   /** This object identifies the main trait by which variations differ, and provides image URLs demonstrating the variations of this trait for each variation. For example, the varying trait may be `Color`, and image URLs would be provided showcasing the different color of each variation. */
   imagesVaryByTrait?: RelistListingVariationImagesVaryByTraitInput | null | undefined;
+  /**
+   * This array is used to rename existing variation traits (such as `Size`) in place, without having to delete and recreate the variations or resend the full set of variation traits and values. Each array member identifies an existing trait through the **name** field and provides the new trait name through the **newName** field. For example, a trait named `Size` can be renamed to `EU Size`.
+   *
+   * **Note**: This field cannot be used in the same request as `variationTraits`.
+   *
+   * **Maximum number of trait renames**: 5
+   */
+  variationTraitRenames?: Array<RelistListingVariationTraitRenameInput> | null | undefined;
   /**
    * This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be `Color`, and all of the available colors would be specified in the corresponding **values** array. Another trait might be `Size`, and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as `Color` and `Size`, each variation would have a different combination of each of these traits, such as a `Large, Red` shirt.
    *
@@ -4345,7 +4389,7 @@ export type SellerListingsInput = {
   /**
    * This array is used to pass in the unique identifiers of the listings to retrieve.
    *
-   * **Note**: With the initial release, only one eBay listing may be retrieved with this query.
+   * **Note**: Only one listing ID may be provided per **sellerListings** call. If more than one listing ID is submitted, a **ListingIdsMaxLimitError** (`LSTNG_LISTING_IDS_TOO_MANY`) is returned with a `maxAllowed` value of `1`.
    */
   listings: Array<SellerListingInput>;
 };
@@ -4887,7 +4931,7 @@ export type UpdateListingExtendedProducerResponsibilityInput = {
 export type UpdateListingFulfillmentTermsInput = {
   /** This field should be included if the seller wishes to enable or disable digital delivery of an item. A digital delivery item is an item that can be downloaded via a link or delivered to the buyer via email. The  [getListingTypePolicies](https://developer.ebay.com/api-docs/sell/metadata/resources/marketplace/methods/getListingTypePolicies) method can be used to see if a leaf category supports digital delivery. */
   digitalDeliverySupported?: boolean | null | undefined;
-  /** This field can be included if the seller wishes to enable or disable eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature. */
+  /** This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally. */
   globalShippingSupported?: boolean | null | undefined;
   /** This object is used to add or modify information about the shipping package that will be used to ship the item, and includes package type, weight, and dimensions. Package weight is required when calculated shipping is used, and shipping services generally have dimension and weight restrictions. */
   packageSpecifications?: UpdateListingShippingPackageSpecificationsInput | null | undefined;
@@ -5276,12 +5320,14 @@ export type UpdateListingPackageWeightInput = {
   minorUnit?: number | null | undefined;
 };
 
-/** This type is used to modify various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
+/** This type is used to modify various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing. */
 export type UpdateListingPaymentTermsInput = {
   /** This field is used to add or change a payment business policy to use for the listing. If this field is used, none of the other fields in this object should be used since all payment settings are configured in the business policy instead. The [getPaymentPolicies](https://developer.ebay.com/api-docs/sell/account/resources/payment_policy/methods/getPaymentPolicies) method can be used to retrieve all payment business policies defined for a seller on an eBay marketplace. */
   businessPolicyId?: string | number | null | undefined;
   /**
-   * This field is included to enable or disable the immediate payment requirement for fixed price listings and auction listings where the 'Buy it Now' option is used.
+   * **Deprecated**: Immediate payment is no longer a seller setting, and this field no longer controls payment routing. eBay now determines whether immediate payment is required for each transaction type. For example, standard fixed-price listings and Motors listings with a deposit route buyers directly to checkout, while valid Commit to Buy cases (such as Freight, or Motors listings without a deposit request) continue to route to Commit to Buy. Any value submitted in this field is ignored.
+   *
+   * If this field is submitted, the call still succeeds, and a warning is returned in the **warnings** array with the warning code `LSTNG_IMMEDIATE_PAY_DEPRECATED` and the message "Immediate pay is deprecated. eBay automatically determines whether immediate payment is required, and any provided value is ignored." This field will be retired in a future release and applications should stop sending this field.
    *
    * **Note**: This field is not applicable if the seller is using business policies.
    */
@@ -5773,7 +5819,7 @@ export type UpdateListingTermsInput = {
    * **Maximum length**: 25
    */
   mappingReferenceId?: string | null | undefined;
-  /** This object is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
+  /** This object is used to modify payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies. */
   paymentTerms?: UpdateListingPaymentTermsInput | null | undefined;
   /** This object is used to add or modify various types of regulatory information for a listing, including energy efficiency labels, hazardous material information, product safety information, and more. Based on the listing category, sellers doing business in an EU country or Northern Ireland may be legally required to provide some of this regulatory information for listings. */
   regulatory?: UpdateListingRegulatoryInput | null | undefined;
@@ -5813,6 +5859,24 @@ export type UpdateListingVariationImagesVaryByTraitInput = {
   traitValueImages: Array<UpdateListingVariationTraitValueImageInput>;
 };
 
+/** This type is used to identify an existing variation trait by its name and rename it through the **newName** field. */
+export type UpdateListingVariationTraitRenameInput = {
+  /**
+   * Existing variation trait name to match on the listing.
+   *
+   * **Maximum length**: 65 characters
+   */
+  name: string;
+  /**
+   * The new name for the trait. For example, if the existing trait **name** is `Size`, this value could be `EU Size`.
+   *
+   * **Note**: Specify this field to rename the trait. If it is omitted, the trait name is not changed.
+   *
+   * **Maximum length**: 65 characters
+   */
+  newName?: string | null | undefined;
+};
+
 /** This type is used to provide an array of one or more image URLs for each available value of the trait. So, if the trait is 'Color', each of the available colors would be specified through the **traitValue** field, and then each color would have at least one image URL specified through the **traitImageUrls** array. */
 export type UpdateListingVariationTraitValueImageInput = {
   /**
@@ -5837,6 +5901,14 @@ export type UpdateListingVariationTraitValueImageInput = {
 export type UpdateListingVariationsInput = {
   /** This object identifies the main trait by which variations differ, and provides image URLs demonstrating the variations of this trait for each variation. For example, the varying trait may be 'Color', and image URLs would be provided showcasing the different color of each variation. */
   imagesVaryByTrait?: UpdateListingVariationImagesVaryByTraitInput | null | undefined;
+  /**
+   * This array is used to rename existing variation traits (such as `Size`) in place, without having to delete and recreate the variations or resend the full set of variation traits and values. Each array member identifies an existing trait through the **name** field and provides the new trait name through the **newName** field. For example, a trait named `Size` can be renamed to `EU Size`.
+   *
+   * **Note**: This field cannot be used in the same request as `variationTraits`.
+   *
+   * **Maximum number of trait renames**: 5
+   */
+  variationTraitRenames?: Array<UpdateListingVariationTraitRenameInput> | null | undefined;
   /**
    * This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be 'Color', and all of the available colors would be specified in the corresponding **values** array. Another trait might be 'Size', and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as 'Color' and 'Size', each variation would have a different combination of each of these traits, such as a 'Large, Red' shirt.
    * The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method of the **Taxonomy API** can be used to retrieve aspects that are optional, recommended or required for a specific category. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method in the **Taxonomy API** works similarly but is processed asynchronously and provides optional, recommended or required aspects every leaf category on an eBay marketplace. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method can be paired up with the **Taxonomy SDK** to help maintain an up-to-date list of aspects for each leaf category.
@@ -6283,7 +6355,7 @@ export type VideosByIdsQuery = { videosByIds:
     | { __typename: 'MaxVideoIdsAllowedExceeded', maxAllowed: number }
     | { __typename: 'VideoList', videoList: Array<
         | { __typename: 'ReferenceArgumentsNotFound', argumentNames: Array<string>, errorCode: string, errorMessage: string }
-        | { __typename: 'VideoByIdSuccess', video: { videoId: string, description: string | null, expiresAt: string, height: number | null, size: number, status: VideoStatusEnum, title: string | null, videoDuration: string | null, width: number | null, moderation: { rejectReasons: Array<VideoRejectReasonEnum> } | null, playlists: Array<{ playUrl: string, protocol: VideoPlaylistProtocolEnum }> | null, processingFailure:
+        | { __typename: 'VideoByIdSuccess', video: { videoId: string, description: string | null, expiresAt: string, height: number | null, size: string, status: VideoStatusEnum, title: string | null, videoDuration: string | null, width: number | null, moderation: { rejectReasons: Array<VideoRejectReasonEnum> } | null, playlists: Array<{ playUrl: string, protocol: VideoPlaylistProtocolEnum }> | null, processingFailure:
               | { __typename: 'VideoCorruptedError', category: VideoProcessingFailureCategoryEnum, message: string }
               | { __typename: 'VideoInternalProcessingError', category: VideoProcessingFailureCategoryEnum, message: string }
               | { __typename: 'VideoInvalidInputValidationError', message: string, category: VideoProcessingFailureCategoryEnum }

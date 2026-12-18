@@ -46,7 +46,7 @@ export const getStoreCategories = <ThrowOnError extends boolean = false>(options
 });
 
 /**
- * This method is used to add a single new custom category to a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the add category operation.<br><br><span class="tablenote"><strong>Note:</strong> Three levels of store categories are supported.</span><br><div class="msgbox_important"><p class="msgbox_importantInDiv" data-mc-autonum="&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;"><span class="autonumber"><span><b><span style="color: #dd1e31;" class="mcFormatColor">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.</p></div>
+ * This method is used to add a single new custom category to a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the add category operation.<br><br><span class="tablenote"><strong>Note:</strong> Three levels of store categories are supported.</span><br><div class="msgbox_important"><p class="msgbox_importantInDiv" data-mc-autonum="&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;"><span class="autonumber"><span><b><span style="color: #dd1e31;" class="mcFormatColor">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to get latest status of your last request.</p></div>
  */
 export const addStoreCategory = <ThrowOnError extends boolean = false>(options: Options<AddStoreCategoryData, ThrowOnError>): RequestResult<AddStoreCategoryResponses, AddStoreCategoryErrors, ThrowOnError> => (options.client ?? client).post<AddStoreCategoryResponses, AddStoreCategoryErrors, ThrowOnError>({
     security: [{
@@ -59,7 +59,7 @@ export const addStoreCategory = <ThrowOnError extends boolean = false>(options: 
 });
 
 /**
- * This method is used to delete one custom category of a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the delete category operation.<br><br><div class="msgbox_important"><p class="msgbox_importantInDiv" data-mc-autonum="&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;"><span class="autonumber"><span><b><span style="color: #dd1e31;" class="mcFormatColor">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.</p></div>
+ * This method is used to delete one custom category on a user's eBay store through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the <b>Location</b> response header. Call <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to retrieve the status of the delete category operation.<br><br><div class="msgbox_important"><p class="msgbox_importantInDiv" data-mc-autonum="&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;"><span class="autonumber"><span><b><span style="color: #dd1e31;" class="mcFormatColor">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to get latest status of your last request.</p></div>
  */
 export const deleteStoreCategory = <ThrowOnError extends boolean = false>(options: Options<DeleteStoreCategoryData, ThrowOnError>): RequestResult<DeleteStoreCategoryResponses, DeleteStoreCategoryErrors, ThrowOnError> => (options.client ?? client).delete<DeleteStoreCategoryResponses, DeleteStoreCategoryErrors, ThrowOnError>({
     security: [{
@@ -76,7 +76,7 @@ export const deleteStoreCategory = <ThrowOnError extends boolean = false>(option
 });
 
 /**
- * This method is used to rename the single category of a user's eBay store through a synchronous request.
+ * This method is used to rename a single store category on a user's eBay Store through a synchronous request.
  */
 export const renameStoreCategory = <ThrowOnError extends boolean = false>(options: Options<RenameStoreCategoryData, ThrowOnError>): RequestResult<RenameStoreCategoryResponses, RenameStoreCategoryErrors, ThrowOnError> => (options.client ?? client).put<RenameStoreCategoryResponses, RenameStoreCategoryErrors, ThrowOnError>({
     security: [{
@@ -115,7 +115,7 @@ export const getStoreTask = <ThrowOnError extends boolean = false>(options: Opti
 });
 
 /**
- * This method retrieves the status of all async store tasks for a store. Every task is set as FAILED or COMPLETED once it's execution time reaches 24 hours.
+ * This method retrieves the status of all recent async store operation tasks for an eBay store. Every task goes to either the <code>FAILED</code> or <code>COMPLETED</code> state within 24 hours after the task is submitted.
  */
 export const getStoreTasks = <ThrowOnError extends boolean = false>(options?: Options<GetStoreTasksData, ThrowOnError>): RequestResult<GetStoreTasksResponses, GetStoreTasksErrors, ThrowOnError> => (options?.client ?? client).get<GetStoreTasksResponses, GetStoreTasksErrors, ThrowOnError>({
     security: [{
@@ -128,7 +128,7 @@ export const getStoreTasks = <ThrowOnError extends boolean = false>(options?: Op
 });
 
 /**
- * This method is used to move an existing user's eBay store custom category through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. The user calls <b>getStoreTask</b> to retrieve the status of the move category operation.<br><br><div class="msgbox_important"><p class="msgbox_importantInDiv" data-mc-autonum="&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;"><span class="autonumber"><span><b><span style="color: #dd1e31;" class="mcFormatColor">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use getStoreTask (or getStoreTasks) method to get latest status of your last request.</p></div>
+ * This method is used to move an existing user's eBay store custom category through an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the <b>Location</b> response header. The user calls <b>getStoreTask</b> to retrieve the status of the move category operation.<br><br><div class="msgbox_important"><p class="msgbox_importantInDiv" data-mc-autonum="&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;"><span class="autonumber"><span><b><span style="color: #dd1e31;" class="mcFormatColor">Important!</span></b></span></span> If you initiate a category change, you cannot make additional category changes until the previous change request has completed. Use <b>getStoreTask</b> (or <b>getStoreTasks</b>) method to get latest status of your request.</p></div>
  */
 export const moveStoreCategory = <ThrowOnError extends boolean = false>(options: Options<MoveStoreCategoryData, ThrowOnError>): RequestResult<MoveStoreCategoryResponses, MoveStoreCategoryErrors, ThrowOnError> => (options.client ?? client).post<MoveStoreCategoryResponses, MoveStoreCategoryErrors, ThrowOnError>({
     security: [{

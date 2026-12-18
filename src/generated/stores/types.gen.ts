@@ -19,7 +19,7 @@ export type ClientOptions = {
 };
 
 /**
- * This call allows you to add the category of an eBay Store.Sellers must have an eBay Store subscription in order to use this call.
+ * The base request type of the <b>addStoreCategory</b> method.  It is used to provide the name and location for the new category.
  */
 export type AddStoreCategoryRequestType = {
     /**
@@ -31,7 +31,7 @@ export type AddStoreCategoryRequestType = {
      */
     destinationParentCategoryId: string;
     /**
-     * When adding store category, if the destination category destinationParentCategoryId is a leaf category and it has active items, you must specify listingDestinationCategoryId. The system will move the items from destinationParentCategoryId to listingDestinationCategoryId. The listingDestinationCategoryId should be a leaf category which has no child categories. Default value: Newly added category ID if it's null.
+     * If the store category specified as the <b>destinationParentCategoryId</b> is a leaf category with active listings, those listings are moved to the store category identified through this <b>listingDestinationCategoryId</b> value. If this field is omitted, the new store category being added under the parent category inherits those listings.<br>The <a href="/develop/api/sell/stores_api#sell-stores_api-store-getstorecategories">getStoreCategories</a> method can be used to retrieve store category IDs.<br><br><b>Default:</b> Newly added category ID if it's null.
      */
     listingDestinationCategoryId?: string;
 };
@@ -41,7 +41,7 @@ export type AddStoreCategoryRequestType = {
  */
 export type DeleteStoreCategoryRequestType = {
     /**
-     * When deleting store category, if the deleted category category_id is a leaf category and it has active items, you must specify listingDestinationCategoryId. The system will move the items from category_id to listingDestinationCategoryId. The listingDestinationCategoryId should be a leaf category which has no child categories. Default value: OTHER category ID (1) if it's null.
+     * This field is only needed if the category to be deleted or any of its children categories have one or more active listings. The operation will fail otherwise. All active listings in or under the category to be deleted will be moved to the store category specified in this field.<br>The <a href="/develop/api/sell/stores_api#sell-stores_api-store-getstorecategories">getStoreCategories</a> method can be used to retrieve store category IDs.<br><br> <b>Default: OTHER</b> category ID <b>(1)</b> if it's null.
      */
     listingDestinationCategoryId?: string;
 };
@@ -110,7 +110,7 @@ export type GetStoreCategoriesResponseType = {
 };
 
 /**
- * The base response type of the getStore call. This response consists of the data describinga seller's eBay store, and includes the eBay Store name, the description of the store, the URL to the eBay Store.
+ * The base response type of the <b>getStore</b> method. It is used to describe a seller's eBay store, and includes the eBay Store name, the description of the store, and the URL to the eBay Store.
  */
 export type GetStoreResponseType = {
     /**
@@ -118,7 +118,7 @@ export type GetStoreResponseType = {
      */
     description: string;
     /**
-     * Indicates the time the store was last opened or reopened.
+     * This timestamp indicates the last time that the store was last opened or reopened.
      */
     lastOpenedTime?: string;
     /**
@@ -130,27 +130,27 @@ export type GetStoreResponseType = {
      */
     name: string;
     /**
-     * The complete URL of the user's Store. This field is only ever returned, and does not need to be explicitly set.
+     * The complete URL of the user's Store.
      */
     url?: string;
     /**
-     * The URL path of the Store (58 characters maximum). Only if you are using Chinese characters in theName property do you need to use this field, such as if you are opening a Store on the Taiwan site.The reason for this is that the URL path is normally derived from the Store name, but it cannot be derivedfrom the name of the Store if it contains Chinese characters because URLs cannot contain Chinese characters.
+     * The relative URL path of the Store..
      */
     urlPath?: string;
 };
 
 /**
- * The base response of a getStoreTask call.
+ * The base response type of the <b>getStoreTask</b> method.
  */
 export type GetStoreTaskResponseType = {
     /**
-     * An object describe the task information.
+     * This container provides detailed information about the status of the store task.
      */
     task?: StoreTaskType;
 };
 
 /**
- * The base response of a getStoreTasks call.
+ * The base response type of the <b>getStoreTasks</b> method.
  */
 export type GetStoreTasksResponseType = {
     /**
@@ -164,11 +164,11 @@ export type GetStoreTasksResponseType = {
  */
 export type MoveStoreCategoryRequestType = {
     /**
-     * Unique identifier of an eBay Store's custom category. eBay auto-generates this identifier when a sellerestablishes a custom store category. This category ID should not be confused with an eBay category ID.
+     * Unique identifier of an eBay Store's custom category. eBay auto-generates this identifier when a seller establishes a custom store category. This category ID should not be confused with an eBay category ID.
      */
     categoryId: string;
     /**
-     * When moving store category, specifies the destination category destinationParentCategoryId under which the moved category categoryId will be located. To move to the top level, set the value to -999.
+     * The new parent category of the category to be moved is specified in this field. If the category is being moved to level 1 category, set this value to <b>-999</b>.
      */
     destinationParentCategoryId: string;
     /**
@@ -178,7 +178,7 @@ export type MoveStoreCategoryRequestType = {
 };
 
 /**
- * The base request type of the <b>renameStoreCategory</b> method. It is used to rename a customized eBay Store category.
+ * The base request type of the <b>renameStoreCategory</b> method. It is used to rename a custom eBay Store category.
  */
 export type RenameStoreCategoryRequestType = {
     /**
@@ -192,7 +192,7 @@ export type RenameStoreCategoryRequestType = {
  */
 export type StoreCategoryType = {
     /**
-     * Unique identifier of an eBay Store's custom category. eBay auto-generates this identifier when a sellerestablishes a custom store category. This category ID should not be confused with an eBay category ID.
+     * The unique identifier of an eBay Store's custom category. eBay auto-generates this identifier when a seller establishes a custom store category. This category ID should not be confused with an eBay category ID.
      */
     categoryId: string;
     /**
@@ -214,34 +214,34 @@ export type StoreCategoryType = {
 };
 
 /**
- * This type is used to provide url of the seller's store logo.
+ * This type is used to provide the URL of the seller's eBay store logo.
  */
 export type StoreLogoType = {
     /**
-     * The URL of the seller's store logo.
+     * The URL of the seller's eBay store logo.
      */
     url?: string;
 };
 
 /**
- * This enumerated type is used to provide the processing status of a task. | - **COMPLETED**: The category changes completed successfully. - **FAILED**: The category changes failed. - **PENDING**: The category changes are still pending.
+ * This enumerated type is used to provide the processing status of a task. | - **COMPLETED**: The category change task has completed  successfully. - **FAILED**: The category change task has failed. - **PENDING**: The category change task is still pending.
  */
 export type StoreTaskStatusEnum = 'COMPLETED' | 'FAILED' | 'PENDING';
 
 /**
- * This type is used to provide details about the status of the Store Task.
+ * This type is used to provide details about the status of the store Task.
  */
 export type StoreTaskType = {
     /**
-     * The unique identifier of an eBay Store async task.
+     * The unique identifier of an eBay store task.
      */
     id: string;
     /**
-     * The value indicates the status description of the async task, especially in case of failures (reason of failure).It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see : https://pages.github.corp.ebay.com/vat/ebay-rest-standards/docs/UniformInterface/ResourceManipulation/AsyncRequestPattern
+     * This field provides a textual description on the status of the store task, and could help the user troubleshoot any issue that may have occurred when eBay was processing the store task.
      */
     message: string;
     /**
-     * The enumeration value indicates the status of processing for the eBay Store Async Task.It follows the Asynchronous Request Pattern in eBay REST Documentation. More detail please see :
+     * The enumeration value here indicates the processing status of the task. See the <b>StoreTaskStatusEnum</b> type for more information on applicable status values.
      */
     status: StoreTaskStatusEnum;
     /**
@@ -251,7 +251,7 @@ export type StoreTaskType = {
 };
 
 /**
- * This enumerated type is used to provide the kind of store task being performed. | - **ADD_STORE_CATEGORY**: Add a single category to the store. - **MOVE_STORE_CATEGORY**: Move a single category from one place in the store category structure to another. - **DELETE_STORE_CATEGORY**: Delete a single category from the store.
+ * This enumerated type is used to provide the kind of asynchronous store task being performed. | - **ADD_STORE_CATEGORY**: This enum value indicates that the store task is to add a single category to the eBay store. - **MOVE_STORE_CATEGORY**: This enum value indicates that the store task is to move a single category from one location in the eBay store category hierarchy to another location. - **DELETE_STORE_CATEGORY**: This enum value indicates that the store task is to delete a single category from the eBay store.
  */
 export type StoreTaskTypeEnum = 'ADD_STORE_CATEGORY' | 'MOVE_STORE_CATEGORY' | 'DELETE_STORE_CATEGORY';
 
@@ -286,7 +286,7 @@ export type GetStoreCategoriesResponse = GetStoreCategoriesResponses[keyof GetSt
 
 export type AddStoreCategoryData = {
     /**
-     * This call is used to add single new category of a user's eBay store.
+     * This method is used to add a single new store category to a user's eBay Store.
      */
     body: AddStoreCategoryRequestType;
     headers: {
@@ -315,14 +315,14 @@ export type AddStoreCategoryError = AddStoreCategoryErrors[keyof AddStoreCategor
 
 export type AddStoreCategoryResponses = {
     /**
-     * The request is accepted, user should get the location url in response to retrieve async task status.
+     * Accepted
      */
     202: unknown;
 };
 
 export type DeleteStoreCategoryData = {
     /**
-     * This call is used to delete one category of a user's eBay store.
+     * This method is used to delete one category on a user's eBay store.
      */
     body?: DeleteStoreCategoryRequestType;
     path: {
@@ -350,14 +350,14 @@ export type DeleteStoreCategoryError = DeleteStoreCategoryErrors[keyof DeleteSto
 
 export type DeleteStoreCategoryResponses = {
     /**
-     * The request is accepted, user should get the location url in response to retrieve async task status.
+     * Accepted
      */
     202: unknown;
 };
 
 export type RenameStoreCategoryData = {
     /**
-     * This call is used to rename the single category of a user's eBay store.
+     * This method is used to rename a single store category on a user's eBay Store.
      */
     body: RenameStoreCategoryRequestType;
     headers: {
@@ -431,7 +431,7 @@ export type GetStoreTaskData = {
     body?: never;
     path: {
         /**
-         * The unique identifier of an eBay Store async task. A taskId value is returned in the response of a successful other calls. (e.g.addStoreCategory, moveStoreCategory, deleteStoreCategory).
+         * The unique identifier of an eBay Store async task. A <b>taskId</b> value is returned in the response of a successful asynch request such as <b>addStoreCategory</b>, <b>moveStoreCategory</b>, or <b>deleteStoreCategory</b>.
          */
         task_id: string;
     };
@@ -492,7 +492,7 @@ export type GetStoreTasksResponse = GetStoreTasksResponses[keyof GetStoreTasksRe
 
 export type MoveStoreCategoryData = {
     /**
-     * This method is used to move one category of a user's eBay store. This operation is an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the Location response header. The user calls <b>getStoreTask</b> to retrieve the status of the add category operation.
+     * This method is used to move one category of a user's eBay store. This operation is an asynchronous request. A successful call returns the <b>getStoreTask</b> URI in the <b>Location</b> response header. The user calls <b>getStoreTask</b> to retrieve the status of the move category operation.
      */
     body: MoveStoreCategoryRequestType;
     headers: {
@@ -521,7 +521,7 @@ export type MoveStoreCategoryError = MoveStoreCategoryErrors[keyof MoveStoreCate
 
 export type MoveStoreCategoryResponses = {
     /**
-     * The request is accepted, user should get the location url in response to retrieve async task status.
+     * Accepted
      */
     202: unknown;
 };
