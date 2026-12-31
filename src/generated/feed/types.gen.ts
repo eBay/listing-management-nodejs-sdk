@@ -167,7 +167,7 @@ export type CustomerServiceMetricTaskCollection = {
      */
     prev?: string;
     /**
-     * An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks.
+     * An array of the customer service tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks.
      */
     tasks: Array<ServiceMetricsTask>;
     /**
@@ -255,7 +255,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -372,7 +372,7 @@ export type InventoryTaskCollection = {
      */
     prev?: string;
     /**
-     * An array of the inventory tasks on this page. The tasks are sorted by creation date.<br /><br /><span class="tablenote"><strong>Note:</strong> An empty array is returned if the filter criteria excludes all tasks.</span>
+     * An array of the inventory tasks on this page. The tasks are sorted by creation date.<br /><br /><span class="tablenote"><strong>Note:</strong> An empty array is returned if the filter criteria exclude all tasks.</span>
      */
     tasks: Array<InventoryTask>;
     /**
@@ -481,7 +481,7 @@ export type OrderTaskCollection = {
      */
     prev?: string;
     /**
-     * An array of the order tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks.
+     * An array of the order tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks.
      */
     tasks?: Array<OrderTask>;
     /**
@@ -515,7 +515,7 @@ export type ScheduleTemplateCollection = {
      */
     prev?: string;
     /**
-     * An array of the schedule templates on this page. An empty array is returned if the filter criteria excludes all tasks.
+     * An array of the schedule templates on this page. An empty array is returned if the filter criteria exclude all tasks.
      */
     scheduleTemplates: Array<ScheduleTemplateResponse>;
     /**
@@ -593,7 +593,7 @@ export type ServiceMetricsTask = {
 };
 
 /**
- * This enumerated type lists the types that are available for Shipping Regions. | - **DOMESTIC**: Listing and Item Shipped market places are the same. - **INTERNATIONAL_MATURED_REGION**: Items are shipped outside of the listing marketplace and shipped to one of the countries described in the policy page. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4 - **INTERNATIONAL_EMERGING_REGION**: Items are shipped outside of the listing marketplace and shipped to countries which are not part of the International Mature region. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4
+ * This enumerated type lists the types that are available for Shipping Regions. | - **DOMESTIC**: Listing and Item Shipped marketplaces are the same. - **INTERNATIONAL_MATURED_REGION**: Items are shipped outside of the listing marketplace and shipped to one of the countries described in the policy page. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4 - **INTERNATIONAL_EMERGING_REGION**: Items are shipped outside of the listing marketplace and shipped to countries which are not part of the International Mature region. https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section4
  */
 export type ShippingRegionTypeEnum = 'DOMESTIC' | 'INTERNATIONAL_MATURED_REGION' | 'INTERNATIONAL_EMERGING_REGION';
 
@@ -623,7 +623,7 @@ export type SupportedConfiguration = {
      */
     defaultValue?: string;
     /**
-     * Properties supported by the template. Properties can include the following: <ul><li><strong>scheduleStartDate:</strong> The timestamp that the report generation (subscription) begins. After this timestamp, the schedule status becomes active until either the scheduleEndDate occurs or the scheduleTemplate becomes inactive.<br /><strong>Format</strong>: UTC <code>yyyy-MM-dd<strong>T</strong>HH<strong>Z</strong></code></li><li><strong>scheduleEndDate:</strong> The timestamp that the report generation (subscription) ends. After this date, the schedule status becomes INACTIVE.<br /><strong>Format</strong>: UTC <code>yyyy-MM-dd<strong>T</strong>HH<strong>Z</strong></code></li><li><strong>schemaVersion:</strong> The schema version of the schedule templates feedType. This field is required if the feedType has a schema version.</li><li><strong>preferredTriggerDayOfMonth:</strong> The preferred day of the month to trigger the schedule. </li><li><strong>preferredTriggerDayOfWeek:</strong> The preferred day of the week to trigger the schedule. </li><li><strong>preferredTriggerHour:</strong> The preferred two-digit hour of the day to trigger the schedule.<br /><strong>Format</strong>: UTC <code>hhZ</code></li></ul>
+     * Properties supported by the template. Properties can include the following: <ul><li><strong>scheduleStartDate:</strong> The timestamp that the report generation (subscription) begins. After this timestamp, the schedule status becomes active until either the scheduleEndDate occurs or the scheduleTemplate becomes inactive.<br /><strong>Format</strong>: UTC <code>yyyy-MM-dd<strong>T</strong>HH<strong>Z</strong></code></li><li><strong>scheduleEndDate:</strong> The timestamp that the report generation (subscription) ends. After this date, the schedule status becomes INACTIVE.<br /><strong>Format</strong>: UTC <code>yyyy-MM-dd<strong>T</strong>HH<strong>Z</strong></code></li><li><strong>schemaVersion:</strong> The schema version of the schedule template's feedType. This field is required if the feedType has a schema version.</li><li><strong>preferredTriggerDayOfMonth:</strong> The preferred day of the month to trigger the schedule. </li><li><strong>preferredTriggerDayOfWeek:</strong> The preferred day of the week to trigger the schedule. </li><li><strong>preferredTriggerHour:</strong> The preferred two-digit hour of the day to trigger the schedule.<br /><strong>Format</strong>: UTC <code>hhZ</code></li></ul>
      */
     property?: string;
     /**
@@ -695,7 +695,7 @@ export type TaskCollection = {
      */
     prev?: string;
     /**
-     * An array of the tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria excludes all tasks.
+     * An array of the tasks on this page. The tasks are sorted by creation date. An empty array is returned if the filter criteria exclude all tasks.
      */
     tasks: Array<Task>;
     /**
@@ -777,7 +777,7 @@ export type UserScheduleCollection = {
      */
     prev?: string;
     /**
-     * An array of the schedules on this page. An empty array is returned if the filter criteria excludes all tasks.
+     * An array of the schedules on this page. An empty array is returned if the filter criteria exclude all tasks.
      */
     schedules: Array<UserScheduleResponse>;
     /**
@@ -1621,7 +1621,7 @@ export type GetTasksData = {
          */
         look_back_days?: number;
         /**
-         * Specifies the range of task creation dates used to filter the results. The results are filtered to include only tasks with a creation date that is equal to this date or is within the specified range. Only tasks that are less than 90 days can be retrieved. <p> <span class="tablenote"><strong>Note:</strong> Maximum date range window size is 90 days.</span></p> <br /><strong>Valid Format (UTC):</strong><code>yyyy-MM-ddThh:mm:ss.SSSZ..yyyy-MM-ddThh:mm:ss.SSSZ </code><br /><br />For example: Tasks created on September 8, 2019<br /> <code>2019-09-08T00:00:00.000Z..2019-09-09T00:00:00.000Z</code>
+         * Specifies the range of task creation dates used to filter the results. The results are filtered to include only tasks with a creation date that is equal to this date or is within the specified range. Only tasks that are less than 90 days old can be retrieved. <p> <span class="tablenote"><strong>Note:</strong> Maximum date range window size is 90 days.</span></p> <br /><strong>Valid Format (UTC):</strong><code>yyyy-MM-ddThh:mm:ss.SSSZ..yyyy-MM-ddThh:mm:ss.SSSZ </code><br /><br />For example: Tasks created on September 8, 2019<br /> <code>2019-09-08T00:00:00.000Z..2019-09-09T00:00:00.000Z</code>
          */
         date_range?: string;
         /**
